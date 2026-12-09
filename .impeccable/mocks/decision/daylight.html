@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,450;8..60,600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1440px; height: 900px; overflow: hidden; background: #f3f1ea; color: #2c2c2c; }
+  body { font-family: "Source Serif 4", Georgia, serif; display: grid; grid-template-rows: 64px 220px 1fr 48px; }
+  nav { display: flex; gap: 28px; align-items: center; padding: 0 36px; font-size: 18px; background: #2c2c2c; color: #f3f1ea; }
+  nav a { color: inherit; text-decoration: none; }
+  nav .here { color: #e0b15a; }
+  .cut { margin: 20px 36px 0; height: 180px; border-top: 8px solid #2c2c2c; border-bottom: 8px solid #2c2c2c; display: grid; grid-template-columns: 1.2fr 1fr 1.4fr; position: relative; }
+  .room { border-right: 2px solid #2c2c2c; padding: 16px; font-size: 20px; }
+  .room:last-child { border: 0; background: linear-gradient(#e0b15a, transparent 70%); }
+  .room small { display: block; color: #8aa0b5; letter-spacing: 0.14em; text-transform: uppercase; font-size: 12px; }
+  main { padding: 28px 36px 0; max-width: 72ch; }
+  h1 { font-size: 52px; font-weight: 600; line-height: 0.95; }
+  p { font-size: 20px; line-height: 1.45; margin-top: 14px; }
+  footer { display: flex; justify-content: space-between; align-items: center; padding: 0 36px; border-top: 1px solid #2c2c2c; font-size: 16px; }
+</style>
+</head>
+<body>
+  <nav>
+    <a class="here" href="#">Prefácio</a>
+    <a href="#">Criação</a>
+    <a href="#">Atributos</a>
+    <a href="#">Domínios</a>
+    <a href="#">Combate</a>
+    <a href="#">Magia</a>
+  </nav>
+  <section class="cut">
+    <div class="room"><small>08:12 · turno</small>Combate</div>
+    <div class="room"><small>cena</small>Mundo</div>
+    <div class="room"><small>raio · agora</small>Almas</div>
+  </section>
+  <main>
+    <h1>Sistema das Almas</h1>
+    <p>Alpha de playtest. Sentar à mesa, criar o personagem em cerca de meia hora e anotar o que quebrou. O raio marca o pilar da cena. A coluna continua sendo o livro.</p>
+    <p>Segue · Como jogar · Criação · Atributos · Os 8 domínios</p>
+  </main>
+  <footer><span>Prefácio</span><span>Seguinte · Como jogar</span></footer>
+</body>
+</html>

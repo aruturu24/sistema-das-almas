@@ -1,0 +1,4624 @@
+{
+  "attributes": [
+    "FOR",
+    "DES",
+    "CON",
+    "INT",
+    "SAB",
+    "CAR"
+  ],
+  "actions": {
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 4,
+    "5": 5,
+    "6": 6,
+    "7": 7,
+    "8": 7,
+    "9": 8,
+    "10": 8,
+    "11": 8,
+    "12": 9,
+    "13": 9,
+    "14": 9,
+    "15": 9,
+    "16": 10,
+    "17": 10,
+    "18": 10,
+    "19": 10,
+    "20": 10
+  },
+  "domains": [
+    {
+      "id": "corpo",
+      "name": "Corpo",
+      "icon": "⚔️",
+      "accent": "#ff6b6b",
+      "branches": [
+        {
+          "id": "duelista",
+          "name": "Duelista",
+          "pillar": "Combate",
+          "nodes": [
+            {
+              "id": "corpo/duelista",
+              "name": "Duelista",
+              "detail": "Ataque corpo a corpo +1 acerto. Fora: +2 em duelos ritualizados.",
+              "cost_text": "1 ação",
+              "icon": "⚔️",
+              "accent": "",
+              "is_root": true,
+              "parent_id": null,
+              "requires": {},
+              "branch": "Duelista",
+              "domain_id": "corpo"
+            },
+            {
+              "id": "corpo/lamina",
+              "name": "Lâmina",
+              "detail": "Fork ágil: crítico em 19–20.",
+              "cost_text": "",
+              "icon": "🎯",
+              "accent": "#51cf66",
+              "is_root": false,
+              "parent_id": "corpo/duelista",
+              "requires": {
+                "DES": 4
+              },
+              "branch": "Duelista",
+              "domain_id": "corpo"
+            },
+            {
+              "id": "corpo/impacto",
+              "name": "Impacto",
+              "detail": "Fork bruto: acertos empurram 1 grid.",
+              "cost_text": "",
+              "icon": "💥",
+              "accent": "#ff922b",
+              "is_root": false,
+              "parent_id": "corpo/duelista",
+              "requires": {
+                "FOR": 4
+              },
+              "branch": "Duelista",
+              "domain_id": "corpo"
+            },
+            {
+              "id": "corpo/marcial",
+              "name": "Marcial",
+              "detail": "Fork desarmado: 1d6+FOR como arma leve.",
+              "cost_text": "",
+              "icon": "🥋",
+              "accent": "#ffd43b",
+              "is_root": false,
+              "parent_id": "corpo/duelista",
+              "requires": {
+                "FOR": 3,
+                "DES": 3
+              },
+              "branch": "Duelista",
+              "domain_id": "corpo"
+            },
+            {
+              "id": "corpo/lamina-rapida",
+              "name": "Lâmina Rápida",
+              "detail": "2 ataques por 2 ações.",
+              "cost_text": "2 ações",
+              "icon": "🗡️",
+              "accent": "#51cf66",
+              "is_root": false,
+              "parent_id": "corpo/lamina",
+              "requires": {
+                "DES": 5
+              },
+              "branch": "Duelista",
+              "domain_id": "corpo"
+            },
+            {
+              "id": "corpo/corte-perfeito",
+              "name": "Corte Perfeito",
+              "detail": "Ignora 50% da CA.",
+              "cost_text": "2 ações",
+              "icon": "🗡️",
+              "accent": "#51cf66",
+              "is_root": false,
+              "parent_id": "corpo/lamina-rapida",
+              "requires": {
+                "DES": 6
+              },
+              "branch": "Duelista",
+              "domain_id": "corpo"
+            },
+            {
+              "id": "corpo/mestre-da-lamina",
+              "name": "Mestre da Lâmina",
+              "detail": "Combo não quebra em crítico.",
+              "cost_text": "",
+              "icon": "👑",
+              "accent": "#51cf66",
+              "is_root": false,
+              "parent_id": "corpo/corte-perfeito",
+              "requires": {
+                "DES": 7
+              },
+              "branch": "Duelista",
+              "domain_id": "corpo"
+            },
+            {
+              "id": "corpo/golpe-quebrador",
+              "name": "Golpe Quebrador",
+              "detail": "Ataque +1d8; quebra objeto leve.",
+              "cost_text": "2 ações",
+              "icon": "🪓",
+              "accent": "#ff922b",
+              "is_root": false,
+              "parent_id": "corpo/impacto",
+              "requires": {
+                "FOR": 5
+              },
+              "branch": "Duelista",
+              "domain_id": "corpo"
+            },
+            {
+              "id": "corpo/devastacao",
+              "name": "Devastação",
+              "detail": "Crítico: metade do dano em 1 grid ao redor.",
+              "cost_text": "3 ações",
+              "icon": "💢",
+              "accent": "#ff922b",
+              "is_root": false,
+              "parent_id": "corpo/golpe-quebrador",
+              "requires": {
+                "FOR": 7
+              },
+              "branch": "Duelista",
+              "domain_id": "corpo"
+            },
+            {
+              "id": "corpo/quebra-tudo",
+              "name": "Quebra-Tudo",
+              "detail": "Ignora armadura; dano ×2 vs estruturas.",
+              "cost_text": "3 ações",
+              "icon": "🏔️",
+              "accent": "#ff922b",
+              "is_root": false,
+              "parent_id": "corpo/devastacao",
+              "requires": {
+                "FOR": 8
+              },
+              "branch": "Duelista",
+              "domain_id": "corpo"
+            },
+            {
+              "id": "corpo/combo-marcial",
+              "name": "Combo Marcial",
+              "detail": "3 golpes −1 acerto cada.",
+              "cost_text": "2 ações",
+              "icon": "👊",
+              "accent": "#ffd43b",
+              "is_root": false,
+              "parent_id": "corpo/marcial",
+              "requires": {
+                "DES": 5
+              },
+              "branch": "Duelista",
+              "domain_id": "corpo"
+            },
+            {
+              "id": "corpo/fluxo",
+              "name": "Fluxo",
+              "detail": "Após acerto desarmado: move 1 grid sem AO.",
+              "cost_text": "1 ação",
+              "icon": "🌀",
+              "accent": "#ffd43b",
+              "is_root": false,
+              "parent_id": "corpo/combo-marcial",
+              "requires": {
+                "DES": 6
+              },
+              "branch": "Duelista",
+              "domain_id": "corpo"
+            },
+            {
+              "id": "corpo/punho-ascendente",
+              "name": "Punho Ascendente",
+              "detail": "Desarmado: crítico em 19–20; +1d6.",
+              "cost_text": "2 ações",
+              "icon": "🥋",
+              "accent": "#ffd43b",
+              "is_root": false,
+              "parent_id": "corpo/fluxo",
+              "requires": {
+                "FOR": 6,
+                "DES": 6
+              },
+              "branch": "Duelista",
+              "domain_id": "corpo"
+            }
+          ]
+        },
+        {
+          "id": "berserker",
+          "name": "Berserker",
+          "pillar": "Combate",
+          "nodes": [
+            {
+              "id": "corpo/berserker",
+              "name": "Berserker",
+              "detail": "Gaste 2 PV: +1d6 no dano de 1 ataque.",
+              "cost_text": "1 ação",
+              "icon": "💀",
+              "accent": "",
+              "is_root": true,
+              "parent_id": null,
+              "requires": {},
+              "branch": "Berserker",
+              "domain_id": "corpo"
+            },
+            {
+              "id": "corpo/furia",
+              "name": "Fúria",
+              "detail": "+2 dano, −1 CA por 3 rodadas.",
+              "cost_text": "1 ação",
+              "icon": "😤",
+              "accent": "#ff922b",
+              "is_root": false,
+              "parent_id": "corpo/berserker",
+              "requires": {
+                "FOR": 4
+              },
+              "branch": "Berserker",
+              "domain_id": "corpo"
+            },
+            {
+              "id": "corpo/sede",
+              "name": "Sede",
+              "detail": "Em fúria: +2 PV ao derrotar inimigo.",
+              "cost_text": "Passivo",
+              "icon": "🩸",
+              "accent": "#ff6b6b",
+              "is_root": false,
+              "parent_id": "corpo/berserker",
+              "requires": {
+                "FOR": 4
+              },
+              "branch": "Berserker",
+              "domain_id": "corpo"
+            },
+            {
+              "id": "corpo/impeto",
+              "name": "Ímpeto",
+              "detail": "Em fúria: +2 movimento.",
+              "cost_text": "Passivo",
+              "icon": "🔥",
+              "accent": "#ff6b6b",
+              "is_root": false,
+              "parent_id": "corpo/berserker",
+              "requires": {
+                "CON": 3
+              },
+              "branch": "Berserker",
+              "domain_id": "corpo"
+            },
+            {
+              "id": "corpo/golpe-sacrificial",
+              "name": "Golpe Sacrificial",
+              "detail": "Gaste 5 PV: crítico automático.",
+              "cost_text": "2 ações",
+              "icon": "⚔️",
+              "accent": "#ff922b",
+              "is_root": false,
+              "parent_id": "corpo/furia",
+              "requires": {
+                "FOR": 5
+              },
+              "branch": "Berserker",
+              "domain_id": "corpo"
+            },
+            {
+              "id": "corpo/ira-inquebravel",
+              "name": "Ira Inquebrável",
+              "detail": "A 0 PV em fúria: age 1 rodada antes de cair.",
+              "cost_text": "3 ações",
+              "icon": "😡",
+              "accent": "#ff922b",
+              "is_root": false,
+              "parent_id": "corpo/golpe-sacrificial",
+              "requires": {
+                "FOR": 8
+              },
+              "branch": "Berserker",
+              "domain_id": "corpo"
+            },
+            {
+              "id": "corpo/frenesi",
+              "name": "Frenesi",
+              "detail": "Em fúria: sem AO; +1 ataque se <50% PV.",
+              "cost_text": "2 ações",
+              "icon": "😵",
+              "accent": "#ff6b6b",
+              "is_root": false,
+              "parent_id": "corpo/sede",
+              "requires": {
+                "FOR": 6
+              },
+              "branch": "Berserker",
+              "domain_id": "corpo"
+            },
+            {
+              "id": "corpo/investida-sangrenta",
+              "name": "Investida Sangrenta",
+              "detail": "Em fúria: move + ataca sem AO.",
+              "cost_text": "2 ações",
+              "icon": "🏃",
+              "accent": "#ff6b6b",
+              "is_root": false,
+              "parent_id": "corpo/impeto",
+              "requires": {
+                "FOR": 5,
+                "CON": 3
+              },
+              "branch": "Berserker",
+              "domain_id": "corpo"
+            }
+          ]
+        },
+        {
+          "id": "oficio-do-ferro",
+          "name": "Ofício do Ferro",
+          "pillar": "Mundo",
+          "nodes": [
+            {
+              "id": "corpo/oficio-do-ferro",
+              "name": "Ofício do Ferro",
+              "detail": "+2 FOR romper/carregar/forjar. Repara 1 arma/descanso.",
+              "cost_text": "Passivo",
+              "icon": "🔨",
+              "accent": "",
+              "is_root": true,
+              "parent_id": null,
+              "requires": {},
+              "branch": "Ofício do Ferro",
+              "domain_id": "corpo"
+            },
+            {
+              "id": "corpo/ferreiro",
+              "name": "Ferreiro",
+              "detail": "Aprimora item +1 dano ou +1 CA até descanso longo.",
+              "cost_text": "2 ações",
+              "icon": "⚒️",
+              "accent": "#ff922b",
+              "is_root": false,
+              "parent_id": "corpo/oficio-do-ferro",
+              "requires": {
+                "FOR": 4
+              },
+              "branch": "Ofício do Ferro",
+              "domain_id": "corpo"
+            },
+            {
+              "id": "corpo/atleta",
+              "name": "Atleta",
+              "detail": "Vantagem escala/nado/salto; salto 2 grid em combate.",
+              "cost_text": "1 ação",
+              "icon": "🧗",
+              "accent": "#51cf66",
+              "is_root": false,
+              "parent_id": "corpo/oficio-do-ferro",
+              "requires": {
+                "FOR": 4
+              },
+              "branch": "Ofício do Ferro",
+              "domain_id": "corpo"
+            },
+            {
+              "id": "corpo/demolidor",
+              "name": "Demolidor",
+              "detail": "Dano ×2 vs objetos; portas CD −4.",
+              "cost_text": "1 ação",
+              "icon": "🧱",
+              "accent": "#ffd43b",
+              "is_root": false,
+              "parent_id": "corpo/oficio-do-ferro",
+              "requires": {
+                "FOR": 5
+              },
+              "branch": "Ofício do Ferro",
+              "domain_id": "corpo"
+            },
+            {
+              "id": "corpo/kit-de-campo",
+              "name": "Kit de Campo",
+              "detail": "Cria 1 ferramenta improvisada na cena.",
+              "cost_text": "1 ação",
+              "icon": "🛠️",
+              "accent": "#ff922b",
+              "is_root": false,
+              "parent_id": "corpo/ferreiro",
+              "requires": {
+                "FOR": 5,
+                "INT": 2
+              },
+              "branch": "Ofício do Ferro",
+              "domain_id": "corpo"
+            },
+            {
+              "id": "corpo/carga",
+              "name": "Carga",
+              "detail": "Carga ×2; carrega aliado inconsciente sem penalidade.",
+              "cost_text": "Passivo",
+              "icon": "🏋️",
+              "accent": "#51cf66",
+              "is_root": false,
+              "parent_id": "corpo/atleta",
+              "requires": {
+                "FOR": 5
+              },
+              "branch": "Ofício do Ferro",
+              "domain_id": "corpo"
+            },
+            {
+              "id": "corpo/quebra-montanha",
+              "name": "Quebra-Montanha",
+              "detail": "Ignora bônus de armadura num ataque.",
+              "cost_text": "3 ações",
+              "icon": "💥",
+              "accent": "#ffd43b",
+              "is_root": false,
+              "parent_id": "corpo/demolidor",
+              "requires": {
+                "FOR": 8
+              },
+              "branch": "Ofício do Ferro",
+              "domain_id": "corpo"
+            }
+          ]
+        },
+        {
+          "id": "presenca",
+          "name": "Presença",
+          "pillar": "Almas",
+          "nodes": [
+            {
+              "id": "corpo/presenca",
+              "name": "Presença",
+              "detail": "FOR ou CAR: Hesitante. Fora: intimida sem violência.",
+              "cost_text": "1 ação",
+              "icon": "😤",
+              "accent": "",
+              "is_root": true,
+              "parent_id": null,
+              "requires": {},
+              "branch": "Presença",
+              "domain_id": "corpo"
+            },
+            {
+              "id": "corpo/aterrorizar",
+              "name": "Aterrorizar",
+              "detail": "Amedrontado 1 rodada (TDD SAB).",
+              "cost_text": "2 ações",
+              "icon": "😠",
+              "accent": "#9b59b6",
+              "is_root": false,
+              "parent_id": "corpo/presenca",
+              "requires": {
+                "FOR": 4
+              },
+              "branch": "Presença",
+              "domain_id": "corpo"
+            },
+            {
+              "id": "corpo/escudo-humano",
+              "name": "Escudo Humano",
+              "detail": "Recebe o próximo dano no lugar de aliado/NPC adjacente.",
+              "cost_text": "1 ação",
+              "icon": "🛡️",
+              "accent": "#ff922b",
+              "is_root": false,
+              "parent_id": "corpo/presenca",
+              "requires": {
+                "FOR": 5
+              },
+              "branch": "Presença",
+              "domain_id": "corpo"
+            },
+            {
+              "id": "corpo/respeito",
+              "name": "Respeito",
+              "detail": "Soldados/guardas começam Neutros se exibir arma.",
+              "cost_text": "Passivo",
+              "icon": "👑",
+              "accent": "#ffd43b",
+              "is_root": false,
+              "parent_id": "corpo/presenca",
+              "requires": {
+                "FOR": 5
+              },
+              "branch": "Presença",
+              "domain_id": "corpo"
+            },
+            {
+              "id": "corpo/terror-fisico",
+              "name": "Terror Físico",
+              "detail": "Inimigos a 2 grid Hesitantes (TDD SAB).",
+              "cost_text": "3 ações",
+              "icon": "💀",
+              "accent": "#9b59b6",
+              "is_root": false,
+              "parent_id": "corpo/aterrorizar",
+              "requires": {
+                "FOR": 6
+              },
+              "branch": "Presença",
+              "domain_id": "corpo"
+            },
+            {
+              "id": "corpo/protetor",
+              "name": "Protetor",
+              "detail": "Enquanto proteger: +1 CA.",
+              "cost_text": "Passivo",
+              "icon": "🤝",
+              "accent": "#ff922b",
+              "is_root": false,
+              "parent_id": "corpo/escudo-humano",
+              "requires": {
+                "FOR": 6
+              },
+              "branch": "Presença",
+              "domain_id": "corpo"
+            },
+            {
+              "id": "corpo/campeao",
+              "name": "Campeão",
+              "detail": "+2 CAR vs autoridades militares.",
+              "cost_text": "Passivo",
+              "icon": "🏅",
+              "accent": "#ffd43b",
+              "is_root": false,
+              "parent_id": "corpo/respeito",
+              "requires": {
+                "FOR": 6,
+                "CAR": 2
+              },
+              "branch": "Presença",
+              "domain_id": "corpo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "precisao",
+      "name": "Precisão",
+      "icon": "🏹",
+      "accent": "#51cf66",
+      "branches": [
+        {
+          "id": "atirador",
+          "name": "Atirador",
+          "pillar": "Combate",
+          "nodes": [
+            {
+              "id": "precisao/atirador",
+              "name": "Atirador",
+              "detail": "Mira: +2 acerto no próximo ataque à distância do turno.",
+              "cost_text": "1 ação",
+              "icon": "🔭",
+              "accent": "",
+              "is_root": true,
+              "parent_id": null,
+              "requires": {},
+              "branch": "Atirador",
+              "domain_id": "precisao"
+            },
+            {
+              "id": "precisao/certeiro",
+              "name": "Certeiro",
+              "detail": "Fork precisão: ignora 3 CA no próximo tiro.",
+              "cost_text": "2 ações",
+              "icon": "🎯",
+              "accent": "#ffd43b",
+              "is_root": false,
+              "parent_id": "precisao/atirador",
+              "requires": {
+                "DES": 5
+              },
+              "branch": "Atirador",
+              "domain_id": "precisao"
+            },
+            {
+              "id": "precisao/rajada",
+              "name": "Rajada",
+              "detail": "Fork velocidade: 2 ataques −2 acerto cada.",
+              "cost_text": "2 ações",
+              "icon": "⚡",
+              "accent": "#ffd43b",
+              "is_root": false,
+              "parent_id": "precisao/atirador",
+              "requires": {
+                "DES": 4
+              },
+              "branch": "Atirador",
+              "domain_id": "precisao"
+            },
+            {
+              "id": "precisao/perfurante",
+              "name": "Perfurante",
+              "detail": "Fork penetração: atravessa; atrás sofre metade.",
+              "cost_text": "2 ações",
+              "icon": "🏹",
+              "accent": "#ff922b",
+              "is_root": false,
+              "parent_id": "precisao/atirador",
+              "requires": {
+                "DES": 6
+              },
+              "branch": "Atirador",
+              "domain_id": "precisao"
+            },
+            {
+              "id": "precisao/ponto-cego",
+              "name": "Ponto Cego",
+              "detail": "Vs alvo que não vê você: crítico automático.",
+              "cost_text": "3 ações",
+              "icon": "🌑",
+              "accent": "#ffd43b",
+              "is_root": false,
+              "parent_id": "precisao/certeiro",
+              "requires": {
+                "DES": 7
+              },
+              "branch": "Atirador",
+              "domain_id": "precisao"
+            },
+            {
+              "id": "precisao/longo-alcance",
+              "name": "Longo Alcance",
+              "detail": "Dobra alcance; +1d8 / 6 grid além de 6.",
+              "cost_text": "3 ações",
+              "icon": "🌠",
+              "accent": "#ffd43b",
+              "is_root": false,
+              "parent_id": "precisao/ponto-cego",
+              "requires": {
+                "DES": 8
+              },
+              "branch": "Atirador",
+              "domain_id": "precisao"
+            },
+            {
+              "id": "precisao/saraivada",
+              "name": "Saraivada",
+              "detail": "1 ataque vs cada inimigo em cone 3 grid.",
+              "cost_text": "4 ações",
+              "icon": "🌧️",
+              "accent": "#ffd43b",
+              "is_root": false,
+              "parent_id": "precisao/rajada",
+              "requires": {
+                "DES": 6
+              },
+              "branch": "Atirador",
+              "domain_id": "precisao"
+            },
+            {
+              "id": "precisao/rompedor",
+              "name": "Rompedor",
+              "detail": "Ignora cobertura parcial; +1d6 vs armadura pesada.",
+              "cost_text": "2 ações",
+              "icon": "💥",
+              "accent": "#ff922b",
+              "is_root": false,
+              "parent_id": "precisao/perfurante",
+              "requires": {
+                "DES": 7
+              },
+              "branch": "Atirador",
+              "domain_id": "precisao"
+            }
+          ]
+        },
+        {
+          "id": "truqueiro",
+          "name": "Truqueiro",
+          "pillar": "Combate",
+          "nodes": [
+            {
+              "id": "precisao/truqueiro",
+              "name": "Truqueiro",
+              "detail": "Especialidades de projétil — forks abaixo; pode aprofundar mais de um.",
+              "cost_text": "1 ação",
+              "icon": "🃏",
+              "accent": "",
+              "is_root": true,
+              "parent_id": null,
+              "requires": {},
+              "branch": "Truqueiro",
+              "domain_id": "precisao"
+            },
+            {
+              "id": "precisao/fumaca",
+              "name": "Fumaça",
+              "detail": "Nuvem 2 grid, 2 rodadas — ou cobre fuga 1 cena.",
+              "cost_text": "2 ações",
+              "icon": "💨",
+              "accent": "#74c0fc",
+              "is_root": false,
+              "parent_id": "precisao/truqueiro",
+              "requires": {
+                "SAB": 4
+              },
+              "branch": "Truqueiro",
+              "domain_id": "precisao"
+            },
+            {
+              "id": "precisao/veneno",
+              "name": "Veneno",
+              "detail": "+1d4 veneno; Envenenado 3 rodadas (TDD CON).",
+              "cost_text": "1 ação",
+              "icon": "🐍",
+              "accent": "#51cf66",
+              "is_root": false,
+              "parent_id": "precisao/truqueiro",
+              "requires": {
+                "SAB": 4
+              },
+              "branch": "Truqueiro",
+              "domain_id": "precisao"
+            },
+            {
+              "id": "precisao/ricochete",
+              "name": "Ricochete",
+              "detail": "Ignora cobertura total via superfície.",
+              "cost_text": "2 ações",
+              "icon": "🔄",
+              "accent": "#ffd43b",
+              "is_root": false,
+              "parent_id": "precisao/truqueiro",
+              "requires": {
+                "DES": 5
+              },
+              "branch": "Truqueiro",
+              "domain_id": "precisao"
+            },
+            {
+              "id": "precisao/nuvem-toxica",
+              "name": "Nuvem Tóxica",
+              "detail": "Fumaça também Envenena (TDD CON).",
+              "cost_text": "2 ações",
+              "icon": "☠️",
+              "accent": "#74c0fc",
+              "is_root": false,
+              "parent_id": "precisao/fumaca",
+              "requires": {
+                "SAB": 5
+              },
+              "branch": "Truqueiro",
+              "domain_id": "precisao"
+            },
+            {
+              "id": "precisao/neurotoxina",
+              "name": "Neurotoxina",
+              "detail": "Paralisado 1 rodada (TDD CON −2).",
+              "cost_text": "2 ações",
+              "icon": "🧪",
+              "accent": "#51cf66",
+              "is_root": false,
+              "parent_id": "precisao/veneno",
+              "requires": {
+                "SAB": 6
+              },
+              "branch": "Truqueiro",
+              "domain_id": "precisao"
+            },
+            {
+              "id": "precisao/ricochete-duplo",
+              "name": "Ricochete Duplo",
+              "detail": "1 projétil atinge 2 alvos.",
+              "cost_text": "3 ações",
+              "icon": "⚡",
+              "accent": "#ffd43b",
+              "is_root": false,
+              "parent_id": "precisao/ricochete",
+              "requires": {
+                "DES": 7
+              },
+              "branch": "Truqueiro",
+              "domain_id": "precisao"
+            }
+          ]
+        },
+        {
+          "id": "rastreador",
+          "name": "Rastreador",
+          "pillar": "Mundo",
+          "nodes": [
+            {
+              "id": "precisao/rastreador",
+              "name": "Rastreador",
+              "detail": "Trilhas +2 SAB. Combate: Marca (+2 acerto, sabe posição).",
+              "cost_text": "1 ação",
+              "icon": "🐾",
+              "accent": "",
+              "is_root": true,
+              "parent_id": null,
+              "requires": {},
+              "branch": "Rastreador",
+              "domain_id": "precisao"
+            },
+            {
+              "id": "precisao/caca",
+              "name": "Caça",
+              "detail": "Grupo se alimenta no selvagem sem teste diário.",
+              "cost_text": "Passivo",
+              "icon": "🍖",
+              "accent": "#ff922b",
+              "is_root": false,
+              "parent_id": "precisao/rastreador",
+              "requires": {
+                "SAB": 3
+              },
+              "branch": "Rastreador",
+              "domain_id": "precisao"
+            },
+            {
+              "id": "precisao/cartografo",
+              "name": "Cartógrafo",
+              "detail": "Mapeia região; grupo não se perde na cena.",
+              "cost_text": "1 ação",
+              "icon": "🗺️",
+              "accent": "#74c0fc",
+              "is_root": false,
+              "parent_id": "precisao/rastreador",
+              "requires": {
+                "SAB": 4
+              },
+              "branch": "Rastreador",
+              "domain_id": "precisao"
+            },
+            {
+              "id": "precisao/acampamento",
+              "name": "Acampamento",
+              "detail": "Descanso sem surpresa; +1 PV recuperado.",
+              "cost_text": "2 ações",
+              "icon": "🏕️",
+              "accent": "#ffd43b",
+              "is_root": false,
+              "parent_id": "precisao/rastreador",
+              "requires": {
+                "SAB": 5
+              },
+              "branch": "Rastreador",
+              "domain_id": "precisao"
+            },
+            {
+              "id": "precisao/presa-marcada",
+              "name": "Presa Marcada",
+              "detail": "Mantém 2 Marcas simultâneas.",
+              "cost_text": "1 ação",
+              "icon": "🦌",
+              "accent": "#ff922b",
+              "is_root": false,
+              "parent_id": "precisao/caca",
+              "requires": {
+                "SAB": 5
+              },
+              "branch": "Rastreador",
+              "domain_id": "precisao"
+            },
+            {
+              "id": "precisao/rota-segura",
+              "name": "Rota Segura",
+              "detail": "Viagem: ignora 1 encontro aleatório/dia (mestre).",
+              "cost_text": "Passivo",
+              "icon": "🧭",
+              "accent": "#74c0fc",
+              "is_root": false,
+              "parent_id": "precisao/cartografo",
+              "requires": {
+                "SAB": 6
+              },
+              "branch": "Rastreador",
+              "domain_id": "precisao"
+            },
+            {
+              "id": "precisao/sentidos-do-predador",
+              "name": "Sentidos do Predador",
+              "detail": "Marcados não se escondem; +2 iniciativa.",
+              "cost_text": "Passivo",
+              "icon": "👁️",
+              "accent": "#ffd43b",
+              "is_root": false,
+              "parent_id": "precisao/acampamento",
+              "requires": {
+                "SAB": 7
+              },
+              "branch": "Rastreador",
+              "domain_id": "precisao"
+            }
+          ]
+        },
+        {
+          "id": "sinaleiro",
+          "name": "Sinaleiro",
+          "pillar": "Almas",
+          "nodes": [
+            {
+              "id": "precisao/sinaleiro",
+              "name": "Sinaleiro",
+              "detail": "Mensagem silenciosa a aliado em visão (12 grid).",
+              "cost_text": "1 ação",
+              "icon": "📡",
+              "accent": "",
+              "is_root": true,
+              "parent_id": null,
+              "requires": {},
+              "branch": "Sinaleiro",
+              "domain_id": "precisao"
+            },
+            {
+              "id": "precisao/leitura-a-distancia",
+              "name": "Leitura à Distância",
+              "detail": "Revela humor/intenção/detalhe de alvo distante.",
+              "cost_text": "1 ação",
+              "icon": "🔍",
+              "accent": "",
+              "is_root": false,
+              "parent_id": "precisao/sinaleiro",
+              "requires": {
+                "SAB": 5
+              },
+              "branch": "Sinaleiro",
+              "domain_id": "precisao"
+            },
+            {
+              "id": "precisao/chamado",
+              "name": "Chamado",
+              "detail": "Sinal a 1 km. Combate: aliado move 1 grid fora do turno.",
+              "cost_text": "2 ações",
+              "icon": "📣",
+              "accent": "",
+              "is_root": false,
+              "parent_id": "precisao/sinaleiro",
+              "requires": {
+                "SAB": 6
+              },
+              "branch": "Sinaleiro",
+              "domain_id": "precisao"
+            },
+            {
+              "id": "precisao/espelho-de-sinais",
+              "name": "Espelho de Sinais",
+              "detail": "Aliados a 6 grid compartilham 1 info livre/turno.",
+              "cost_text": "Passivo",
+              "icon": "🪞",
+              "accent": "",
+              "is_root": false,
+              "parent_id": "precisao/sinaleiro",
+              "requires": {
+                "SAB": 4,
+                "CAR": 2
+              },
+              "branch": "Sinaleiro",
+              "domain_id": "precisao"
+            },
+            {
+              "id": "precisao/olho-do-horizonte",
+              "name": "Olho do Horizonte",
+              "detail": "1×/cena: mestre responde 1 pergunta sobre local distante.",
+              "cost_text": "2 ações",
+              "icon": "👁️",
+              "accent": "",
+              "is_root": false,
+              "parent_id": "precisao/leitura-a-distancia",
+              "requires": {
+                "SAB": 7
+              },
+              "branch": "Sinaleiro",
+              "domain_id": "precisao"
+            },
+            {
+              "id": "precisao/alarme",
+              "name": "Alarme",
+              "detail": "Marca zona 4 grid: você sabe se alguém entra.",
+              "cost_text": "2 ações",
+              "icon": "📯",
+              "accent": "",
+              "is_root": false,
+              "parent_id": "precisao/chamado",
+              "requires": {
+                "SAB": 5
+              },
+              "branch": "Sinaleiro",
+              "domain_id": "precisao"
+            },
+            {
+              "id": "precisao/rede-tatica",
+              "name": "Rede Tática",
+              "detail": "Ordem: 2 aliados movem 1 grid fora do turno.",
+              "cost_text": "3 ações",
+              "icon": "🔗",
+              "accent": "",
+              "is_root": false,
+              "parent_id": "precisao/espelho-de-sinais",
+              "requires": {
+                "SAB": 7
+              },
+              "branch": "Sinaleiro",
+              "domain_id": "precisao"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arcana",
+      "name": "Arcana",
+      "icon": "🔮",
+      "accent": "#748ffc",
+      "branches": [
+        {
+          "id": "evocacao",
+          "name": "Evocação",
+          "pillar": "Combate",
+          "nodes": [
+            {
+              "id": "arcana/evocacao",
+              "name": "Evocação",
+              "detail": "Magia elemental básica 1d6+INT. Fora: acende/aquece/apaga área pequena. Elementos abaixo são forks: pode aprofundar mais de um, na ordem de cada linha.",
+              "cost_text": "1 ação + 1 PM",
+              "icon": "🔮",
+              "accent": "",
+              "is_root": true,
+              "parent_id": null,
+              "requires": {},
+              "branch": "Evocação",
+              "domain_id": "arcana"
+            },
+            {
+              "id": "arcana/chama",
+              "name": "Chama",
+              "detail": "Fork Fogo: magias até cone 3 / raio 4–6 grid; queima.",
+              "cost_text": "",
+              "icon": "🔥",
+              "accent": "#ff6b6b",
+              "is_root": false,
+              "parent_id": "arcana/evocacao",
+              "requires": {},
+              "branch": "Evocação",
+              "domain_id": "arcana"
+            },
+            {
+              "id": "arcana/raio",
+              "name": "Raio",
+              "detail": "Fork Relâmpago: linhas 6–10 grid e Atordoado.",
+              "cost_text": "",
+              "icon": "⚡",
+              "accent": "#ffd43b",
+              "is_root": false,
+              "parent_id": "arcana/evocacao",
+              "requires": {},
+              "branch": "Evocação",
+              "domain_id": "arcana"
+            },
+            {
+              "id": "arcana/gelo",
+              "name": "Gelo",
+              "detail": "Fork Gelo: −1/−2 grid de movimento, raio 3–4 grid e prisão.",
+              "cost_text": "",
+              "icon": "❄️",
+              "accent": "#74c0fc",
+              "is_root": false,
+              "parent_id": "arcana/evocacao",
+              "requires": {},
+              "branch": "Evocação",
+              "domain_id": "arcana"
+            },
+            {
+              "id": "arcana/projetil-igneo",
+              "name": "Projétil Ígneo",
+              "detail": "1d10+INT, alvo único.",
+              "cost_text": "1 ação + 1 PM",
+              "icon": "☄️",
+              "accent": "#ff6b6b",
+              "is_root": false,
+              "parent_id": "arcana/chama",
+              "requires": {
+                "INT": 3
+              },
+              "branch": "Evocação",
+              "domain_id": "arcana"
+            },
+            {
+              "id": "arcana/explosao",
+              "name": "Explosão",
+              "detail": "2d8 em cone 3 grid (fogo).",
+              "cost_text": "2 ações + 2 PM",
+              "icon": "💥",
+              "accent": "#ff6b6b",
+              "is_root": false,
+              "parent_id": "arcana/projetil-igneo",
+              "requires": {
+                "INT": 4
+              },
+              "branch": "Evocação",
+              "domain_id": "arcana"
+            },
+            {
+              "id": "arcana/inferno",
+              "name": "Inferno",
+              "detail": "3d8 raio 4 grid; ignora resistência a fogo.",
+              "cost_text": "3 ações + 3 PM",
+              "icon": "🌋",
+              "accent": "#ff6b6b",
+              "is_root": false,
+              "parent_id": "arcana/explosao",
+              "requires": {
+                "INT": 6
+              },
+              "branch": "Evocação",
+              "domain_id": "arcana"
+            },
+            {
+              "id": "arcana/meteoro-igneo",
+              "name": "Meteoro Ígneo",
+              "detail": "4d10 raio 6 grid (fogo).",
+              "cost_text": "4 ações + 4 PM",
+              "icon": "🌠",
+              "accent": "#ff6b6b",
+              "is_root": false,
+              "parent_id": "arcana/inferno",
+              "requires": {
+                "INT": 8
+              },
+              "branch": "Evocação",
+              "domain_id": "arcana"
+            },
+            {
+              "id": "arcana/faisca",
+              "name": "Faísca",
+              "detail": "1d8+INT; se crítico, Atordoado 1 turno.",
+              "cost_text": "1 ação + 1 PM",
+              "icon": "⚡",
+              "accent": "#ffd43b",
+              "is_root": false,
+              "parent_id": "arcana/raio",
+              "requires": {
+                "INT": 3
+              },
+              "branch": "Evocação",
+              "domain_id": "arcana"
+            },
+            {
+              "id": "arcana/tempestade",
+              "name": "Tempestade",
+              "detail": "2d6 em linha 6 grid.",
+              "cost_text": "2 ações + 2 PM",
+              "icon": "🌩️",
+              "accent": "#ffd43b",
+              "is_root": false,
+              "parent_id": "arcana/faisca",
+              "requires": {
+                "INT": 4
+              },
+              "branch": "Evocação",
+              "domain_id": "arcana"
+            },
+            {
+              "id": "arcana/destruicao",
+              "name": "Destruição",
+              "detail": "3d8 em linha 6 grid; Atordoado (TDD CON).",
+              "cost_text": "3 ações + 3 PM",
+              "icon": "💫",
+              "accent": "#ffd43b",
+              "is_root": false,
+              "parent_id": "arcana/tempestade",
+              "requires": {
+                "INT": 6
+              },
+              "branch": "Evocação",
+              "domain_id": "arcana"
+            },
+            {
+              "id": "arcana/tempestade-primordial",
+              "name": "Tempestade Primordial",
+              "detail": "4d8 linha 10 grid; Atordoado (TDD CON −2).",
+              "cost_text": "4 ações + 4 PM",
+              "icon": "🌩️",
+              "accent": "#ffd43b",
+              "is_root": false,
+              "parent_id": "arcana/destruicao",
+              "requires": {
+                "INT": 8
+              },
+              "branch": "Evocação",
+              "domain_id": "arcana"
+            },
+            {
+              "id": "arcana/lamina-de-gelo",
+              "name": "Lâmina de Gelo",
+              "detail": "1d8+INT; alvo −1 grid de movimento.",
+              "cost_text": "1 ação + 1 PM",
+              "icon": "🗡️",
+              "accent": "#74c0fc",
+              "is_root": false,
+              "parent_id": "arcana/gelo",
+              "requires": {
+                "INT": 3
+              },
+              "branch": "Evocação",
+              "domain_id": "arcana"
+            },
+            {
+              "id": "arcana/prisao-glacial",
+              "name": "Prisão Glacial",
+              "detail": "Prende alvo (TDD CON). Fora: sela passagem 1 cena.",
+              "cost_text": "2 ações + 3 PM",
+              "icon": "🧊",
+              "accent": "#74c0fc",
+              "is_root": false,
+              "parent_id": "arcana/lamina-de-gelo",
+              "requires": {
+                "INT": 5
+              },
+              "branch": "Evocação",
+              "domain_id": "arcana"
+            },
+            {
+              "id": "arcana/nevasca",
+              "name": "Nevasca",
+              "detail": "2d6 raio 3 grid; terreno difícil 2 rodadas.",
+              "cost_text": "3 ações + 2 PM",
+              "icon": "❄️",
+              "accent": "#74c0fc",
+              "is_root": false,
+              "parent_id": "arcana/prisao-glacial",
+              "requires": {
+                "INT": 6
+              },
+              "branch": "Evocação",
+              "domain_id": "arcana"
+            },
+            {
+              "id": "arcana/era-glacial",
+              "name": "Era Glacial",
+              "detail": "Raio 4 grid: inimigos −2 grid de movimento; 3d8 gelo (TDD CON pela metade).",
+              "cost_text": "4 ações + 4 PM",
+              "icon": "🧊",
+              "accent": "#74c0fc",
+              "is_root": false,
+              "parent_id": "arcana/nevasca",
+              "requires": {
+                "INT": 8
+              },
+              "branch": "Evocação",
+              "domain_id": "arcana"
+            }
+          ]
+        },
+        {
+          "id": "invocacao",
+          "name": "Invocação",
+          "pillar": "Combate",
+          "nodes": [
+            {
+              "id": "arcana/invocacao",
+              "name": "Invocação",
+              "detail": "Familiar frágil (CA 12, PV 8, 1d4). Age no seu turno.",
+              "cost_text": "2 ações + 2 PM",
+              "icon": "👻",
+              "accent": "",
+              "is_root": true,
+              "parent_id": null,
+              "requires": {},
+              "branch": "Invocação",
+              "domain_id": "arcana"
+            },
+            {
+              "id": "arcana/espirito-guardiao",
+              "name": "Espírito Guardião",
+              "detail": "Familiar: +2 CA a você se adjacente.",
+              "cost_text": "1 ação + 1 PM",
+              "icon": "🐺",
+              "accent": "#ff922b",
+              "is_root": false,
+              "parent_id": "arcana/invocacao",
+              "requires": {
+                "INT": 4
+              },
+              "branch": "Invocação",
+              "domain_id": "arcana"
+            },
+            {
+              "id": "arcana/espirito-predador",
+              "name": "Espírito Predador",
+              "detail": "Familiar: ataque 1d8+INT.",
+              "cost_text": "1 ação + 1 PM",
+              "icon": "🦂",
+              "accent": "#ff6b6b",
+              "is_root": false,
+              "parent_id": "arcana/invocacao",
+              "requires": {
+                "INT": 4
+              },
+              "branch": "Invocação",
+              "domain_id": "arcana"
+            },
+            {
+              "id": "arcana/espirito-mensageiro",
+              "name": "Espírito Mensageiro",
+              "detail": "Leva mensagem 1 dia de viagem.",
+              "cost_text": "1 ação + 1 PM",
+              "icon": "🐦",
+              "accent": "#51cf66",
+              "is_root": false,
+              "parent_id": "arcana/invocacao",
+              "requires": {
+                "INT": 3,
+                "SAB": 3
+              },
+              "branch": "Invocação",
+              "domain_id": "arcana"
+            },
+            {
+              "id": "arcana/sacrificio",
+              "name": "Sacrifício",
+              "detail": "Familiar absorve 1 ataque e some.",
+              "cost_text": "Quando atacado",
+              "icon": "🛡️",
+              "accent": "#ff922b",
+              "is_root": false,
+              "parent_id": "arcana/espirito-guardiao",
+              "requires": {
+                "INT": 5
+              },
+              "branch": "Invocação",
+              "domain_id": "arcana"
+            },
+            {
+              "id": "arcana/duo",
+              "name": "Duo",
+              "detail": "2 familiares da mesma especialidade.",
+              "cost_text": "3 ações + 3 PM",
+              "icon": "👥",
+              "accent": "#ff6b6b",
+              "is_root": false,
+              "parent_id": "arcana/espirito-predador",
+              "requires": {
+                "INT": 6
+              },
+              "branch": "Invocação",
+              "domain_id": "arcana"
+            },
+            {
+              "id": "arcana/avatar",
+              "name": "Avatar",
+              "detail": "1×/dia: invocação grande 3 rodadas (PV 30, 2d8+INT).",
+              "cost_text": "5 ações + 5 PM",
+              "icon": "🐉",
+              "accent": "#51cf66",
+              "is_root": false,
+              "parent_id": "arcana/espirito-mensageiro",
+              "requires": {
+                "INT": 8
+              },
+              "branch": "Invocação",
+              "domain_id": "arcana"
+            }
+          ]
+        },
+        {
+          "id": "erudicao",
+          "name": "Erudição",
+          "pillar": "Mundo",
+          "nodes": [
+            {
+              "id": "arcana/erudicao",
+              "name": "Erudição",
+              "detail": "Identifica magia/item (INT). Combate: escudo +2 CA 1 turno.",
+              "cost_text": "1 ação + 1 PM",
+              "icon": "📜",
+              "accent": "",
+              "is_root": true,
+              "parent_id": null,
+              "requires": {},
+              "branch": "Erudição",
+              "domain_id": "arcana"
+            },
+            {
+              "id": "arcana/alquimia",
+              "name": "Alquimia",
+              "detail": "1 poção/descanso (cura 1d6, ácido ou fumaça).",
+              "cost_text": "2 ações + 1 PM",
+              "icon": "🧪",
+              "accent": "#51cf66",
+              "is_root": false,
+              "parent_id": "arcana/erudicao",
+              "requires": {
+                "INT": 4
+              },
+              "branch": "Erudição",
+              "domain_id": "arcana"
+            },
+            {
+              "id": "arcana/dissipar",
+              "name": "Dissipar",
+              "detail": "Cancela efeito mágico (INT vs potência).",
+              "cost_text": "2 ações + 2 PM",
+              "icon": "✨",
+              "accent": "#748ffc",
+              "is_root": false,
+              "parent_id": "arcana/erudicao",
+              "requires": {
+                "INT": 5
+              },
+              "branch": "Erudição",
+              "domain_id": "arcana"
+            },
+            {
+              "id": "arcana/ritual",
+              "name": "Ritual",
+              "detail": "10 min: luz, selar, mensagem a aliado.",
+              "cost_text": "3 ações + 2 PM",
+              "icon": "🕯️",
+              "accent": "#ffd43b",
+              "is_root": false,
+              "parent_id": "arcana/erudicao",
+              "requires": {
+                "INT": 6
+              },
+              "branch": "Erudição",
+              "domain_id": "arcana"
+            },
+            {
+              "id": "arcana/catalisador",
+              "name": "Catalisador",
+              "detail": "Poções curam +1d6 ou dobram duração.",
+              "cost_text": "Passivo",
+              "icon": "⚗️",
+              "accent": "#51cf66",
+              "is_root": false,
+              "parent_id": "arcana/alquimia",
+              "requires": {
+                "INT": 6
+              },
+              "branch": "Erudição",
+              "domain_id": "arcana"
+            },
+            {
+              "id": "arcana/zona-anti-magia",
+              "name": "Zona Anti-Magia",
+              "detail": "Raio 3 grid: sem magia 3 rodadas.",
+              "cost_text": "4 ações + 4 PM",
+              "icon": "🚫",
+              "accent": "#748ffc",
+              "is_root": false,
+              "parent_id": "arcana/dissipar",
+              "requires": {
+                "INT": 7
+              },
+              "branch": "Erudição",
+              "domain_id": "arcana"
+            },
+            {
+              "id": "arcana/reflexao",
+              "name": "Reflexão",
+              "detail": "Reflete magia com metade do efeito.",
+              "cost_text": "Quando alvo de magia · 3 PM",
+              "icon": "🪞",
+              "accent": "#ffd43b",
+              "is_root": false,
+              "parent_id": "arcana/ritual",
+              "requires": {
+                "INT": 6
+              },
+              "branch": "Erudição",
+              "domain_id": "arcana"
+            }
+          ]
+        },
+        {
+          "id": "veu",
+          "name": "Véu",
+          "pillar": "Almas",
+          "nodes": [
+            {
+              "id": "arcana/veu",
+              "name": "Véu",
+              "detail": "Enfeitiçado (TDD SAB) — ou ilusão menor 10 min.",
+              "cost_text": "1 ação + 1 PM",
+              "icon": "💫",
+              "accent": "",
+              "is_root": true,
+              "parent_id": null,
+              "requires": {},
+              "branch": "Véu",
+              "domain_id": "arcana"
+            },
+            {
+              "id": "arcana/sugestao",
+              "name": "Sugestão",
+              "detail": "Ordem simples (TDD SAB −2) / persuasão mágica 1 cena.",
+              "cost_text": "2 ações + 2 PM",
+              "icon": "💭",
+              "accent": "",
+              "is_root": false,
+              "parent_id": "arcana/veu",
+              "requires": {
+                "INT": 4
+              },
+              "branch": "Véu",
+              "domain_id": "arcana"
+            },
+            {
+              "id": "arcana/ilusao-maior",
+              "name": "Ilusão Maior",
+              "detail": "Ilusão interativa (TDD INT).",
+              "cost_text": "2 ações + 2 PM",
+              "icon": "🌫️",
+              "accent": "",
+              "is_root": false,
+              "parent_id": "arcana/veu",
+              "requires": {
+                "INT": 5
+              },
+              "branch": "Véu",
+              "domain_id": "arcana"
+            },
+            {
+              "id": "arcana/inspirar",
+              "name": "Inspirar",
+              "detail": "Aliado +1d4 no próximo teste.",
+              "cost_text": "1 ação + 1 PM",
+              "icon": "🌟",
+              "accent": "",
+              "is_root": false,
+              "parent_id": "arcana/veu",
+              "requires": {
+                "INT": 3
+              },
+              "branch": "Véu",
+              "domain_id": "arcana"
+            },
+            {
+              "id": "arcana/dominar",
+              "name": "Dominar",
+              "detail": "Controle 1 rodada (TDD SAB −4). Fora: 1 ordem curta.",
+              "cost_text": "4 ações + 4 PM",
+              "icon": "👁️",
+              "accent": "",
+              "is_root": false,
+              "parent_id": "arcana/sugestao",
+              "requires": {
+                "INT": 8
+              },
+              "branch": "Véu",
+              "domain_id": "arcana"
+            },
+            {
+              "id": "arcana/miragem",
+              "name": "Miragem",
+              "detail": "3 cópias: 2 em 3 ataques erram você.",
+              "cost_text": "3 ações + 3 PM",
+              "icon": "👥",
+              "accent": "",
+              "is_root": false,
+              "parent_id": "arcana/ilusao-maior",
+              "requires": {
+                "INT": 7
+              },
+              "branch": "Véu",
+              "domain_id": "arcana"
+            },
+            {
+              "id": "arcana/aura-arcana",
+              "name": "Aura Arcana",
+              "detail": "Aliados a 2 grid: +1 em testes mágicos 1 cena.",
+              "cost_text": "2 ações + 2 PM",
+              "icon": "✨",
+              "accent": "",
+              "is_root": false,
+              "parent_id": "arcana/inspirar",
+              "requires": {
+                "INT": 5
+              },
+              "branch": "Véu",
+              "domain_id": "arcana"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "guarda",
+      "name": "Guarda",
+      "icon": "🛡️",
+      "accent": "#ff922b",
+      "branches": [
+        {
+          "id": "muralha",
+          "name": "Muralha",
+          "pillar": "Combate",
+          "nodes": [
+            {
+              "id": "guarda/muralha",
+              "name": "Muralha",
+              "detail": "Ação reservada × 1,5 = bônus de CA (arred. baixo).",
+              "cost_text": "Passivo",
+              "icon": "🧱",
+              "accent": "",
+              "is_root": true,
+              "parent_id": null,
+              "requires": {},
+              "branch": "Muralha",
+              "domain_id": "guarda"
+            },
+            {
+              "id": "guarda/bloqueio",
+              "name": "Bloqueio",
+              "detail": "−1d8+CON dano de 1 ataque.",
+              "cost_text": "Quando atacado",
+              "icon": "🛡️",
+              "accent": "#ffd43b",
+              "is_root": false,
+              "parent_id": "guarda/muralha",
+              "requires": {
+                "CON": 4
+              },
+              "branch": "Muralha",
+              "domain_id": "guarda"
+            },
+            {
+              "id": "guarda/interceptar",
+              "name": "Interceptar",
+              "detail": "Recebe ataque de aliado adjacente.",
+              "cost_text": "Quando aliado é atacado",
+              "icon": "⚔️",
+              "accent": "#ff6b6b",
+              "is_root": false,
+              "parent_id": "guarda/muralha",
+              "requires": {
+                "CON": 3
+              },
+              "branch": "Muralha",
+              "domain_id": "guarda"
+            },
+            {
+              "id": "guarda/postura",
+              "name": "Postura",
+              "detail": "+2 CA; inimigos adjacentes −2 vs outros.",
+              "cost_text": "1 ação",
+              "icon": "🪨",
+              "accent": "#74c0fc",
+              "is_root": false,
+              "parent_id": "guarda/muralha",
+              "requires": {
+                "CON": 4
+              },
+              "branch": "Muralha",
+              "domain_id": "guarda"
+            },
+            {
+              "id": "guarda/bloqueio-perfeito",
+              "name": "Bloqueio Perfeito",
+              "detail": "Anula 1 ataque (1×/rodada).",
+              "cost_text": "Quando atacado · 2 PM",
+              "icon": "💠",
+              "accent": "#ffd43b",
+              "is_root": false,
+              "parent_id": "guarda/bloqueio",
+              "requires": {
+                "CON": 6
+              },
+              "branch": "Muralha",
+              "domain_id": "guarda"
+            },
+            {
+              "id": "guarda/fortaleza",
+              "name": "Fortaleza",
+              "detail": "Ação reservada × 2; imune empurrão/queda.",
+              "cost_text": "Passivo",
+              "icon": "🏰",
+              "accent": "#ffd43b",
+              "is_root": false,
+              "parent_id": "guarda/bloqueio-perfeito",
+              "requires": {
+                "CON": 8
+              },
+              "branch": "Muralha",
+              "domain_id": "guarda"
+            },
+            {
+              "id": "guarda/ultimo-bastiao",
+              "name": "Último Bastião",
+              "detail": "Intercepta a até 2 grid.",
+              "cost_text": "2 ações",
+              "icon": "🏯",
+              "accent": "#ff6b6b",
+              "is_root": false,
+              "parent_id": "guarda/interceptar",
+              "requires": {
+                "CON": 7
+              },
+              "branch": "Muralha",
+              "domain_id": "guarda"
+            },
+            {
+              "id": "guarda/inabalavel",
+              "name": "Inabalável",
+              "detail": "Enquanto em Postura: imune a Empurrão.",
+              "cost_text": "Passivo",
+              "icon": "🧱",
+              "accent": "#74c0fc",
+              "is_root": false,
+              "parent_id": "guarda/postura",
+              "requires": {
+                "CON": 6
+              },
+              "branch": "Muralha",
+              "domain_id": "guarda"
+            }
+          ]
+        },
+        {
+          "id": "guardiao",
+          "name": "Guardião",
+          "pillar": "Combate",
+          "nodes": [
+            {
+              "id": "guarda/guardiao",
+              "name": "Guardião",
+              "detail": "Aura 1 grid: aliados +1 CA.",
+              "cost_text": "1 ação",
+              "icon": "⚔️",
+              "accent": "",
+              "is_root": true,
+              "parent_id": null,
+              "requires": {},
+              "branch": "Guardião",
+              "domain_id": "guarda"
+            },
+            {
+              "id": "guarda/provocar",
+              "name": "Provocar",
+              "detail": "Alvo deve atacá-lo ou fica Hesitante (TDD SAB).",
+              "cost_text": "1 ação",
+              "icon": "📣",
+              "accent": "#ff6b6b",
+              "is_root": false,
+              "parent_id": "guarda/guardiao",
+              "requires": {
+                "CON": 3,
+                "CAR": 2
+              },
+              "branch": "Guardião",
+              "domain_id": "guarda"
+            },
+            {
+              "id": "guarda/aura-expandida",
+              "name": "Aura Expandida",
+              "detail": "Aura 2 grid: +1 CA e +1 resistências.",
+              "cost_text": "2 ações",
+              "icon": "✨",
+              "accent": "#ffd43b",
+              "is_root": false,
+              "parent_id": "guarda/guardiao",
+              "requires": {
+                "SAB": 4
+              },
+              "branch": "Guardião",
+              "domain_id": "guarda"
+            },
+            {
+              "id": "guarda/linha",
+              "name": "Linha",
+              "detail": "Inimigos não atravessam você nem aliados adjacentes.",
+              "cost_text": "2 ações",
+              "icon": "⛓️",
+              "accent": "#74c0fc",
+              "is_root": false,
+              "parent_id": "guarda/guardiao",
+              "requires": {
+                "CON": 6
+              },
+              "branch": "Guardião",
+              "domain_id": "guarda"
+            },
+            {
+              "id": "guarda/desafio",
+              "name": "Desafio",
+              "detail": "Até 3 alvos; falha = Amedrontado 1 rodada.",
+              "cost_text": "2 ações",
+              "icon": "😠",
+              "accent": "#ff6b6b",
+              "is_root": false,
+              "parent_id": "guarda/provocar",
+              "requires": {
+                "CON": 5,
+                "CAR": 3
+              },
+              "branch": "Guardião",
+              "domain_id": "guarda"
+            },
+            {
+              "id": "guarda/egide",
+              "name": "Égide",
+              "detail": "Aura: imune Amedrontado/Enfeitiçado.",
+              "cost_text": "4 ações",
+              "icon": "🌟",
+              "accent": "#ffd43b",
+              "is_root": false,
+              "parent_id": "guarda/aura-expandida",
+              "requires": {
+                "SAB": 8
+              },
+              "branch": "Guardião",
+              "domain_id": "guarda"
+            },
+            {
+              "id": "guarda/muralha-viva",
+              "name": "Muralha Viva",
+              "detail": "Linha + aliados adjacentes +1 CA.",
+              "cost_text": "Passivo",
+              "icon": "🛡️",
+              "accent": "#74c0fc",
+              "is_root": false,
+              "parent_id": "guarda/linha",
+              "requires": {
+                "CON": 7
+              },
+              "branch": "Guardião",
+              "domain_id": "guarda"
+            }
+          ]
+        },
+        {
+          "id": "sustento",
+          "name": "Sustento",
+          "pillar": "Mundo",
+          "nodes": [
+            {
+              "id": "guarda/sustento",
+              "name": "Sustento",
+              "detail": "Cura 1d4+CON. Combate: só em si 1×/rodada.",
+              "cost_text": "1 ação",
+              "icon": "🏕️",
+              "accent": "",
+              "is_root": true,
+              "parent_id": null,
+              "requires": {},
+              "branch": "Sustento",
+              "domain_id": "guarda"
+            },
+            {
+              "id": "guarda/vigilia",
+              "name": "Vigília",
+              "detail": "Vigia e recupera ações; +2 percepção em guarda.",
+              "cost_text": "Passivo",
+              "icon": "🌙",
+              "accent": "",
+              "is_root": false,
+              "parent_id": "guarda/sustento",
+              "requires": {
+                "CON": 4
+              },
+              "branch": "Sustento",
+              "domain_id": "guarda"
+            },
+            {
+              "id": "guarda/toque",
+              "name": "Toque",
+              "detail": "Cura aliado 1d6+SAB; estabiliza feridos.",
+              "cost_text": "2 ações",
+              "icon": "✋",
+              "accent": "",
+              "is_root": false,
+              "parent_id": "guarda/sustento",
+              "requires": {
+                "SAB": 3
+              },
+              "branch": "Sustento",
+              "domain_id": "guarda"
+            },
+            {
+              "id": "guarda/metabolismo",
+              "name": "Metabolismo",
+              "detail": "PV = CON no início do turno; imune veneno mundano.",
+              "cost_text": "Passivo",
+              "icon": "💪",
+              "accent": "",
+              "is_root": false,
+              "parent_id": "guarda/sustento",
+              "requires": {
+                "CON": 6
+              },
+              "branch": "Sustento",
+              "domain_id": "guarda"
+            },
+            {
+              "id": "guarda/sentinela",
+              "name": "Sentinela",
+              "detail": "Grupo não é surpreendido se você vigiar.",
+              "cost_text": "Passivo",
+              "icon": "🔔",
+              "accent": "",
+              "is_root": false,
+              "parent_id": "guarda/vigilia",
+              "requires": {
+                "CON": 5,
+                "SAB": 3
+              },
+              "branch": "Sustento",
+              "domain_id": "guarda"
+            },
+            {
+              "id": "guarda/cura-em-massa",
+              "name": "Cura em Massa",
+              "detail": "1d6+SAB em aliados a 2 grid.",
+              "cost_text": "3 ações",
+              "icon": "💚",
+              "accent": "",
+              "is_root": false,
+              "parent_id": "guarda/toque",
+              "requires": {
+                "SAB": 5
+              },
+              "branch": "Sustento",
+              "domain_id": "guarda"
+            },
+            {
+              "id": "guarda/renascimento",
+              "name": "Renascimento",
+              "detail": "Aliado a 0 PV → 50% PV (1×/dia).",
+              "cost_text": "5 ações",
+              "icon": "💖",
+              "accent": "",
+              "is_root": false,
+              "parent_id": "guarda/cura-em-massa",
+              "requires": {
+                "SAB": 8
+              },
+              "branch": "Sustento",
+              "domain_id": "guarda"
+            },
+            {
+              "id": "guarda/pele-de-pedra",
+              "name": "Pele de Pedra",
+              "detail": "−3 dano físico 3 rodadas — ou resistência a clima 1 cena.",
+              "cost_text": "2 ações",
+              "icon": "🪨",
+              "accent": "",
+              "is_root": false,
+              "parent_id": "guarda/metabolismo",
+              "requires": {
+                "CON": 5
+              },
+              "branch": "Sustento",
+              "domain_id": "guarda"
+            }
+          ]
+        },
+        {
+          "id": "santuario",
+          "name": "Santuário",
+          "pillar": "Almas",
+          "nodes": [
+            {
+              "id": "guarda/santuario",
+              "name": "Santuário",
+              "detail": "Aura 1 grid +1 CA. Civis sob guarda não são prioridade hostil.",
+              "cost_text": "1 ação",
+              "icon": "🕊️",
+              "accent": "",
+              "is_root": true,
+              "parent_id": null,
+              "requires": {},
+              "branch": "Santuário",
+              "domain_id": "guarda"
+            },
+            {
+              "id": "guarda/escudo-civil",
+              "name": "Escudo Civil",
+              "detail": "Protege não-combatente a 2 grid nesta cena.",
+              "cost_text": "1 ação",
+              "icon": "🤝",
+              "accent": "",
+              "is_root": false,
+              "parent_id": "guarda/santuario",
+              "requires": {
+                "CON": 4
+              },
+              "branch": "Santuário",
+              "domain_id": "guarda"
+            },
+            {
+              "id": "guarda/refugio",
+              "name": "Refúgio",
+              "detail": "Marca local seguro: +2 em descanso curto ali.",
+              "cost_text": "2 ações",
+              "icon": "🏠",
+              "accent": "",
+              "is_root": false,
+              "parent_id": "guarda/santuario",
+              "requires": {
+                "SAB": 4
+              },
+              "branch": "Santuário",
+              "domain_id": "guarda"
+            },
+            {
+              "id": "guarda/juramento",
+              "name": "Juramento",
+              "detail": "1 protegido: +1 CA enquanto a 3 grid.",
+              "cost_text": "Passivo",
+              "icon": "🙏",
+              "accent": "",
+              "is_root": false,
+              "parent_id": "guarda/santuario",
+              "requires": {
+                "SAB": 5,
+                "CAR": 3
+              },
+              "branch": "Santuário",
+              "domain_id": "guarda"
+            },
+            {
+              "id": "guarda/escolta",
+              "name": "Escolta",
+              "detail": "Enquanto escolta: +2 CA ao civil.",
+              "cost_text": "Passivo",
+              "icon": "🛡️",
+              "accent": "",
+              "is_root": false,
+              "parent_id": "guarda/escudo-civil",
+              "requires": {
+                "CON": 5
+              },
+              "branch": "Santuário",
+              "domain_id": "guarda"
+            },
+            {
+              "id": "guarda/lar-temporario",
+              "name": "Lar Temporário",
+              "detail": "Descanso longo possível em local hostil 1×/arco.",
+              "cost_text": "3 ações",
+              "icon": "🕯️",
+              "accent": "",
+              "is_root": false,
+              "parent_id": "guarda/refugio",
+              "requires": {
+                "SAB": 6
+              },
+              "branch": "Santuário",
+              "domain_id": "guarda"
+            },
+            {
+              "id": "guarda/voto-sagrado",
+              "name": "Voto Sagrado",
+              "detail": "Se o protegido cair a 0: você age imediatamente (resposta grátis).",
+              "cost_text": "Passivo",
+              "icon": "✨",
+              "accent": "",
+              "is_root": false,
+              "parent_id": "guarda/juramento",
+              "requires": {
+                "SAB": 7
+              },
+              "branch": "Santuário",
+              "domain_id": "guarda"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trilha",
+      "name": "Trilha",
+      "icon": "💨",
+      "accent": "#f06595",
+      "branches": [
+        {
+          "id": "sombra",
+          "name": "Sombra",
+          "pillar": "Combate",
+          "nodes": [
+            {
+              "id": "trilha/sombra",
+              "name": "Sombra",
+              "detail": "1 grid grátis após ataque. Fora: +2 furtividade na cena.",
+              "cost_text": "1 ação",
+              "icon": "🌑",
+              "accent": "",
+              "is_root": true,
+              "parent_id": null,
+              "requires": {},
+              "branch": "Sombra",
+              "domain_id": "trilha"
+            },
+            {
+              "id": "trilha/assassino",
+              "name": "Assassino",
+              "detail": "Furtivo vs desprevenido: +2d6.",
+              "cost_text": "2 ações",
+              "icon": "🗡️",
+              "accent": "#ff6b6b",
+              "is_root": false,
+              "parent_id": "trilha/sombra",
+              "requires": {
+                "DES": 4
+              },
+              "branch": "Sombra",
+              "domain_id": "trilha"
+            },
+            {
+              "id": "trilha/umbral",
+              "name": "Umbral",
+              "detail": "Teleporte 3 grid entre sombras (pode fora do turno).",
+              "cost_text": "2 ações",
+              "icon": "🌫️",
+              "accent": "#74c0fc",
+              "is_root": false,
+              "parent_id": "trilha/sombra",
+              "requires": {
+                "SAB": 5
+              },
+              "branch": "Sombra",
+              "domain_id": "trilha"
+            },
+            {
+              "id": "trilha/silencio",
+              "name": "Silêncio",
+              "detail": "Golpe não alerta a 6 grid.",
+              "cost_text": "2 ações",
+              "icon": "🤫",
+              "accent": "#ffd43b",
+              "is_root": false,
+              "parent_id": "trilha/sombra",
+              "requires": {
+                "DES": 5
+              },
+              "branch": "Sombra",
+              "domain_id": "trilha"
+            },
+            {
+              "id": "trilha/assassinar",
+              "name": "Assassinar",
+              "detail": "Vs surpreso = crítico; se matar, posição oculta.",
+              "cost_text": "3 ações",
+              "icon": "🔪",
+              "accent": "#ff6b6b",
+              "is_root": false,
+              "parent_id": "trilha/assassino",
+              "requires": {
+                "DES": 7
+              },
+              "branch": "Sombra",
+              "domain_id": "trilha"
+            },
+            {
+              "id": "trilha/forma-sombria",
+              "name": "Forma Sombria",
+              "detail": "Intangível 1 rodada / atravessa fresta 1 cena.",
+              "cost_text": "3 ações",
+              "icon": "👻",
+              "accent": "#74c0fc",
+              "is_root": false,
+              "parent_id": "trilha/umbral",
+              "requires": {
+                "SAB": 8
+              },
+              "branch": "Sombra",
+              "domain_id": "trilha"
+            },
+            {
+              "id": "trilha/apagar-rastros",
+              "name": "Apagar Rastros",
+              "detail": "Furtividade: vantagem nesta cena.",
+              "cost_text": "1 ação",
+              "icon": "🌑",
+              "accent": "#ffd43b",
+              "is_root": false,
+              "parent_id": "trilha/silencio",
+              "requires": {
+                "SAB": 6
+              },
+              "branch": "Sombra",
+              "domain_id": "trilha"
+            }
+          ]
+        },
+        {
+          "id": "acrobata",
+          "name": "Acrobata",
+          "pillar": "Combate",
+          "nodes": [
+            {
+              "id": "trilha/acrobata",
+              "name": "Acrobata",
+              "detail": "Desengajar como parte do movimento (sem AO).",
+              "cost_text": "1 ação",
+              "icon": "🤸",
+              "accent": "",
+              "is_root": true,
+              "parent_id": null,
+              "requires": {},
+              "branch": "Acrobata",
+              "domain_id": "trilha"
+            },
+            {
+              "id": "trilha/esquiva",
+              "name": "Esquiva",
+              "detail": "+3 CA vs 1 ataque.",
+              "cost_text": "Quando atacado",
+              "icon": "💨",
+              "accent": "#51cf66",
+              "is_root": false,
+              "parent_id": "trilha/acrobata",
+              "requires": {
+                "DES": 4
+              },
+              "branch": "Acrobata",
+              "domain_id": "trilha"
+            },
+            {
+              "id": "trilha/parkour",
+              "name": "Parkour",
+              "detail": "Paredes 4 grid; ignora terreno difícil.",
+              "cost_text": "1 ação",
+              "icon": "🧗",
+              "accent": "#ffd43b",
+              "is_root": false,
+              "parent_id": "trilha/acrobata",
+              "requires": {
+                "DES": 5
+              },
+              "branch": "Acrobata",
+              "domain_id": "trilha"
+            },
+            {
+              "id": "trilha/momentum",
+              "name": "Momentum",
+              "detail": "+2 dano / 2 grid movidos (máx +6).",
+              "cost_text": "1 ação",
+              "icon": "🌪️",
+              "accent": "#ff922b",
+              "is_root": false,
+              "parent_id": "trilha/acrobata",
+              "requires": {
+                "DES": 6
+              },
+              "branch": "Acrobata",
+              "domain_id": "trilha"
+            },
+            {
+              "id": "trilha/esquiva-perfeita",
+              "name": "Esquiva Perfeita",
+              "detail": "Se errar: move 2 grid sem AO.",
+              "cost_text": "2 ações",
+              "icon": "✨",
+              "accent": "#51cf66",
+              "is_root": false,
+              "parent_id": "trilha/esquiva",
+              "requires": {
+                "DES": 6
+              },
+              "branch": "Acrobata",
+              "domain_id": "trilha"
+            },
+            {
+              "id": "trilha/reflexos",
+              "name": "Reflexos",
+              "detail": "Nunca surpreso; +2 esquiva.",
+              "cost_text": "Passivo",
+              "icon": "⚡",
+              "accent": "#51cf66",
+              "is_root": false,
+              "parent_id": "trilha/esquiva-perfeita",
+              "requires": {
+                "DES": 8
+              },
+              "branch": "Acrobata",
+              "domain_id": "trilha"
+            },
+            {
+              "id": "trilha/golpe-aereo",
+              "name": "Golpe Aéreo",
+              "detail": "Salta 3 grid + ataca +3d6; sem AO ao sair.",
+              "cost_text": "3 ações",
+              "icon": "🦅",
+              "accent": "#ffd43b",
+              "is_root": false,
+              "parent_id": "trilha/parkour",
+              "requires": {
+                "DES": 7
+              },
+              "branch": "Acrobata",
+              "domain_id": "trilha"
+            },
+            {
+              "id": "trilha/rajada-cinetica",
+              "name": "Rajada Cinética",
+              "detail": "Após mover 4+ grid: ataque em área 1 grid.",
+              "cost_text": "2 ações",
+              "icon": "💨",
+              "accent": "#ff922b",
+              "is_root": false,
+              "parent_id": "trilha/momentum",
+              "requires": {
+                "DES": 7
+              },
+              "branch": "Acrobata",
+              "domain_id": "trilha"
+            }
+          ]
+        },
+        {
+          "id": "caminho",
+          "name": "Caminho",
+          "pillar": "Mundo",
+          "nodes": [
+            {
+              "id": "trilha/caminho",
+              "name": "Caminho",
+              "detail": "Detecta armadilhas a 3 grid. Viagem: ignora 1 terreno difícil.",
+              "cost_text": "1 ação",
+              "icon": "🧭",
+              "accent": "",
+              "is_root": true,
+              "parent_id": null,
+              "requires": {},
+              "branch": "Caminho",
+              "domain_id": "trilha"
+            },
+            {
+              "id": "trilha/desarme",
+              "name": "Desarme",
+              "detail": "Armadilha/fechadura (DES). Combate: desarma arma.",
+              "cost_text": "1 ação",
+              "icon": "🔧",
+              "accent": "",
+              "is_root": false,
+              "parent_id": "trilha/caminho",
+              "requires": {
+                "DES": 4
+              },
+              "branch": "Caminho",
+              "domain_id": "trilha"
+            },
+            {
+              "id": "trilha/escapismo",
+              "name": "Escapismo",
+              "detail": "Livre de grilhões/Agarrado 1×/cena.",
+              "cost_text": "2 ações",
+              "icon": "🔓",
+              "accent": "",
+              "is_root": false,
+              "parent_id": "trilha/caminho",
+              "requires": {
+                "DES": 6
+              },
+              "branch": "Caminho",
+              "domain_id": "trilha"
+            },
+            {
+              "id": "trilha/guia",
+              "name": "Guia",
+              "detail": "Grupo +25% velocidade de viagem.",
+              "cost_text": "Passivo",
+              "icon": "🦅",
+              "accent": "",
+              "is_root": false,
+              "parent_id": "trilha/caminho",
+              "requires": {
+                "SAB": 5
+              },
+              "branch": "Caminho",
+              "domain_id": "trilha"
+            },
+            {
+              "id": "trilha/mestre-de-mecanismos",
+              "name": "Mestre de Mecanismos",
+              "detail": "+2 desarme; 1 falha/cena vira sucesso parcial.",
+              "cost_text": "Passivo",
+              "icon": "⚙️",
+              "accent": "",
+              "is_root": false,
+              "parent_id": "trilha/desarme",
+              "requires": {
+                "DES": 6
+              },
+              "branch": "Caminho",
+              "domain_id": "trilha"
+            },
+            {
+              "id": "trilha/fuga-perfeita",
+              "name": "Fuga Perfeita",
+              "detail": "Desengajar + 2 grid grátis.",
+              "cost_text": "1 ação",
+              "icon": "🐇",
+              "accent": "",
+              "is_root": false,
+              "parent_id": "trilha/escapismo",
+              "requires": {
+                "DES": 7
+              },
+              "branch": "Caminho",
+              "domain_id": "trilha"
+            },
+            {
+              "id": "trilha/instinto",
+              "name": "Instinto",
+              "detail": "Evita armadilha/emboscada 1×/combate.",
+              "cost_text": "2 ações",
+              "icon": "⚠️",
+              "accent": "",
+              "is_root": false,
+              "parent_id": "trilha/guia",
+              "requires": {
+                "SAB": 7
+              },
+              "branch": "Caminho",
+              "domain_id": "trilha"
+            }
+          ]
+        },
+        {
+          "id": "multidao",
+          "name": "Multidão",
+          "pillar": "Almas",
+          "nodes": [
+            {
+              "id": "trilha/multidao",
+              "name": "Multidão",
+              "detail": "+2 engano/furtividade social em multidão.",
+              "cost_text": "1 ação",
+              "icon": "👥",
+              "accent": "",
+              "is_root": true,
+              "parent_id": null,
+              "requires": {},
+              "branch": "Multidão",
+              "domain_id": "trilha"
+            },
+            {
+              "id": "trilha/mimetismo",
+              "name": "Mimetismo",
+              "detail": "Imita sotaque/postura observada na cena.",
+              "cost_text": "1 ação",
+              "icon": "🦎",
+              "accent": "",
+              "is_root": false,
+              "parent_id": "trilha/multidao",
+              "requires": {
+                "SAB": 4
+              },
+              "branch": "Multidão",
+              "domain_id": "trilha"
+            },
+            {
+              "id": "trilha/maos-rapidas",
+              "name": "Mãos Rápidas",
+              "detail": "Item como parte de ação; +2 furto.",
+              "cost_text": "Passivo",
+              "icon": "✋",
+              "accent": "",
+              "is_root": false,
+              "parent_id": "trilha/multidao",
+              "requires": {
+                "DES": 6
+              },
+              "branch": "Multidão",
+              "domain_id": "trilha"
+            },
+            {
+              "id": "trilha/sem-rastros",
+              "name": "Sem Rastros",
+              "detail": "Ação sem testemunhas óbvias (CD SAB).",
+              "cost_text": "2 ações",
+              "icon": "🤫",
+              "accent": "",
+              "is_root": false,
+              "parent_id": "trilha/multidao",
+              "requires": {
+                "SAB": 6
+              },
+              "branch": "Multidão",
+              "domain_id": "trilha"
+            },
+            {
+              "id": "trilha/persona",
+              "name": "Persona",
+              "detail": "Mantém disfarce social 1 dia (CD SAB).",
+              "cost_text": "2 ações",
+              "icon": "🎭",
+              "accent": "",
+              "is_root": false,
+              "parent_id": "trilha/mimetismo",
+              "requires": {
+                "SAB": 6,
+                "CAR": 3
+              },
+              "branch": "Multidão",
+              "domain_id": "trilha"
+            },
+            {
+              "id": "trilha/truque-de-mao",
+              "name": "Truque de Mão",
+              "detail": "Rouba/planta item miúdo sem teste se ninguém observar.",
+              "cost_text": "1 ação",
+              "icon": "🃏",
+              "accent": "",
+              "is_root": false,
+              "parent_id": "trilha/maos-rapidas",
+              "requires": {
+                "DES": 7
+              },
+              "branch": "Multidão",
+              "domain_id": "trilha"
+            },
+            {
+              "id": "trilha/sumir",
+              "name": "Sumir",
+              "detail": "Em multidão: fica Indetectável 1 cena ou até atacar.",
+              "cost_text": "3 ações",
+              "icon": "🌫️",
+              "accent": "",
+              "is_root": false,
+              "parent_id": "trilha/sem-rastros",
+              "requires": {
+                "SAB": 8
+              },
+              "branch": "Multidão",
+              "domain_id": "trilha"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "insight",
+      "name": "Insight",
+      "icon": "🎯",
+      "accent": "#ffd43b",
+      "branches": [
+        {
+          "id": "estrategista",
+          "name": "Estrategista",
+          "pillar": "Combate",
+          "nodes": [
+            {
+              "id": "insight/estrategista",
+              "name": "Estrategista",
+              "detail": "Revela 1 fraqueza/turno — ou 1 leverage fora de combate.",
+              "cost_text": "1 ação",
+              "icon": "♟️",
+              "accent": "",
+              "is_root": true,
+              "parent_id": null,
+              "requires": {},
+              "branch": "Estrategista",
+              "domain_id": "insight"
+            },
+            {
+              "id": "insight/analise",
+              "name": "Análise",
+              "detail": "CA/PV/resistências — ou 1 fato oculto.",
+              "cost_text": "1 ação",
+              "icon": "🔍",
+              "accent": "#748ffc",
+              "is_root": false,
+              "parent_id": "insight/estrategista",
+              "requires": {
+                "INT": 4
+              },
+              "branch": "Estrategista",
+              "domain_id": "insight"
+            },
+            {
+              "id": "insight/ordem",
+              "name": "Ordem",
+              "detail": "Aliado move 1 grid fora do turno sem AO.",
+              "cost_text": "1 ação",
+              "icon": "📣",
+              "accent": "#ff922b",
+              "is_root": false,
+              "parent_id": "insight/estrategista",
+              "requires": {
+                "SAB": 4
+              },
+              "branch": "Estrategista",
+              "domain_id": "insight"
+            },
+            {
+              "id": "insight/comando",
+              "name": "Comando",
+              "detail": "Aliado faz 1 ataque fora do turno.",
+              "cost_text": "2 ações",
+              "icon": "🎖️",
+              "accent": "#ff6b6b",
+              "is_root": false,
+              "parent_id": "insight/estrategista",
+              "requires": {
+                "SAB": 4
+              },
+              "branch": "Estrategista",
+              "domain_id": "insight"
+            },
+            {
+              "id": "insight/explorar",
+              "name": "Explorar",
+              "detail": "+2 acerto e ignora resistências vs analisado.",
+              "cost_text": "2 ações",
+              "icon": "🎯",
+              "accent": "#748ffc",
+              "is_root": false,
+              "parent_id": "insight/analise",
+              "requires": {
+                "INT": 5
+              },
+              "branch": "Estrategista",
+              "domain_id": "insight"
+            },
+            {
+              "id": "insight/leitura-perfeita",
+              "name": "Leitura Perfeita",
+              "detail": "Mestre declara 2 próximas ações do inimigo/NPC.",
+              "cost_text": "3 ações",
+              "icon": "📖",
+              "accent": "#748ffc",
+              "is_root": false,
+              "parent_id": "insight/explorar",
+              "requires": {
+                "INT": 7
+              },
+              "branch": "Estrategista",
+              "domain_id": "insight"
+            },
+            {
+              "id": "insight/coordenacao",
+              "name": "Coordenação",
+              "detail": "2 aliados +2 acerto — ou +2 teste social conjunto.",
+              "cost_text": "2 ações",
+              "icon": "🤝",
+              "accent": "#ff922b",
+              "is_root": false,
+              "parent_id": "insight/ordem",
+              "requires": {
+                "SAB": 6
+              },
+              "branch": "Estrategista",
+              "domain_id": "insight"
+            },
+            {
+              "id": "insight/investida",
+              "name": "Investida",
+              "detail": "Aliados movem 2 grid +2 acerto 1 rodada.",
+              "cost_text": "4 ações",
+              "icon": "⚡",
+              "accent": "#ff922b",
+              "is_root": false,
+              "parent_id": "insight/coordenacao",
+              "requires": {
+                "SAB": 8
+              },
+              "branch": "Estrategista",
+              "domain_id": "insight"
+            },
+            {
+              "id": "insight/comando-duplo",
+              "name": "Comando Duplo",
+              "detail": "2 aliados atacam fora do turno.",
+              "cost_text": "3 ações",
+              "icon": "📯",
+              "accent": "#ff6b6b",
+              "is_root": false,
+              "parent_id": "insight/comando",
+              "requires": {
+                "SAB": 6
+              },
+              "branch": "Estrategista",
+              "domain_id": "insight"
+            }
+          ]
+        },
+        {
+          "id": "armadilheiro",
+          "name": "Armadilheiro",
+          "pillar": "Combate",
+          "nodes": [
+            {
+              "id": "insight/armadilheiro",
+              "name": "Armadilheiro",
+              "detail": "Armadilha 1d8 + prende.",
+              "cost_text": "2 ações",
+              "icon": "🪤",
+              "accent": "",
+              "is_root": true,
+              "parent_id": null,
+              "requires": {},
+              "branch": "Armadilheiro",
+              "domain_id": "insight"
+            },
+            {
+              "id": "insight/aprimorada",
+              "name": "Aprimorada",
+              "detail": "2d6 + lento ou agarrado.",
+              "cost_text": "2 ações",
+              "icon": "⚙️",
+              "accent": "#ff922b",
+              "is_root": false,
+              "parent_id": "insight/armadilheiro",
+              "requires": {
+                "INT": 4
+              },
+              "branch": "Armadilheiro",
+              "domain_id": "insight"
+            },
+            {
+              "id": "insight/elemental",
+              "name": "Elemental",
+              "detail": "2d6 fogo/gelo/raio.",
+              "cost_text": "2 ações + 1 PM",
+              "icon": "🔥",
+              "accent": "#ff6b6b",
+              "is_root": false,
+              "parent_id": "insight/armadilheiro",
+              "requires": {
+                "INT": 5
+              },
+              "branch": "Armadilheiro",
+              "domain_id": "insight"
+            },
+            {
+              "id": "insight/arcana",
+              "name": "Arcana",
+              "detail": "Enfeitiça ou Paralisa (TDD SAB).",
+              "cost_text": "3 ações + 2 PM",
+              "icon": "🔮",
+              "accent": "#da77f2",
+              "is_root": false,
+              "parent_id": "insight/armadilheiro",
+              "requires": {
+                "INT": 6
+              },
+              "branch": "Armadilheiro",
+              "domain_id": "insight"
+            },
+            {
+              "id": "insight/zona",
+              "name": "Zona",
+              "detail": "3 armadilhas em 4 grid (prep).",
+              "cost_text": "4 ações",
+              "icon": "⚠️",
+              "accent": "#ff922b",
+              "is_root": false,
+              "parent_id": "insight/aprimorada",
+              "requires": {
+                "INT": 6
+              },
+              "branch": "Armadilheiro",
+              "domain_id": "insight"
+            },
+            {
+              "id": "insight/campo-minado",
+              "name": "Campo Minado",
+              "detail": "6 grid: 3d8/quadrado (prep longa).",
+              "cost_text": "5 ações",
+              "icon": "💣",
+              "accent": "#ff922b",
+              "is_root": false,
+              "parent_id": "insight/zona",
+              "requires": {
+                "INT": 8
+              },
+              "branch": "Armadilheiro",
+              "domain_id": "insight"
+            },
+            {
+              "id": "insight/explosiva",
+              "name": "Explosiva",
+              "detail": "3d6 área 2 grid ao disparar.",
+              "cost_text": "3 ações + 2 PM",
+              "icon": "🌋",
+              "accent": "#ff6b6b",
+              "is_root": false,
+              "parent_id": "insight/elemental",
+              "requires": {
+                "INT": 7
+              },
+              "branch": "Armadilheiro",
+              "domain_id": "insight"
+            },
+            {
+              "id": "insight/runa-de-contencao",
+              "name": "Runa de Contenção",
+              "detail": "Prende 1h fora de combate (TDD).",
+              "cost_text": "3 ações + 3 PM",
+              "icon": "✨",
+              "accent": "#da77f2",
+              "is_root": false,
+              "parent_id": "insight/arcana",
+              "requires": {
+                "INT": 7
+              },
+              "branch": "Armadilheiro",
+              "domain_id": "insight"
+            }
+          ]
+        },
+        {
+          "id": "investigacao",
+          "name": "Investigação",
+          "pillar": "Mundo",
+          "nodes": [
+            {
+              "id": "insight/investigacao",
+              "name": "Investigação",
+              "detail": "1 pista relevante sem teste na cena.",
+              "cost_text": "1 ação",
+              "icon": "🕵️",
+              "accent": "",
+              "is_root": true,
+              "parent_id": null,
+              "requires": {},
+              "branch": "Investigação",
+              "domain_id": "insight"
+            },
+            {
+              "id": "insight/deduzir",
+              "name": "Deduzir",
+              "detail": "Conecta 2 pistas; mestre confirma/corrige.",
+              "cost_text": "1 ação",
+              "icon": "🧩",
+              "accent": "",
+              "is_root": false,
+              "parent_id": "insight/investigacao",
+              "requires": {
+                "INT": 4
+              },
+              "branch": "Investigação",
+              "domain_id": "insight"
+            },
+            {
+              "id": "insight/plano",
+              "name": "Plano",
+              "detail": "Antes de missão: grupo +1 em 3 testes.",
+              "cost_text": "2 ações",
+              "icon": "📋",
+              "accent": "",
+              "is_root": false,
+              "parent_id": "insight/investigacao",
+              "requires": {
+                "INT": 6
+              },
+              "branch": "Investigação",
+              "domain_id": "insight"
+            },
+            {
+              "id": "insight/arquivo",
+              "name": "Arquivo",
+              "detail": "Em cidade: documento/boato em 1 hora.",
+              "cost_text": "Passivo",
+              "icon": "📎",
+              "accent": "",
+              "is_root": false,
+              "parent_id": "insight/investigacao",
+              "requires": {
+                "INT": 4,
+                "SAB": 3
+              },
+              "branch": "Investigação",
+              "domain_id": "insight"
+            },
+            {
+              "id": "insight/eureka",
+              "name": "Eureka",
+              "detail": "1×/cena: mestre revela se uma hipótese está certa.",
+              "cost_text": "2 ações",
+              "icon": "💡",
+              "accent": "",
+              "is_root": false,
+              "parent_id": "insight/deduzir",
+              "requires": {
+                "INT": 6
+              },
+              "branch": "Investigação",
+              "domain_id": "insight"
+            },
+            {
+              "id": "insight/plano-perfeito",
+              "name": "Plano Perfeito",
+              "detail": "Grupo: vantagem no 1º teste da missão.",
+              "cost_text": "3 ações",
+              "icon": "🗺️",
+              "accent": "",
+              "is_root": false,
+              "parent_id": "insight/plano",
+              "requires": {
+                "INT": 8
+              },
+              "branch": "Investigação",
+              "domain_id": "insight"
+            },
+            {
+              "id": "insight/rede-de-arquivos",
+              "name": "Rede de Arquivos",
+              "detail": "1 informante acadêmico/cidade.",
+              "cost_text": "Passivo",
+              "icon": "📚",
+              "accent": "",
+              "is_root": false,
+              "parent_id": "insight/arquivo",
+              "requires": {
+                "INT": 6
+              },
+              "branch": "Investigação",
+              "domain_id": "insight"
+            }
+          ]
+        },
+        {
+          "id": "leitura",
+          "name": "Leitura",
+          "pillar": "Almas",
+          "nodes": [
+            {
+              "id": "insight/leitura",
+              "name": "Leitura",
+              "detail": "Lê emoção/intenção (SAB vs CAR).",
+              "cost_text": "1 ação",
+              "icon": "🏛️",
+              "accent": "",
+              "is_root": true,
+              "parent_id": null,
+              "requires": {},
+              "branch": "Leitura",
+              "domain_id": "insight"
+            },
+            {
+              "id": "insight/pressao",
+              "name": "Pressão",
+              "detail": "−2 no próximo teste social do alvo.",
+              "cost_text": "2 ações",
+              "icon": "🗣️",
+              "accent": "",
+              "is_root": false,
+              "parent_id": "insight/leitura",
+              "requires": {
+                "SAB": 4
+              },
+              "branch": "Leitura",
+              "domain_id": "insight"
+            },
+            {
+              "id": "insight/contatos",
+              "name": "Contatos",
+              "detail": "1 informante por cidade visitada.",
+              "cost_text": "Passivo",
+              "icon": "🤝",
+              "accent": "",
+              "is_root": false,
+              "parent_id": "insight/leitura",
+              "requires": {
+                "CAR": 3,
+                "INT": 4
+              },
+              "branch": "Leitura",
+              "domain_id": "insight"
+            },
+            {
+              "id": "insight/farol",
+              "name": "Farol",
+              "detail": "Sabe se alguém mente nesta cena (SAB vs CAR).",
+              "cost_text": "1 ação",
+              "icon": "👁️",
+              "accent": "",
+              "is_root": false,
+              "parent_id": "insight/leitura",
+              "requires": {
+                "SAB": 5
+              },
+              "branch": "Leitura",
+              "domain_id": "insight"
+            },
+            {
+              "id": "insight/mascara",
+              "name": "Máscara",
+              "detail": "+2 engano; parece alinhado a facção 1 cena.",
+              "cost_text": "1 ação",
+              "icon": "🎭",
+              "accent": "",
+              "is_root": false,
+              "parent_id": "insight/pressao",
+              "requires": {
+                "CAR": 4,
+                "SAB": 3
+              },
+              "branch": "Leitura",
+              "domain_id": "insight"
+            },
+            {
+              "id": "insight/teia-politica",
+              "name": "Teia Política",
+              "detail": "1×/arco: reescreve 1 rumore (CD 18).",
+              "cost_text": "3 ações",
+              "icon": "👑",
+              "accent": "",
+              "is_root": false,
+              "parent_id": "insight/contatos",
+              "requires": {
+                "SAB": 7,
+                "CAR": 5
+              },
+              "branch": "Leitura",
+              "domain_id": "insight"
+            },
+            {
+              "id": "insight/veredito",
+              "name": "Veredito",
+              "detail": "Mestre confirma se um NPC é aliado/hostil secreto.",
+              "cost_text": "2 ações",
+              "icon": "🔮",
+              "accent": "",
+              "is_root": false,
+              "parent_id": "insight/farol",
+              "requires": {
+                "SAB": 7
+              },
+              "branch": "Leitura",
+              "domain_id": "insight"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voz",
+      "name": "Voz",
+      "icon": "✨",
+      "accent": "#9b59b6",
+      "branches": [
+        {
+          "id": "presenca-de-guerra",
+          "name": "Presença de Guerra",
+          "pillar": "Combate",
+          "nodes": [
+            {
+              "id": "voz/presenca-de-guerra",
+              "name": "Presença de Guerra",
+              "detail": "CAR vs SAB: Hesitante. Fora: abre/fecha porta social.",
+              "cost_text": "1 ação",
+              "icon": "😠",
+              "accent": "",
+              "is_root": true,
+              "parent_id": null,
+              "requires": {},
+              "branch": "Presença de Guerra",
+              "domain_id": "voz"
+            },
+            {
+              "id": "voz/amedrontar",
+              "name": "Amedrontar",
+              "detail": "Amedrontado 2 rodadas (TDD SAB).",
+              "cost_text": "2 ações",
+              "icon": "😱",
+              "accent": "#ff6b6b",
+              "is_root": false,
+              "parent_id": "voz/presenca-de-guerra",
+              "requires": {
+                "CAR": 4
+              },
+              "branch": "Presença de Guerra",
+              "domain_id": "voz"
+            },
+            {
+              "id": "voz/coragem",
+              "name": "Coragem",
+              "detail": "Aliados 3 grid: imunes Amedrontado; +1 acerto 3 rodadas.",
+              "cost_text": "2 ações",
+              "icon": "🦁",
+              "accent": "#ffd43b",
+              "is_root": false,
+              "parent_id": "voz/presenca-de-guerra",
+              "requires": {
+                "CAR": 4
+              },
+              "branch": "Presença de Guerra",
+              "domain_id": "voz"
+            },
+            {
+              "id": "voz/quebrar-moral",
+              "name": "Quebrar Moral",
+              "detail": "Remove buffs; −1 em testes 3 rodadas.",
+              "cost_text": "2 ações",
+              "icon": "💔",
+              "accent": "#ff922b",
+              "is_root": false,
+              "parent_id": "voz/presenca-de-guerra",
+              "requires": {
+                "CAR": 5
+              },
+              "branch": "Presença de Guerra",
+              "domain_id": "voz"
+            },
+            {
+              "id": "voz/terror",
+              "name": "Terror",
+              "detail": "Inimigos a 3 grid Amedrontados (TDD SAB −2).",
+              "cost_text": "3 ações",
+              "icon": "💀",
+              "accent": "#ff6b6b",
+              "is_root": false,
+              "parent_id": "voz/amedrontar",
+              "requires": {
+                "CAR": 6
+              },
+              "branch": "Presença de Guerra",
+              "domain_id": "voz"
+            },
+            {
+              "id": "voz/presenca-aterrorizante",
+              "name": "Presença Aterrorizante",
+              "detail": "Adjacentes: TDD SAB ou Hesitante.",
+              "cost_text": "Passivo",
+              "icon": "👹",
+              "accent": "#ff6b6b",
+              "is_root": false,
+              "parent_id": "voz/terror",
+              "requires": {
+                "CAR": 8
+              },
+              "branch": "Presença de Guerra",
+              "domain_id": "voz"
+            },
+            {
+              "id": "voz/inspiracao-heroica",
+              "name": "Inspiração Heroica",
+              "detail": "Aliado ganha turno extra (1×/combate/aliado).",
+              "cost_text": "3 ações",
+              "icon": "🌟",
+              "accent": "#ffd43b",
+              "is_root": false,
+              "parent_id": "voz/coragem",
+              "requires": {
+                "CAR": 7
+              },
+              "branch": "Presença de Guerra",
+              "domain_id": "voz"
+            },
+            {
+              "id": "voz/desespero",
+              "name": "Desespero",
+              "detail": "Alvo não recebe buffs/cura 3 rodadas (TDD SAB −2).",
+              "cost_text": "3 ações",
+              "icon": "🌑",
+              "accent": "#ff922b",
+              "is_root": false,
+              "parent_id": "voz/quebrar-moral",
+              "requires": {
+                "CAR": 7
+              },
+              "branch": "Presença de Guerra",
+              "domain_id": "voz"
+            }
+          ]
+        },
+        {
+          "id": "orador",
+          "name": "Orador",
+          "pillar": "Almas",
+          "nodes": [
+            {
+              "id": "voz/orador",
+              "name": "Orador",
+              "detail": "+2 CAR em discursos/julgamentos nesta cena.",
+              "cost_text": "1 ação",
+              "icon": "🎤",
+              "accent": "",
+              "is_root": true,
+              "parent_id": null,
+              "requires": {},
+              "branch": "Orador",
+              "domain_id": "voz"
+            },
+            {
+              "id": "voz/argumento",
+              "name": "Argumento",
+              "detail": "Revela falha lógica do oponente (mestre).",
+              "cost_text": "1 ação",
+              "icon": "⚖️",
+              "accent": "",
+              "is_root": false,
+              "parent_id": "voz/orador",
+              "requires": {
+                "CAR": 4,
+                "INT": 2
+              },
+              "branch": "Orador",
+              "domain_id": "voz"
+            },
+            {
+              "id": "voz/acalmar",
+              "name": "Acalmar",
+              "detail": "Remove Hesitante/Amedrontado de aliados a 3 grid.",
+              "cost_text": "2 ações",
+              "icon": "🕊️",
+              "accent": "",
+              "is_root": false,
+              "parent_id": "voz/orador",
+              "requires": {
+                "CAR": 5
+              },
+              "branch": "Orador",
+              "domain_id": "voz"
+            },
+            {
+              "id": "voz/voz-da-lei",
+              "name": "Voz da Lei",
+              "detail": "1 julgamento a favor/arco em assentamento (CD 16).",
+              "cost_text": "Passivo",
+              "icon": "👑",
+              "accent": "",
+              "is_root": false,
+              "parent_id": "voz/orador",
+              "requires": {
+                "CAR": 8
+              },
+              "branch": "Orador",
+              "domain_id": "voz"
+            },
+            {
+              "id": "voz/decreto",
+              "name": "Decreto",
+              "detail": "NPC inferior obedece ordem não-suicida (TDD CAR, 1×/cena).",
+              "cost_text": "3 ações",
+              "icon": "📜",
+              "accent": "",
+              "is_root": false,
+              "parent_id": "voz/argumento",
+              "requires": {
+                "CAR": 7
+              },
+              "branch": "Orador",
+              "domain_id": "voz"
+            },
+            {
+              "id": "voz/mediacao",
+              "name": "Mediação",
+              "detail": "Encerra conflito social não-violento (CD 16 CAR).",
+              "cost_text": "3 ações",
+              "icon": "🤝",
+              "accent": "",
+              "is_root": false,
+              "parent_id": "voz/acalmar",
+              "requires": {
+                "CAR": 6
+              },
+              "branch": "Orador",
+              "domain_id": "voz"
+            },
+            {
+              "id": "voz/edito",
+              "name": "Edito",
+              "detail": "Plateia grande muda de humor (CD 18).",
+              "cost_text": "4 ações",
+              "icon": "📢",
+              "accent": "",
+              "is_root": false,
+              "parent_id": "voz/voz-da-lei",
+              "requires": {
+                "CAR": 8
+              },
+              "branch": "Orador",
+              "domain_id": "voz"
+            }
+          ]
+        },
+        {
+          "id": "palco",
+          "name": "Palco",
+          "pillar": "Mundo",
+          "nodes": [
+            {
+              "id": "voz/palco",
+              "name": "Palco",
+              "detail": "Performance +2 CAR. Combate: aliado +1d4 em 1 teste.",
+              "cost_text": "1 ação",
+              "icon": "🎭",
+              "accent": "",
+              "is_root": true,
+              "parent_id": null,
+              "requires": {},
+              "branch": "Palco",
+              "domain_id": "voz"
+            },
+            {
+              "id": "voz/rede",
+              "name": "Rede",
+              "detail": "Boatos em 1h; 1 favor menor/cidade/arco.",
+              "cost_text": "Passivo",
+              "icon": "🗞️",
+              "accent": "",
+              "is_root": false,
+              "parent_id": "voz/palco",
+              "requires": {
+                "CAR": 4
+              },
+              "branch": "Palco",
+              "domain_id": "voz"
+            },
+            {
+              "id": "voz/voz-do-comando",
+              "name": "Voz do Comando",
+              "detail": "Aliado repete resistência — ou NPC reavalia recusa.",
+              "cost_text": "1 ação",
+              "icon": "📣",
+              "accent": "",
+              "is_root": false,
+              "parent_id": "voz/palco",
+              "requires": {
+                "CAR": 5
+              },
+              "branch": "Palco",
+              "domain_id": "voz"
+            },
+            {
+              "id": "voz/espetaculo",
+              "name": "Espetáculo",
+              "detail": "Distrai multidão: aliados +2 furtividade 1 cena.",
+              "cost_text": "2 ações",
+              "icon": "🎪",
+              "accent": "",
+              "is_root": false,
+              "parent_id": "voz/palco",
+              "requires": {
+                "CAR": 5
+              },
+              "branch": "Palco",
+              "domain_id": "voz"
+            },
+            {
+              "id": "voz/fama",
+              "name": "Fama",
+              "detail": "Reconhecido onde atuou.",
+              "cost_text": "Passivo",
+              "icon": "⭐",
+              "accent": "",
+              "is_root": false,
+              "parent_id": "voz/rede",
+              "requires": {
+                "CAR": 7
+              },
+              "branch": "Palco",
+              "domain_id": "voz"
+            },
+            {
+              "id": "voz/discurso",
+              "name": "Discurso",
+              "detail": "Aliados a 6 grid: +1 ação temp — ou muda humor de plateia.",
+              "cost_text": "3 ações",
+              "icon": "📯",
+              "accent": "",
+              "is_root": false,
+              "parent_id": "voz/voz-do-comando",
+              "requires": {
+                "CAR": 6
+              },
+              "branch": "Palco",
+              "domain_id": "voz"
+            },
+            {
+              "id": "voz/bis",
+              "name": "Bis",
+              "detail": "Repete efeito de Palco sem custo 1×/cena.",
+              "cost_text": "Passivo",
+              "icon": "✨",
+              "accent": "",
+              "is_root": false,
+              "parent_id": "voz/espetaculo",
+              "requires": {
+                "CAR": 7
+              },
+              "branch": "Palco",
+              "domain_id": "voz"
+            }
+          ]
+        },
+        {
+          "id": "elo",
+          "name": "Elo",
+          "pillar": "Almas",
+          "nodes": [
+            {
+              "id": "voz/elo",
+              "name": "Elo",
+              "detail": "Cura 1d6+CAR — ou 1 pergunta a espírito residual.",
+              "cost_text": "1 ação + 1 PM",
+              "icon": "🕊️",
+              "accent": "",
+              "is_root": true,
+              "parent_id": null,
+              "requires": {},
+              "branch": "Elo",
+              "domain_id": "voz"
+            },
+            {
+              "id": "voz/cura-espiritual",
+              "name": "Cura Espiritual",
+              "detail": "2d6+CAR a 3 grid.",
+              "cost_text": "2 ações + 2 PM",
+              "icon": "💚",
+              "accent": "#51cf66",
+              "is_root": false,
+              "parent_id": "voz/elo",
+              "requires": {
+                "CAR": 4
+              },
+              "branch": "Elo",
+              "domain_id": "voz"
+            },
+            {
+              "id": "voz/negociacao",
+              "name": "Negociação",
+              "detail": "+2 CAR e revela preço mínimo.",
+              "cost_text": "1 ação",
+              "icon": "🤝",
+              "accent": "",
+              "is_root": false,
+              "parent_id": "voz/elo",
+              "requires": {
+                "CAR": 4
+              },
+              "branch": "Elo",
+              "domain_id": "voz"
+            },
+            {
+              "id": "voz/exorcismo",
+              "name": "Exorcismo",
+              "detail": "Remove possessão/Enfeitiçado; 2d8 vs mortos-vivos.",
+              "cost_text": "3 ações + 3 PM",
+              "icon": "⚡",
+              "accent": "",
+              "is_root": false,
+              "parent_id": "voz/elo",
+              "requires": {
+                "SAB": 6
+              },
+              "branch": "Elo",
+              "domain_id": "voz"
+            },
+            {
+              "id": "voz/cura-maior",
+              "name": "Cura Maior",
+              "detail": "3d8+CAR e remove 1 condição.",
+              "cost_text": "3 ações + 3 PM",
+              "icon": "💖",
+              "accent": "#51cf66",
+              "is_root": false,
+              "parent_id": "voz/cura-espiritual",
+              "requires": {
+                "CAR": 6
+              },
+              "branch": "Elo",
+              "domain_id": "voz"
+            },
+            {
+              "id": "voz/restauracao-completa",
+              "name": "Restauração Completa",
+              "detail": "Cura total + remove condições (1×/dia).",
+              "cost_text": "5 ações + 5 PM",
+              "icon": "✨",
+              "accent": "#51cf66",
+              "is_root": false,
+              "parent_id": "voz/cura-maior",
+              "requires": {
+                "CAR": 8
+              },
+              "branch": "Elo",
+              "domain_id": "voz"
+            },
+            {
+              "id": "voz/acordo",
+              "name": "Acordo",
+              "detail": "Fecha trato justo: ambos ganham 1 benefício narrativo.",
+              "cost_text": "2 ações",
+              "icon": "💼",
+              "accent": "",
+              "is_root": false,
+              "parent_id": "voz/negociacao",
+              "requires": {
+                "CAR": 6
+              },
+              "branch": "Elo",
+              "domain_id": "voz"
+            },
+            {
+              "id": "voz/purificacao",
+              "name": "Purificação",
+              "detail": "Remove Envenenado, doença, maldição leve.",
+              "cost_text": "1 ação + 1 PM",
+              "icon": "🕊️",
+              "accent": "",
+              "is_root": false,
+              "parent_id": "voz/exorcismo",
+              "requires": {
+                "SAB": 4
+              },
+              "branch": "Elo",
+              "domain_id": "voz"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "oficio",
+      "name": "Ofício",
+      "icon": "🧵",
+      "accent": "#c4a35a",
+      "branches": [
+        {
+          "id": "artes",
+          "name": "Artes",
+          "pillar": "Almas",
+          "nodes": [
+            {
+              "id": "oficio/artes",
+              "name": "Artes",
+              "detail": "+2 em criação artística (música, pintura, escultura, dança, escrita). 1 obra menor por descanso longo.",
+              "cost_text": "Passivo",
+              "icon": "🎨",
+              "accent": "",
+              "is_root": true,
+              "parent_id": null,
+              "requires": {},
+              "branch": "Artes",
+              "domain_id": "oficio"
+            },
+            {
+              "id": "oficio/musica",
+              "name": "Música",
+              "detail": "Performance: +2 CAR na cena; acalma ou anima plateia (CD 12).",
+              "cost_text": "1 ação",
+              "icon": "🎵",
+              "accent": "#f06595",
+              "is_root": false,
+              "parent_id": "oficio/artes",
+              "requires": {
+                "CAR": 3
+              },
+              "branch": "Artes",
+              "domain_id": "oficio"
+            },
+            {
+              "id": "oficio/pintura",
+              "name": "Pintura",
+              "detail": "Retrato/mapa: +2 negociação com o presenteado.",
+              "cost_text": "1 ação",
+              "icon": "🖌️",
+              "accent": "#4ecdc4",
+              "is_root": false,
+              "parent_id": "oficio/artes",
+              "requires": {
+                "DES": 3
+              },
+              "branch": "Artes",
+              "domain_id": "oficio"
+            },
+            {
+              "id": "oficio/letras",
+              "name": "Letras",
+              "detail": "Contrato, poema ou panfleto: +2 em teste social escrito.",
+              "cost_text": "1 ação",
+              "icon": "✍️",
+              "accent": "#ffd43b",
+              "is_root": false,
+              "parent_id": "oficio/artes",
+              "requires": {
+                "INT": 3,
+                "CAR": 2
+              },
+              "branch": "Artes",
+              "domain_id": "oficio"
+            },
+            {
+              "id": "oficio/balada",
+              "name": "Balada",
+              "detail": "Aliados a 6 grid: +1 em 1 teste nesta cena — ou remove Hesitante.",
+              "cost_text": "2 ações",
+              "icon": "🎶",
+              "accent": "#f06595",
+              "is_root": false,
+              "parent_id": "oficio/musica",
+              "requires": {
+                "CAR": 5
+              },
+              "branch": "Artes",
+              "domain_id": "oficio"
+            },
+            {
+              "id": "oficio/obra-prima",
+              "name": "Obra-Prima",
+              "detail": "1×/arco: peça que concede favor de um NPC influente.",
+              "cost_text": "3 ações",
+              "icon": "🎼",
+              "accent": "#f06595",
+              "is_root": false,
+              "parent_id": "oficio/balada",
+              "requires": {
+                "CAR": 7
+              },
+              "branch": "Artes",
+              "domain_id": "oficio"
+            },
+            {
+              "id": "oficio/ilustracao",
+              "name": "Ilustração",
+              "detail": "Desenha cena/rosto visto: +2 Investigação do grupo.",
+              "cost_text": "1 ação",
+              "icon": "🖼️",
+              "accent": "#4ecdc4",
+              "is_root": false,
+              "parent_id": "oficio/pintura",
+              "requires": {
+                "DES": 4,
+                "INT": 2
+              },
+              "branch": "Artes",
+              "domain_id": "oficio"
+            },
+            {
+              "id": "oficio/manuscrito",
+              "name": "Manuscrito",
+              "detail": "1×/arco: texto muda humor de um bairro (CD 16).",
+              "cost_text": "3 ações",
+              "icon": "📜",
+              "accent": "#ffd43b",
+              "is_root": false,
+              "parent_id": "oficio/letras",
+              "requires": {
+                "INT": 5,
+                "CAR": 5
+              },
+              "branch": "Artes",
+              "domain_id": "oficio"
+            }
+          ]
+        },
+        {
+          "id": "artesanato",
+          "name": "Artesanato",
+          "pillar": "Mundo",
+          "nodes": [
+            {
+              "id": "oficio/artesanato",
+              "name": "Artesanato",
+              "detail": "+2 fabricar/reparar itens mundanos (roupa, móvel, ferramenta, joia). 1 reparo/descanso.",
+              "cost_text": "Passivo",
+              "icon": "🪵",
+              "accent": "",
+              "is_root": true,
+              "parent_id": null,
+              "requires": {},
+              "branch": "Artesanato",
+              "domain_id": "oficio"
+            },
+            {
+              "id": "oficio/alfaiate",
+              "name": "Alfaiate",
+              "detail": "Adapta roupa: disfarce +2 por 1 dia.",
+              "cost_text": "1 ação",
+              "icon": "✂️",
+              "accent": "#4ecdc4",
+              "is_root": false,
+              "parent_id": "oficio/artesanato",
+              "requires": {
+                "DES": 3
+              },
+              "branch": "Artesanato",
+              "domain_id": "oficio"
+            },
+            {
+              "id": "oficio/marceneiro",
+              "name": "Marceneiro",
+              "detail": "Ferramenta/arma improvisada 1d6 ou barricada 2 grid.",
+              "cost_text": "2 ações",
+              "icon": "🔨",
+              "accent": "#c4a35a",
+              "is_root": false,
+              "parent_id": "oficio/artesanato",
+              "requires": {
+                "DES": 3,
+                "FOR": 2
+              },
+              "branch": "Artesanato",
+              "domain_id": "oficio"
+            },
+            {
+              "id": "oficio/joalheiro",
+              "name": "Joalheiro",
+              "detail": "Avalia gemas; cria joia +2 CAR social 1 cena.",
+              "cost_text": "1 ação",
+              "icon": "💎",
+              "accent": "#ffd43b",
+              "is_root": false,
+              "parent_id": "oficio/artesanato",
+              "requires": {
+                "DES": 4,
+                "INT": 2
+              },
+              "branch": "Artesanato",
+              "domain_id": "oficio"
+            },
+            {
+              "id": "oficio/traje-nobre",
+              "name": "Traje Nobre",
+              "detail": "Traje: +2 CAR em cortes 1 cena.",
+              "cost_text": "2 ações",
+              "icon": "👗",
+              "accent": "#4ecdc4",
+              "is_root": false,
+              "parent_id": "oficio/alfaiate",
+              "requires": {
+                "DES": 5,
+                "CAR": 3
+              },
+              "branch": "Artesanato",
+              "domain_id": "oficio"
+            },
+            {
+              "id": "oficio/obra-estrutural",
+              "name": "Obra Estrutural",
+              "detail": "Reforça porta/ponte: +10 PV de objeto.",
+              "cost_text": "2 ações",
+              "icon": "🚪",
+              "accent": "#c4a35a",
+              "is_root": false,
+              "parent_id": "oficio/marceneiro",
+              "requires": {
+                "DES": 5
+              },
+              "branch": "Artesanato",
+              "domain_id": "oficio"
+            },
+            {
+              "id": "oficio/sinete",
+              "name": "Sinete",
+              "detail": "Selo difícil de forjar (CD 18 para copiar).",
+              "cost_text": "2 ações",
+              "icon": "💍",
+              "accent": "#ffd43b",
+              "is_root": false,
+              "parent_id": "oficio/joalheiro",
+              "requires": {
+                "DES": 6,
+                "INT": 3
+              },
+              "branch": "Artesanato",
+              "domain_id": "oficio"
+            }
+          ]
+        },
+        {
+          "id": "herbario",
+          "name": "Herbário",
+          "pillar": "Mundo",
+          "nodes": [
+            {
+              "id": "oficio/herbario",
+              "name": "Herbário",
+              "detail": "+2 plantas, remédio mundano e cozinha. Grupo se alimenta bem no acampamento.",
+              "cost_text": "Passivo",
+              "icon": "🌿",
+              "accent": "",
+              "is_root": true,
+              "parent_id": null,
+              "requires": {},
+              "branch": "Herbário",
+              "domain_id": "oficio"
+            },
+            {
+              "id": "oficio/cozinha",
+              "name": "Cozinha",
+              "detail": "Refeição: grupo +2 PV no proximo descanso curto.",
+              "cost_text": "1 ação",
+              "icon": "🍲",
+              "accent": "#51cf66",
+              "is_root": false,
+              "parent_id": "oficio/herbario",
+              "requires": {
+                "SAB": 2
+              },
+              "branch": "Herbário",
+              "domain_id": "oficio"
+            },
+            {
+              "id": "oficio/remedio",
+              "name": "Remédio",
+              "detail": "Cura 1d4+SAB ou estabiliza fora de combate.",
+              "cost_text": "1 ação",
+              "icon": "🍵",
+              "accent": "#4ecdc4",
+              "is_root": false,
+              "parent_id": "oficio/herbario",
+              "requires": {
+                "SAB": 3,
+                "INT": 2
+              },
+              "branch": "Herbário",
+              "domain_id": "oficio"
+            },
+            {
+              "id": "oficio/colheita",
+              "name": "Colheita",
+              "detail": "Ingredientes em 1h de busca (CD 14).",
+              "cost_text": "1 ação",
+              "icon": "🌾",
+              "accent": "",
+              "is_root": false,
+              "parent_id": "oficio/herbario",
+              "requires": {
+                "SAB": 4
+              },
+              "branch": "Herbário",
+              "domain_id": "oficio"
+            },
+            {
+              "id": "oficio/banquete",
+              "name": "Banquete",
+              "detail": "1×/dia: remove 1 Exausto de até 4 aliados (1h).",
+              "cost_text": "2 ações",
+              "icon": "🥧",
+              "accent": "#51cf66",
+              "is_root": false,
+              "parent_id": "oficio/cozinha",
+              "requires": {
+                "SAB": 4
+              },
+              "branch": "Herbário",
+              "domain_id": "oficio"
+            },
+            {
+              "id": "oficio/antidoto",
+              "name": "Antídoto",
+              "detail": "Remove Envenenado ou doença leve.",
+              "cost_text": "2 ações",
+              "icon": "💊",
+              "accent": "#4ecdc4",
+              "is_root": false,
+              "parent_id": "oficio/remedio",
+              "requires": {
+                "SAB": 5
+              },
+              "branch": "Herbário",
+              "domain_id": "oficio"
+            },
+            {
+              "id": "oficio/pomada",
+              "name": "Pomada",
+              "detail": "Cura 2d6 fora de combate (1×/descanso).",
+              "cost_text": "2 ações",
+              "icon": "🧴",
+              "accent": "#4ecdc4",
+              "is_root": false,
+              "parent_id": "oficio/antidoto",
+              "requires": {
+                "SAB": 6
+              },
+              "branch": "Herbário",
+              "domain_id": "oficio"
+            },
+            {
+              "id": "oficio/preparados",
+              "name": "Preparados",
+              "detail": "1 dose: sono, vigor (+1 teste) ou veneno fraco 1d4.",
+              "cost_text": "2 ações",
+              "icon": "🍄",
+              "accent": "",
+              "is_root": false,
+              "parent_id": "oficio/colheita",
+              "requires": {
+                "INT": 4,
+                "SAB": 4
+              },
+              "branch": "Herbário",
+              "domain_id": "oficio"
+            }
+          ]
+        },
+        {
+          "id": "comercio",
+          "name": "Comércio",
+          "pillar": "Almas",
+          "nodes": [
+            {
+              "id": "oficio/comercio",
+              "name": "Comércio",
+              "detail": "+2 barganha, avaliar mercadoria e achar comprador. Conhece o preço justo da região.",
+              "cost_text": "Passivo",
+              "icon": "💰",
+              "accent": "",
+              "is_root": true,
+              "parent_id": null,
+              "requires": {},
+              "branch": "Comércio",
+              "domain_id": "oficio"
+            },
+            {
+              "id": "oficio/barganha",
+              "name": "Barganha",
+              "detail": "Melhora preço em ~20% (CD CAR 12).",
+              "cost_text": "1 ação",
+              "icon": "🤝",
+              "accent": "#ffd43b",
+              "is_root": false,
+              "parent_id": "oficio/comercio",
+              "requires": {
+                "CAR": 3
+              },
+              "branch": "Comércio",
+              "domain_id": "oficio"
+            },
+            {
+              "id": "oficio/avaliacao",
+              "name": "Avaliação",
+              "detail": "Valor, falsificação ou origem de 1 item.",
+              "cost_text": "1 ação",
+              "icon": "🔎",
+              "accent": "#4ecdc4",
+              "is_root": false,
+              "parent_id": "oficio/comercio",
+              "requires": {
+                "INT": 3
+              },
+              "branch": "Comércio",
+              "domain_id": "oficio"
+            },
+            {
+              "id": "oficio/contatos-comerciais",
+              "name": "Contatos Comerciais",
+              "detail": "1 fornecedor/comprador útil por cidade.",
+              "cost_text": "Passivo",
+              "icon": "🏪",
+              "accent": "",
+              "is_root": false,
+              "parent_id": "oficio/comercio",
+              "requires": {
+                "CAR": 4
+              },
+              "branch": "Comércio",
+              "domain_id": "oficio"
+            },
+            {
+              "id": "oficio/fechamento",
+              "name": "Fechamento",
+              "detail": "1×/cena: negócio improvável (CD 16) ou revela preço mínimo.",
+              "cost_text": "2 ações",
+              "icon": "📈",
+              "accent": "#ffd43b",
+              "is_root": false,
+              "parent_id": "oficio/barganha",
+              "requires": {
+                "CAR": 5
+              },
+              "branch": "Comércio",
+              "domain_id": "oficio"
+            },
+            {
+              "id": "oficio/olho-de-mercador",
+              "name": "Olho de Mercador",
+              "detail": "Detecta golpe/contrabando no mercado (CD 14).",
+              "cost_text": "1 ação",
+              "icon": "🏦",
+              "accent": "#4ecdc4",
+              "is_root": false,
+              "parent_id": "oficio/avaliacao",
+              "requires": {
+                "INT": 5,
+                "SAB": 3
+              },
+              "branch": "Comércio",
+              "domain_id": "oficio"
+            },
+            {
+              "id": "oficio/caravana",
+              "name": "Caravana",
+              "detail": "Viaja com mercadores: +2 segurança na estrada.",
+              "cost_text": "2 ações",
+              "icon": "🚚",
+              "accent": "",
+              "is_root": false,
+              "parent_id": "oficio/contatos-comerciais",
+              "requires": {
+                "CAR": 5
+              },
+              "branch": "Comércio",
+              "domain_id": "oficio"
+            },
+            {
+              "id": "oficio/patrono",
+              "name": "Patrono",
+              "detail": "1×/arco: mercador rico financia empreitada (com dívida).",
+              "cost_text": "Passivo",
+              "icon": "👑",
+              "accent": "",
+              "is_root": false,
+              "parent_id": "oficio/caravana",
+              "requires": {
+                "CAR": 7
+              },
+              "branch": "Comércio",
+              "domain_id": "oficio"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "generals": [
+    {
+      "id": "sobrevivente",
+      "name": "Sobrevivente",
+      "kind": "Passivo",
+      "effect": "+2 PV máximos; em descanso curto recupera +2 PV extras."
+    },
+    {
+      "id": "lingua-afiada",
+      "name": "Língua Afiada",
+      "kind": "1 ação",
+      "effect": "+2 em um teste de CAR nesta cena (persuasão, engano ou intimidação)."
+    },
+    {
+      "id": "olho-clinico",
+      "name": "Olho Clínico",
+      "kind": "Passivo",
+      "effect": "+2 em testes de percepção e investigação mundanos (sem gastar ação)."
+    },
+    {
+      "id": "passo-seguro",
+      "name": "Passo Seguro",
+      "kind": "Passivo",
+      "effect": "Ignora 1 grid de terreno difícil por turno; +2 vs ser empurrado."
+    },
+    {
+      "id": "maos-de-oficio",
+      "name": "Mãos de Ofício",
+      "kind": "Passivo",
+      "effect": "+2 em um ofício escolhido (ferreiro, alquimia, ladinagem, etc.)."
+    },
+    {
+      "id": "segundo-folego",
+      "name": "Segundo Fôlego",
+      "kind": "1 ação",
+      "effect": "1×/combate: recupera PV = nível + CON."
+    },
+    {
+      "id": "iniciativa-agucada",
+      "name": "Iniciativa Aguçada",
+      "kind": "Passivo",
+      "effect": "+3 em iniciativa."
+    },
+    {
+      "id": "escudo-improvisado",
+      "name": "Escudo Improvisado",
+      "kind": "Quando atacado",
+      "effect": "+2 CA contra 1 ataque (mesmo sem escudo)."
+    },
+    {
+      "id": "pele-dura",
+      "name": "Pele Dura",
+      "kind": "Passivo",
+      "effect": "+1 CA enquanto não usar armadura pesada."
+    },
+    {
+      "id": "memoria-de-ferro",
+      "name": "Memória de Ferro",
+      "kind": "Passivo",
+      "effect": "+2 em testes de INT de conhecimento, recall e estudo."
+    },
+    {
+      "id": "sangue-frio",
+      "name": "Sangue Frio",
+      "kind": "Passivo",
+      "effect": "+2 vs medo/intimidação; 1×/cena anula Hesitante em si."
+    },
+    {
+      "id": "passo-fantasma",
+      "name": "Passo Fantasma",
+      "kind": "Passivo",
+      "effect": "+2 furtividade; 1×/combate: move 1 grid sem provocar AO."
+    },
+    {
+      "id": "voz-de-comando",
+      "name": "Voz de Comando",
+      "kind": "1 ação",
+      "effect": "1×/cena: aliado a 6 grid ganha +1 acerto no próximo ataque."
+    },
+    {
+      "id": "maos-firmes",
+      "name": "Mãos Firmes",
+      "kind": "Passivo",
+      "effect": "+2 contra desarme/soltar item; +1 dano com arma leve."
+    },
+    {
+      "id": "olhar-do-cacador",
+      "name": "Olhar do Caçador",
+      "kind": "1 ação",
+      "effect": "+2 rastreio; 1×/cena marca 1 alvo (+1 acerto 1 rodada)."
+    },
+    {
+      "id": "respiro-curto",
+      "name": "Respiro Curto",
+      "kind": "Passivo",
+      "effect": "1×/descanso curto: remove Exausto nível 1 ou 1 condição menor."
+    }
+  ],
+  "skills": [
+    {
+      "id": "atletismo-carga-empurrar-forcar-porta",
+      "name": "Atletismo, carga, empurrar, forçar porta",
+      "domains": [
+        "corpo"
+      ],
+      "attributes": [
+        "FOR"
+      ],
+      "note": "Ofício do Ferro: forja/demolição"
+    },
+    {
+      "id": "briga-duelo-ritualizado-presenca-fisica",
+      "name": "Briga, duelo ritualizado, presença física",
+      "domains": [
+        "corpo"
+      ],
+      "attributes": [
+        "FOR",
+        "DES"
+      ],
+      "note": "Duelista / Presença"
+    },
+    {
+      "id": "acrobacia-equilibrio-salto-preciso",
+      "name": "Acrobacia, equilíbrio, salto preciso",
+      "domains": [
+        "trilha"
+      ],
+      "attributes": [
+        "DES"
+      ],
+      "note": "Ramo Acrobata"
+    },
+    {
+      "id": "furtividade-esconder-se-mover-sem-ruido",
+      "name": "Furtividade, esconder-se, mover sem ruído",
+      "domains": [
+        "trilha"
+      ],
+      "attributes": [
+        "DES"
+      ],
+      "note": "Ramo Sombra"
+    },
+    {
+      "id": "disfarce-discreto-sumir-na-multidao",
+      "name": "Disfarce discreto, sumir na multidão",
+      "domains": [
+        "trilha"
+      ],
+      "attributes": [
+        "DES",
+        "CAR"
+      ],
+      "note": "Sombra / Multidão"
+    },
+    {
+      "id": "viagem-orientacao-marcha",
+      "name": "Viagem, orientação, marcha",
+      "domains": [
+        "trilha"
+      ],
+      "attributes": [
+        "SAB",
+        "CON"
+      ],
+      "note": "Ramo Caminho"
+    },
+    {
+      "id": "tiro-mira-precisao-a-distancia",
+      "name": "Tiro, mira, precisão à distância",
+      "domains": [
+        "precisao"
+      ],
+      "attributes": [
+        "DES"
+      ],
+      "note": "Ramo Atirador"
+    },
+    {
+      "id": "rastrear-ler-rastros-caca",
+      "name": "Rastrear, ler rastros, caça",
+      "domains": [
+        "precisao"
+      ],
+      "attributes": [
+        "SAB"
+      ],
+      "note": "Ramo Rastreador"
+    },
+    {
+      "id": "sobrevivencia-no-selvagem-acampar",
+      "name": "Sobrevivência no selvagem, acampar",
+      "domains": [
+        "precisao"
+      ],
+      "attributes": [
+        "SAB"
+      ],
+      "note": "Rastreador"
+    },
+    {
+      "id": "truques-de-mao-fechaduras-dispositivos",
+      "name": "Truques de mão, fechaduras, dispositivos",
+      "domains": [
+        "precisao"
+      ],
+      "attributes": [
+        "DES"
+      ],
+      "note": "Ramo Truqueiro"
+    },
+    {
+      "id": "sinais-comunicacao-a-distancia",
+      "name": "Sinais, comunicação à distância",
+      "domains": [
+        "precisao"
+      ],
+      "attributes": [
+        "INT",
+        "DES"
+      ],
+      "note": "Ramo Sinaleiro"
+    },
+    {
+      "id": "identificar-magia-ritual-conhecimento-arcano",
+      "name": "Identificar magia, ritual, conhecimento arcano",
+      "domains": [
+        "arcana"
+      ],
+      "attributes": [
+        "INT"
+      ],
+      "note": "Erudição / Evocação"
+    },
+    {
+      "id": "invocar-controlar-efeito-magico",
+      "name": "Invocar, controlar efeito mágico",
+      "domains": [
+        "arcana"
+      ],
+      "attributes": [
+        "INT"
+      ],
+      "note": "Invocação"
+    },
+    {
+      "id": "ilusao-veu-ocultar-magia",
+      "name": "Ilusão, véu, ocultar magia",
+      "domains": [
+        "arcana"
+      ],
+      "attributes": [
+        "INT"
+      ],
+      "note": "Véu"
+    },
+    {
+      "id": "bloquear-resistir-impacto-vigilia",
+      "name": "Bloquear, resistir impacto, vigília",
+      "domains": [
+        "guarda"
+      ],
+      "attributes": [
+        "CON"
+      ],
+      "note": "Muralha / Vigília"
+    },
+    {
+      "id": "proteger-aliado-cobrir-posicao",
+      "name": "Proteger aliado, cobrir posição",
+      "domains": [
+        "guarda"
+      ],
+      "attributes": [
+        "CON",
+        "FOR"
+      ],
+      "note": "Guardião"
+    },
+    {
+      "id": "sustento-resistencia-a-clima-veneno",
+      "name": "Sustento, resistência a clima/veneno",
+      "domains": [
+        "guarda"
+      ],
+      "attributes": [
+        "CON"
+      ],
+      "note": "Sustento"
+    },
+    {
+      "id": "santuario-abrigo-zona-segura",
+      "name": "Santuário, abrigo, zona segura",
+      "domains": [
+        "guarda"
+      ],
+      "attributes": [
+        "CON",
+        "SAB"
+      ],
+      "note": "Santuário"
+    },
+    {
+      "id": "percepcao-notar-detalhe-ler-cena",
+      "name": "Percepção, notar detalhe, ler cena",
+      "domains": [
+        "insight"
+      ],
+      "attributes": [
+        "SAB"
+      ],
+      "note": "Leitura"
+    },
+    {
+      "id": "investigar-analisar-pista-deduzir",
+      "name": "Investigar, analisar pista, deduzir",
+      "domains": [
+        "insight"
+      ],
+      "attributes": [
+        "INT"
+      ],
+      "note": "Investigação"
+    },
+    {
+      "id": "armadilhas-achar-armar-desarmar",
+      "name": "Armadilhas: achar, armar, desarmar",
+      "domains": [
+        "insight"
+      ],
+      "attributes": [
+        "INT",
+        "DES"
+      ],
+      "note": "Armadilheiro"
+    },
+    {
+      "id": "plano-de-batalha-coordenar-tatica",
+      "name": "Plano de batalha, coordenar tática",
+      "domains": [
+        "insight"
+      ],
+      "attributes": [
+        "INT"
+      ],
+      "note": "Estrategista"
+    },
+    {
+      "id": "leverage-social-ler-intencao",
+      "name": "Leverage social, ler intenção",
+      "domains": [
+        "insight"
+      ],
+      "attributes": [
+        "SAB",
+        "CAR"
+      ],
+      "note": "Leitura"
+    },
+    {
+      "id": "intimidar-medo-grito-de-guerra",
+      "name": "Intimidar (medo, grito de guerra)",
+      "domains": [
+        "voz"
+      ],
+      "attributes": [
+        "CAR"
+      ],
+      "note": "Presença de Guerra; físico → Corpo/FOR"
+    },
+    {
+      "id": "persuadir-negociar-oratoria",
+      "name": "Persuadir, negociar, oratória",
+      "domains": [
+        "voz"
+      ],
+      "attributes": [
+        "CAR"
+      ],
+      "note": "Orador"
+    },
+    {
+      "id": "performance-plateia-palco",
+      "name": "Performance, plateia, palco",
+      "domains": [
+        "voz",
+        "oficio"
+      ],
+      "attributes": [
+        "CAR"
+      ],
+      "note": "Palco / Artes"
+    },
+    {
+      "id": "cura-espiritual-elo-conforto",
+      "name": "Cura espiritual, elo, conforto",
+      "domains": [
+        "voz"
+      ],
+      "attributes": [
+        "CAR",
+        "SAB"
+      ],
+      "note": "Elo"
+    },
+    {
+      "id": "arte-escrita-composicao",
+      "name": "Arte, escrita, composição",
+      "domains": [
+        "oficio"
+      ],
+      "attributes": [
+        "CAR",
+        "INT"
+      ],
+      "note": "Artes"
+    },
+    {
+      "id": "artesanato-fino-costura-precisao-manual",
+      "name": "Artesanato fino, costura, precisão manual",
+      "domains": [
+        "oficio"
+      ],
+      "attributes": [
+        "DES",
+        "INT"
+      ],
+      "note": "Artesanato"
+    },
+    {
+      "id": "herbario-remedio-cozinha",
+      "name": "Herbário, remédio, cozinha",
+      "domains": [
+        "oficio"
+      ],
+      "attributes": [
+        "SAB"
+      ],
+      "note": "Herbário"
+    },
+    {
+      "id": "comercio-barganha-avaliar-preco",
+      "name": "Comércio, barganha, avaliar preço",
+      "domains": [
+        "oficio"
+      ],
+      "attributes": [
+        "CAR",
+        "INT"
+      ],
+      "note": "Comércio"
+    },
+    {
+      "id": "forja-pesada-demolicao-trabalho-bruto",
+      "name": "Forja pesada, demolição, trabalho bruto",
+      "domains": [
+        "corpo"
+      ],
+      "attributes": [
+        "FOR"
+      ],
+      "note": "Ofício do Ferro (não Ofício civil)"
+    }
+  ],
+  "weapons": [
+    {
+      "id": "adaga",
+      "name": "Adaga",
+      "damage": "1d6",
+      "kind": "Leve",
+      "props": "Finesse (usa DES), arremesso 4 grid"
+    },
+    {
+      "id": "espada-curta",
+      "name": "Espada Curta",
+      "damage": "1d6",
+      "kind": "Leve",
+      "props": "Finesse (usa DES)"
+    },
+    {
+      "id": "espada-longa",
+      "name": "Espada Longa",
+      "damage": "1d8",
+      "kind": "Média",
+      "props": "Versátil"
+    },
+    {
+      "id": "machado-de-batalha",
+      "name": "Machado de Batalha",
+      "damage": "1d8",
+      "kind": "Média",
+      "props": "—"
+    },
+    {
+      "id": "montante",
+      "name": "Montante",
+      "damage": "1d10",
+      "kind": "Pesada",
+      "props": "Duas mãos"
+    },
+    {
+      "id": "martelo-de-guerra",
+      "name": "Martelo de Guerra",
+      "damage": "1d10",
+      "kind": "Pesada",
+      "props": "Duas mãos"
+    },
+    {
+      "id": "arco-curto",
+      "name": "Arco Curto",
+      "damage": "1d6",
+      "kind": "Ranged",
+      "props": "6 grid"
+    },
+    {
+      "id": "besta-leve",
+      "name": "Besta Leve",
+      "damage": "1d8",
+      "kind": "Ranged",
+      "props": "12 grid, recarga"
+    },
+    {
+      "id": "arco-longo",
+      "name": "Arco Longo",
+      "damage": "1d8",
+      "kind": "Ranged",
+      "props": "12 grid, duas mãos"
+    }
+  ],
+  "armors": [
+    {
+      "id": "nenhuma",
+      "name": "Nenhuma",
+      "bonus_min": 0,
+      "bonus_max": 0,
+      "des_penalty": 0,
+      "for_req": 0
+    },
+    {
+      "id": "leve",
+      "name": "Leve (couro)",
+      "bonus_min": 1,
+      "bonus_max": 2,
+      "des_penalty": 0,
+      "for_req": 0
+    },
+    {
+      "id": "media",
+      "name": "Média (cota de malha)",
+      "bonus_min": 3,
+      "bonus_max": 4,
+      "des_penalty": 1,
+      "for_req": 0
+    },
+    {
+      "id": "pesada",
+      "name": "Pesada (placas)",
+      "bonus_min": 5,
+      "bonus_max": 6,
+      "des_penalty": 2,
+      "for_req": 4
+    }
+  ],
+  "shield_bonus": 2
+}

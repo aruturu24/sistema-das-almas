@@ -1,0 +1,300 @@
+{% extends "base.html" %}
+{% block title %}{{ payload.name if payload else "Ficha" }}{% endblock %}
+{% block main %}
+<nav class="mako-breadcrumb-list crumb" aria-label="Trilha">
+  <a class="mako-breadcrumb-link" href="/mesas/{{ table.id }}">{{ table.name }}</a>
+  <span class="mako-breadcrumb-sep" aria-hidden="true">/</span>
+  <span class="mako-breadcrumb-page">{{ payload.name if payload else "Ficha" }}</span>
+</nav>
+
+{% if not payload %}
+<section class="mako-window panel"><h1>Ficha vazia</h1></section>
+{% else %}
+<header class="page-head">
+  <h1>{{ payload.name }}</h1>
+  <p class="hint">{{ character.owner_name }}{% if is_owner %} · sua ficha{% endif %}</p>
+  {% if payload.concept %}<p class="lede">{{ payload.concept }}</p>{% endif %}
+  <p class="badges">
+    {% if public_sheet %}<em>Pública</em>{% endif %}
+    {% if awaiting %}<em>Aguardando o mestre</em>{% endif %}
+    {% if not character.approved_json %}<em>Fora da mesa</em>{% endif %}
+  </p>
+</header>
+
+{% if review_note %}
+<div class="mako-alert" role="status">
+  <div class="mako-alert-title">Nota do mestre</div>
+  <div class="mako-alert-description">{{ review_note }}</div>
+</div>
+{% endif %}
+
+{% if awaiting %}
+<section class="mako-window panel">
+  <h2>Proposta</h2>
+  <ul class="changes">
+    {% for line in changes %}<li>{{ line }}</li>{% endfor %}
+  </ul>
+  {% if is_gm %}
+  <div class="actions">
+    <form method="post" action="/fichas/{{ character.id }}/aprovar">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <button class="mako-button" type="submit">Aceitar</button>
+    </form>
+    <form method="post" action="/fichas/{{ character.id }}/recusar" class="reject">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <input class="mako-input" name="note" maxlength="300" placeholder="Nota para o jogador">
+      <button type="submit" class="mako-button mako-button--ghost">Recusar</button>
+    </form>
+  </div>
+  {% endif %}
+</section>
+{% endif %}
+
+{% if highlight %}
+<section class="mako-window panel roll-result">
+  <h2>{{ highlight.summary }}</h2>
+  <p>{{ highlight.detail }}</p>
+</section>
+{% endif %}
+
+<section class="mako-window panel">
+  <div class="stats">
+    <div><span>Nível</span><strong>{{ payload.level }}</strong></div>
+    <div>
+      <span>PV</span>
+      <strong>{% if hp_now is integer %}{{ hp_now }}/{{ hp_max if hp_max is integer else derived.pv }}{% else %}{{ derived.pv }}/{{ derived.pv }}{% endif %}</strong>
+    </div>
+    <div><span>CA</span><strong>{{ derived.ca }}</strong></div>
+    <div><span>PM</span><strong>{{ derived.pm }}</strong></div>
+    <div><span>Ações</span><strong>{{ derived.actions }}</strong></div>
+    <div><span>Proficiência</span><strong>+{{ derived.proficiency }}</strong></div>
+    <div><span>Movimento</span><strong>{{ derived.movement }}</strong></div>
+  </div>
+
+  {% set hp_current = hp_now if hp_now is integer else derived.pv %}
+  {% set hp_ceiling = hp_max if hp_max is integer else derived.pv %}
+  <div class="mako-gauge mako-gauge--thin" style="margin-top:14px">
+    <span class="mako-label">PV</span>
+    <div class="mako-gauge-value-col">
+      <span class="mako-num">{{ hp_current }}/{{ hp_ceiling }}</span>
+      <div class="mako-gauge-track--thin"><div class="mako-gauge-fill--hp" style="width: {{ ((hp_current / hp_ceiling * 100) if hp_ceiling else 0)|round(1) }}%"></div></div>
+    </div>
+  </div>
+  <div class="mako-gauge mako-gauge--thin" style="margin-top:8px">
+    <span class="mako-label">PM</span>
+    <div class="mako-gauge-value-col">
+      <span class="mako-num">{{ derived.pm }}</span>
+      <div class="mako-gauge-track--thin"><div class="mako-gauge-fill--mp" style="width: 100%"></div></div>
+    </div>
+  </div>
+
+  <ul class="attr-list">
+    {% for attr in attributes %}
+    <li><span>{{ attr }}</span><strong>{{ payload.attrs[attr]|signed }}</strong><small>{{ attr_names[attr] }}</small></li>
+    {% endfor %}
+  </ul>
+  {% if derived.des_penalty %}
+  <p class="hint">A armadura reduz DES em {{ derived.des_penalty }} na CA, no movimento e nas rolagens de DES.</p>
+  {% endif %}
+  {% if can_adjust_hp %}
+  <div class="hp-box">
+    <h2>Vida</h2>
+    <p class="hint">{% if is_gm %}Mestre altera na hora.{% else %}Sua mudança precisa do aceite do mestre.{% endif %}</p>
+    <form method="post" action="/fichas/{{ character.id }}/vida" class="hp-form">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <button class="mako-button mako-button--sm" type="submit" name="delta" value="-5">−5</button>
+      <button class="mako-button mako-button--sm" type="submit" name="delta" value="-1">−1</button>
+      <button class="mako-button mako-button--sm" type="submit" name="delta" value="1">+1</button>
+      <button class="mako-button mako-button--sm" type="submit" name="delta" value="5">+5</button>
+    </form>
+  </div>
+  {% endif %}
+  {% if pending_hp is integer %}
+  <div class="hp-pending">
+    <p>Pedido de vida: <strong>{{ pending_hp }}/{{ hp_max if hp_max is integer else derived.pv }}</strong></p>
+    {% if is_gm %}
+    <div class="actions">
+      <form method="post" action="/fichas/{{ character.id }}/vida/aprovar">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <button class="mako-button" type="submit">Aceitar vida</button>
+      </form>
+      <form method="post" action="/fichas/{{ character.id }}/vida/recusar">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <button type="submit" class="mako-button mako-button--ghost">Recusar</button>
+      </form>
+    </div>
+    {% else %}
+    <p class="hint">Aguardando o mestre.</p>
+    {% endif %}
+  </div>
+  {% endif %}
+</section>
+
+<section class="mako-window panel">
+  <h2>{{ derived.general_name }}</h2>
+  <p>{{ derived.general_effect }}</p>
+</section>
+
+<section class="mako-window panel">
+  <h2>Disciplinas</h2>
+  {% if groups %}
+  <p class="hint">Clique numa disciplina para ver descrição, requisitos e forks.</p>
+  {% for group in groups %}
+  <h3>{{ group.name }}</h3>
+  <ul class="node-list disc-list">
+    {% for node in group.nodes %}
+    <li>
+      <button type="button" class="disc-open"
+        data-name="{{ node.name }}"
+        data-cost="{{ node.cost_text or '' }}"
+        data-req="{{ node.req_label or 'Nenhum' }}"
+        data-detail="{{ node.detail or 'Sem descrição.' }}"
+        data-branch="{{ node.branch }}"
+        data-icon="{{ node.icon or '' }}">
+        {% if node.icon %}<span class="disc-open__icon node-icon" aria-hidden="true">{{ node.icon }}</span>{% endif %}
+        <span class="disc-open__body">
+          <strong>{{ node.name }}</strong>
+          {% if node.is_root %}<em>Raiz</em>{% endif %}
+          {% if node.detail %}<span>{{ node.detail }}</span>{% endif %}
+        </span>
+      </button>
+      <template class="disc-forks">
+        {% if node.forks %}
+        <ul class="fork-list">
+          {% for fork in node.forks %}
+          <li class="{% if fork.owned %}owned{% endif %}">
+            <strong>{{ fork.name }}</strong>{% if fork.owned %}<em>Na ficha</em>{% endif %}
+            {% if fork.req_label %}<small>{{ fork.req_label }}</small>{% endif %}
+            {% if fork.detail %}<span>{{ fork.detail }}</span>{% endif %}
+          </li>
+          {% endfor %}
+        </ul>
+        {% else %}
+        <p class="hint">Sem forks a partir daqui.</p>
+        {% endif %}
+      </template>
+    </li>
+    {% endfor %}
+  </ul>
+  {% endfor %}
+  <div id="disc-dialog" class="mako-dialog" hidden>
+    <div class="mako-dialog-backdrop" data-dialog-close></div>
+    <div class="mako-dialog-content mako-window" role="dialog" aria-modal="true" aria-labelledby="disc-title" tabindex="-1">
+      <div class="perk-layout">
+        <span id="disc-icon" class="perk-icon" aria-hidden="true"></span>
+        <div>
+          <h2 class="mako-dialog-title" id="disc-title"></h2>
+          <p id="disc-branch" class="hint"></p>
+          <p id="disc-req" class="hint"></p>
+          <p id="disc-cost" class="hint"></p>
+        </div>
+      </div>
+      <div class="mako-dialog-body">
+        <p id="disc-detail"></p>
+        <h3 class="disc-forks-title">Forks</h3>
+        <div id="disc-forks"></div>
+      </div>
+      <button type="button" class="mako-button" id="disc-close" data-dialog-close>Fechar</button>
+    </div>
+  </div>
+  {% else %}
+  <p class="hint">Nenhuma disciplina na ficha.</p>
+  {% endif %}
+</section>
+
+<section class="mako-window panel">
+  <h2>Equipamento</h2>
+  <p>Armadura: {{ armor_label }}</p>
+  {% if weapons %}
+  <ul class="node-list">
+    {% for weapon in weapons %}
+    <li><strong>{{ weapon.name }}</strong><span>{{ weapon.damage }} · {{ weapon.props }}</span></li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="hint">Sem armas listadas.</p>
+  {% endif %}
+</section>
+
+{% if payload.notes %}
+<section class="mako-window panel">
+  <h2>Notas</h2>
+  <p class="notes">{{ payload.notes }}</p>
+</section>
+{% endif %}
+
+{% if can_roll %}
+<section class="mako-window panel">
+  <h2>Rolar</h2>
+  <form method="post" action="/fichas/{{ character.id }}/rolar" class="roll-form">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <div class="roll-options">
+      <label class="check"><input type="radio" name="mode" value="normal" checked> Normal</label>
+      <label class="check"><input type="radio" name="mode" value="vantagem"> Vantagem</label>
+      <label class="check"><input type="radio" name="mode" value="desvantagem"> Desvantagem</label>
+    </div>
+    <div class="roll-attrs">
+      {% for attr in attributes %}
+      <button class="mako-button mako-button--sm" type="submit" name="roll" value="attr:{{ attr }}">{{ attr }} {{ payload.attrs[attr]|signed }}</button>
+      {% endfor %}
+    </div>
+    <ul class="skill-rolls">
+      {% for skill in skills %}
+      <li>
+        <div>
+          <strong>{{ skill.name }}</strong>
+          <span class="hint">{{ skill.note }}{% if skill.has_root %} · proficiência +{{ skill.proficiency }}{% else %} · sem disciplina{% endif %}</span>
+        </div>
+        {% if skill.attributes|length > 1 %}
+        <select class="mako-input" name="attr_{{ skill.id }}">
+          {% for attr in skill.attributes %}
+          <option value="{{ attr }}">{{ attr }}</option>
+          {% endfor %}
+        </select>
+        {% endif %}
+        <button class="mako-button mako-button--sm" type="submit" name="roll" value="skill:{{ skill.id }}">Rolar</button>
+      </li>
+      {% endfor %}
+    </ul>
+  </form>
+</section>
+<div id="roll-modal" class="mako-dialog" hidden>
+  <div class="mako-dialog-backdrop" data-dialog-close></div>
+  <div class="mako-dialog-content mako-window" role="dialog" aria-modal="true" aria-labelledby="roll-modal-title" tabindex="-1">
+    <h2 class="mako-dialog-title" id="roll-modal-title"></h2>
+    <div class="mako-dialog-body">
+      <p id="roll-modal-detail"></p>
+      <p id="roll-modal-note" class="hint"></p>
+    </div>
+    <button type="button" class="mako-button" id="roll-modal-close" data-dialog-close>Fechar</button>
+  </div>
+</div>
+{% endif %}
+
+<div class="actions">
+  {% if can_edit %}<a class="mako-button" href="/fichas/{{ character.id }}/editar">Editar</a>{% endif %}
+  {% if is_gm and character.approved_json %}
+  <form method="post" action="/fichas/{{ character.id }}/publica">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <input type="hidden" name="public" value="{{ 0 if public_sheet else 1 }}">
+    <button type="submit" class="mako-button mako-button--ghost">{{ "Tirar do público" if public_sheet else "Mostrar para a mesa" }}</button>
+  </form>
+  {% endif %}
+</div>
+
+{% if is_gm %}
+<section class="mako-window panel">
+  <h2>Discord</h2>
+  <p class="hint">Dono atual: {{ character.owner_name }} · ID {{ character.owner_discord_id }}</p>
+  <form method="post" action="/fichas/{{ character.id }}/vincular">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <div class="mako-field">
+      <label class="mako-field-label" for="discord-id">Vincular ao Discord user ID</label>
+      <input class="mako-input" id="discord-id" name="discord_id" inputmode="numeric" pattern="[0-9]{17,20}" maxlength="20" placeholder="123456789012345678" autocomplete="off" required>
+    </div>
+    <button class="mako-button" type="submit">Vincular</button>
+  </form>
+</section>
+{% endif %}
+{% endif %}
+{% endblock %}

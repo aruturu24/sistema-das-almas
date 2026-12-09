@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1440px; height: 900px; overflow: hidden; background: #f3ead7; color: #3a2e22; }
+  body { font-family: "EB Garamond", Georgia, serif; display: grid; grid-template-rows: 70px 250px 1fr 48px; }
+  nav { display: flex; gap: 28px; align-items: center; padding: 0 40px; border-bottom: 1px solid #3a2e22; font-size: 20px; }
+  nav a { color: inherit; text-decoration: none; }
+  nav .here { font-style: italic; }
+  .plates { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; padding: 22px 40px 0; }
+  .plate { border: 1px solid #3a2e22; height: 210px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; }
+  .plate i { font-size: 28px; }
+  .plate b { font-size: 16px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }
+  .fruit { background: #8e2e2a; color: #f3ead7; }
+  main { padding: 28px 40px 0; max-width: 74ch; }
+  h1 { font-weight: 500; font-size: 56px; font-style: italic; line-height: 0.95; }
+  p { font-size: 22px; line-height: 1.35; margin-top: 12px; }
+  footer { border-top: 1px solid #3a2e22; display: flex; justify-content: space-between; padding: 0 40px; align-items: center; font-size: 18px; }
+</style>
+</head>
+<body>
+  <nav>
+    <a class="here" href="#">Prefácio</a>
+    <a href="#">Criação</a>
+    <a href="#">Atributos</a>
+    <a href="#">Domínios</a>
+    <a href="#">Combate</a>
+    <a href="#">Magia</a>
+  </nav>
+  <section class="plates">
+    <div class="plate"><i>Duelista</i><b>Broto · raiz</b></div>
+    <div class="plate"><i>Lâmina</i><b>Folha · DES 4</b></div>
+    <div class="plate fruit"><i>Impacto</i><b>Fruto · FOR 4</b></div>
+    <div class="plate"><i>Marcial</i><b>Casca · 3 / 3</b></div>
+    <div class="plate"><i>Corpo</i><b>Inverno · domínio</b></div>
+  </section>
+  <main>
+    <h1>Sistema das Almas</h1>
+    <p>Alpha de playtest. Sentar à mesa, criar o personagem em cerca de meia hora e anotar o que quebrou. Não há raça nem classe: a disciplina cresce em escala fixa, do broto à casca.</p>
+    <p>Segue · Como jogar · Criação · Atributos · Os 8 domínios</p>
+  </main>
+  <footer><span>Prefácio · prancha 1</span><span>Seguinte · Como jogar</span></footer>
+</body>
+</html>

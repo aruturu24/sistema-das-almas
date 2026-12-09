@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Mesas{% endblock %} · Sistema das Almas</title>
+<script src="/static/materia/theme-boot.js?v={{ asset_v }}"></script>
+<link rel="stylesheet" href="/static/materia/mako.min.css?v={{ asset_v }}">
+<link rel="stylesheet" href="/static/mesa.css?v={{ asset_v }}">
+</head>
+<body class="mako-root {{ body_class }}" {% if scene_url %}style="background-image: url('{{ scene_url }}')"{% endif %}>
+{% if scene_url %}<div class="scene-scrim"></div>{% endif %}
+<header class="sda-shell">
+  <div class="sda-shell__inner">
+    <a class="sda-shell__brand" href="/">Sistema das Almas</a>
+    <div class="sda-shell__actions">
+      <div class="sda-theme">
+        <button type="button" class="mako-menubar-trigger" data-sda-theme-trigger aria-expanded="false" aria-haspopup="true" aria-controls="sda-theme-menu">
+          Janela · <span id="sda-theme-label">Azul clássico</span>
+        </button>
+        <div id="sda-theme-menu" class="mako-window mako-window--compact sda-theme__menu" data-sda-theme-menu hidden role="menu" aria-label="Cor da janela">
+          <button type="button" class="mako-list-item" role="menuitemradio" data-sda-theme-option="" data-selected>Azul clássico</button>
+          <button type="button" class="mako-list-item" role="menuitemradio" data-sda-theme-option="mako">Mako</button>
+          <button type="button" class="mako-list-item" role="menuitemradio" data-sda-theme-option="crimson">Carmesim</button>
+          <button type="button" class="mako-list-item" role="menuitemradio" data-sda-theme-option="amethyst">Ametista</button>
+          <button type="button" class="mako-list-item" role="menuitemradio" data-sda-theme-option="midnight">Meia-noite</button>
+          <button type="button" class="mako-list-item" role="menuitemradio" data-sda-theme-option="gold">Ouro</button>
+        </div>
+      </div>
+      {% if user %}
+      <span class="sda-who">{{ user.username }}</span>
+      <form method="post" action="/sair">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <button class="mako-button mako-button--ghost mako-button--sm" type="submit">Sair</button>
+      </form>
+      {% else %}
+      <a class="mako-button mako-button--sm" href="/auth/discord?next={{ next_path|urlencode }}">Entrar</a>
+      {% endif %}
+    </div>
+  </div>
+</header>
+<main class="{% block main_class %}{% endblock %}">
+  {% if flash %}
+  <div class="mako-alert" role="status">
+    <div class="mako-alert-title">Aviso</div>
+    <div class="mako-alert-description">{{ flash }}</div>
+  </div>
+  {% endif %}
+  {% block main %}{% endblock %}
+</main>
+<script src="/static/materia/theme.js?v={{ asset_v }}"></script>
+<script src="/static/mesa.js?v={{ asset_v }}"></script>
+</body>
+</html>

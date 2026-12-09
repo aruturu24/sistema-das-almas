@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Source+Serif+4:opsz,wght@8..60,450;8..60,600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1440px; height: 900px; overflow: hidden; background: #efece3; color: #1c1914; }
+  body { font-family: "Source Serif 4", Georgia, serif; display: grid; grid-template-columns: 88px 1fr 300px; grid-template-rows: 72px 1fr 52px; }
+  .brace { grid-row: 1 / 4; display: flex; align-items: center; justify-content: center; }
+  nav { grid-column: 2 / 4; display: flex; gap: 26px; align-items: end; padding: 0 40px 14px; border-bottom: 1px solid #9a7433; font-size: 18px; }
+  nav a { color: inherit; text-decoration: none; }
+  nav .here { border-bottom: 2px solid #9a7433; }
+  .flag { margin-left: auto; background: #9a7433; color: #efece3; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; padding: 6px 12px; }
+  main { padding: 42px 28px 0 36px; max-width: 70ch; }
+  .kicker { letter-spacing: 0.18em; text-transform: uppercase; font-size: 14px; color: #3d4a3a; }
+  h1 { font-family: Gloock, serif; font-weight: 400; font-size: 68px; line-height: 0.9; margin-top: 12px; }
+  p { font-size: 20px; line-height: 1.45; margin-top: 22px; }
+  .fwd { margin-top: 32px; font-size: 18px; }
+  .fwd b { display: block; letter-spacing: 0.16em; text-transform: uppercase; font-size: 13px; margin-bottom: 6px; }
+  aside { padding: 48px 36px 0 0; }
+  .cap { letter-spacing: 0.16em; text-transform: uppercase; font-size: 13px; color: #3d4a3a; }
+  .staff { margin-top: 28px; height: 110px; background: repeating-linear-gradient(#1c1914, #1c1914 1px, transparent 1px, transparent 22px); position: relative; }
+  .notes { position: absolute; left: 8px; right: 8px; top: 18px; display: flex; justify-content: space-between; }
+  .n { width: 54px; text-align: center; font-size: 13px; }
+  .head { width: 16px; height: 12px; border-radius: 50%; background: #9a7433; margin: 0 auto 4px; box-shadow: 8px 0 0 #9a7433; }
+  .stem { width: 1px; height: 36px; background: #1c1914; margin-left: 28px; }
+  footer { grid-column: 2 / 4; border-top: 1px solid #9a7433; display: flex; justify-content: space-between; align-items: center; padding: 0 40px; font-size: 16px; }
+</style>
+</head>
+<body>
+  <div class="brace" aria-hidden="true"><svg viewBox="0 0 48 760" width="48" height="760"><path d="M34 16 C10 16 10 200 24 270 C38 340 38 430 24 500 C10 570 10 744 34 744" fill="none" stroke="#9a7433" stroke-width="4"/></svg></div>
+  <nav>
+    <a class="here" href="#">Prefácio</a>
+    <a href="#">Criação</a>
+    <a href="#">Atributos</a>
+    <a href="#">Domínios</a>
+    <a href="#">Combate</a>
+    <a href="#">Magia</a>
+    <span class="flag">parou aqui</span>
+  </nav>
+  <main>
+    <p class="kicker">Alpha · Playtest · Movimento I</p>
+    <h1>Sistema<br>das Almas</h1>
+    <p>Este livro reúne as regras jogáveis na versão Alpha de playtest. Sentar à mesa, criar o personagem em cerca de meia hora e anotar o que quebrou.</p>
+    <p>Não há raça nem classe. Oito domínios, raízes e Pontos de Disciplina. Combate, Mundo e Almas pesam igual.</p>
+    <p class="fwd"><b>Segue</b> Como jogar · Criação · Atributos · Os 8 domínios</p>
+  </main>
+  <aside>
+    <p class="cap">Corpo · pauta</p>
+    <div class="staff"><div class="notes">
+      <div class="n"><div class="stem"></div><div class="head"></div>Duelista<br>1 ação</div>
+      <div class="n"><div class="stem"></div><div class="head"></div>Lâmina<br>DES 4</div>
+      <div class="n"><div class="stem"></div><div class="head"></div>Impacto<br>FOR 4</div>
+      <div class="n"><div class="stem"></div><div class="head"></div>Marcial<br>3 / 3</div>
+    </div></div>
+  </aside>
+  <footer><span>Prefácio</span><span>Seguinte · Como jogar</span></footer>
+</body>
+</html>

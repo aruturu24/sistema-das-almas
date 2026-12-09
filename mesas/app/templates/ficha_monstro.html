@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+{% block title %}{{ payload.name if payload else "Monstro" }}{% endblock %}
+{% block main %}
+<nav class="mako-breadcrumb-list crumb" aria-label="Trilha">
+  <a class="mako-breadcrumb-link" href="/mesas/{{ table.id }}">{{ table.name }}</a>
+  <span class="mako-breadcrumb-sep" aria-hidden="true">/</span>
+  <span class="mako-breadcrumb-page">{{ payload.name if payload else "Monstro" }}</span>
+</nav>
+
+{% if not payload %}
+<section class="mako-window panel"><h1>Ficha vazia</h1></section>
+{% else %}
+<header class="page-head">
+  <h1>{{ payload.name }}</h1>
+  <p class="hint">Monstro{% if public_sheet %} · pública{% endif %}</p>
+  {% if payload.concept %}<p class="lede">{{ payload.concept }}</p>{% endif %}
+  <p class="badges"><em>Nv {{ payload.level }}</em>{% if payload.xp %}<em>{{ payload.xp }} XP</em>{% endif %}</p>
+</header>
+
+{% if highlight %}
+<section class="mako-window panel roll-result">
+  <h2>{{ highlight.summary }}</h2>
+  <p>{{ highlight.detail }}</p>
+</section>
+{% endif %}
+
+<section class="mako-window panel">
+  <div class="stats">
+    <div>
+      <span>PV</span>
+      <strong>{% if hp_now is integer %}{{ hp_now }}/{{ hp_max }}{% else %}{{ payload.pv }}{% endif %}</strong>
+    </div>
+    <div><span>CA</span><strong>{{ payload.ca }}</strong></div>
+    <div><span>Ações</span><strong>{{ payload.actions_pool }}</strong></div>
+    <div><span>Mov.</span><strong>{{ payload.movement }}</strong></div>
+    <div><span>Acerto</span><strong>+{{ payload.attack_bonus }}</strong></div>
+    <div><span>CD</span><strong>{{ payload.cd }}</strong></div>
+  </div>
+  {% set hp_current = hp_now if hp_now is integer else payload.pv %}
+  {% set hp_ceiling = hp_max if hp_max is integer else payload.pv %}
+  <div class="mako-gauge mako-gauge--thin" style="margin-top:14px">
+    <span class="mako-label">PV</span>
+    <div class="mako-gauge-value-col">
+      <span class="mako-num">{{ hp_current }}/{{ hp_ceiling }}</span>
+      <div class="mako-gauge-track--thin"><div class="mako-gauge-fill--hp" style="width: {{ ((hp_current / hp_ceiling * 100) if hp_ceiling else 0)|round(1) }}%"></div></div>
+    </div>
+  </div>
+  {% if can_adjust_hp %}
+  <div class="hp-box">
+    <h2>Vida</h2>
+    <form method="post" action="/fichas/{{ character.id }}/vida" class="hp-form">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <button class="mako-button mako-button--sm" type="submit" name="delta" value="-5">−5</button>
+      <button class="mako-button mako-button--sm" type="submit" name="delta" value="-1">−1</button>
+      <button class="mako-button mako-button--sm" type="submit" name="delta" value="1">+1</button>
+      <button class="mako-button mako-button--sm" type="submit" name="delta" value="5">+5</button>
+    </form>
+  </div>
+  {% endif %}
+</section>
+
+{% if payload.traits %}
+<section class="mako-window panel">
+  <h2>Traços</h2>
+  <ul class="node-list">
+    {% for trait in payload.traits %}
+    <li><span>{{ trait }}</span></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+<section class="mako-window panel">
+  <h2>Ações especiais</h2>
+  <p class="hint">Pool de {{ payload.actions_pool }} ações por turno. Não usa Raiz, PD nem perícias de jogador.</p>
+  <ul class="monster-actions">
+    {% for action in payload.specials %}
+    <li class="monster-action">
+      <div class="monster-action__head">
+        <strong>{{ action.name }}</strong>
+        <em>{{ action.cost }}</em>
+        {% if action.kind == "attack" %}<em class="tag-attack">Acerto</em>{% endif %}
+        {% if action.kind == "response" %}<em class="tag-response">Resposta</em>{% endif %}
+      </div>
+      <p>{{ action.effect }}</p>
+      {% if can_roll and (action.kind == "attack" or action.damage) %}
+      <div class="monster-action__rolls">
+        {% if action.kind == "attack" %}
+        <form method="post" action="/fichas/{{ character.id }}/rolar" class="roll-form monster-roll">
+          <input type="hidden" name="csrf" value="{{ csrf }}">
+          <input type="hidden" name="mode" value="normal">
+          <button class="mako-button mako-button--sm" type="submit" name="roll" value="monster:{{ action.id }}:attack">Acerto +{{ action.bonus or payload.attack_bonus }}</button>
+        </form>
+        {% endif %}
+        {% if action.damage %}
+        <form method="post" action="/fichas/{{ character.id }}/rolar" class="roll-form monster-roll">
+          <input type="hidden" name="csrf" value="{{ csrf }}">
+          <input type="hidden" name="mode" value="normal">
+          <button type="submit" name="roll" value="monster:{{ action.id }}:damage" class="mako-button mako-button--ghost mako-button--sm">Dano {{ action.damage }}</button>
+        </form>
+        {% endif %}
+      </div>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+{% if payload.notes %}
+<section class="mako-window panel">
+  <h2>Notas</h2>
+  <p class="notes">{{ payload.notes }}</p>
+</section>
+{% endif %}
+
+{% if can_roll %}
+<div id="roll-modal" class="mako-dialog" hidden>
+  <div class="mako-dialog-backdrop" data-dialog-close></div>
+  <div class="mako-dialog-content mako-window" role="dialog" aria-modal="true" aria-labelledby="roll-modal-title" tabindex="-1">
+    <h2 class="mako-dialog-title" id="roll-modal-title"></h2>
+    <div class="mako-dialog-body">
+      <p id="roll-modal-detail"></p>
+      <p id="roll-modal-note" class="hint"></p>
+    </div>
+    <button type="button" class="mako-button" id="roll-modal-close" data-dialog-close>Fechar</button>
+  </div>
+</div>
+{% endif %}
+
+{% if is_gm %}
+<div class="actions">
+  <form method="post" action="/fichas/{{ character.id }}/publica">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <input type="hidden" name="public" value="{{ 0 if public_sheet else 1 }}">
+    <button type="submit" class="mako-button mako-button--ghost">{{ "Tirar do público" if public_sheet else "Mostrar para a mesa" }}</button>
+  </form>
+</div>
+{% endif %}
+{% endif %}
+{% endblock %}

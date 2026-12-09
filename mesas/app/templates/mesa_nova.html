@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Nova mesa{% endblock %}
+{% block main %}
+<section class="mako-window panel narrow">
+  <h1>Nova mesa</h1>
+  <p class="hint">Você vira o mestre e recebe um link de convite.</p>
+  {% if error %}
+  <div class="mako-alert mako-alert--destructive" role="alert">
+    <div class="mako-alert-title">Não deu</div>
+    <div class="mako-alert-description">{{ error }}</div>
+  </div>
+  {% endif %}
+  <form method="post" action="/mesas">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <div class="mako-field">
+      <label class="mako-field-label" for="table-name">Nome</label>
+      <input class="mako-input" id="table-name" name="name" required maxlength="60" autofocus>
+    </div>
+    <button class="mako-button" type="submit">Criar mesa</button>
+  </form>
+</section>
+{% endblock %}

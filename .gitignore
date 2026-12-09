@@ -5,6 +5,7 @@ __pycache__/
 .env
 .venv/
 venv/
+mesas/data/
 
 # Material de terceiros / não publicar
 dd-5e-livro-do-jogador-fundo-branco-biblioteca-elfica.pdf

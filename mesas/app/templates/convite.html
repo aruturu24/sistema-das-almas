@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ table.name }}{% endblock %}
+{% block main %}
+<section class="mako-window panel narrow">
+  <h1>{{ table.name }}</h1>
+  {% if already %}
+  <p>Você já está nesta mesa.</p>
+  <p><a class="mako-button" href="/mesas/{{ table.id }}">Abrir mesa</a></p>
+  {% elif user %}
+  <form method="post" action="/convite/{{ code }}">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <button class="mako-button" type="submit">Entrar na mesa</button>
+  </form>
+  {% else %}
+  <p>Entre com o Discord para sentar nesta mesa.</p>
+  <p><a class="mako-button" href="/auth/discord?next={{ next_path|urlencode }}">Entrar com Discord</a></p>
+  {% endif %}
+</section>
+{% endblock %}

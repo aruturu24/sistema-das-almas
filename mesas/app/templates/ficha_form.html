@@ -1,0 +1,222 @@
+{% extends "base.html" %}
+{% macro perk_tree(node, domain, selected, locked) %}
+<div class="stree-item" data-search="{{ (domain.name ~ ' ' ~ node.branch ~ ' ' ~ node.name ~ ' ' ~ node.detail)|lower }}">
+  <button type="button" class="skill-node {% if node.id in selected %}active{% endif %} {% if node.id in locked and node.id not in selected %}locked{% endif %}"
+    data-id="{{ node.id }}" data-name="{{ node.name }}" data-detail="{{ node.detail }}" data-cost="{{ node.cost_text }}" data-req="{{ node.req_label }}" data-icon="{{ node.icon }}"
+    style="--accent-color: {{ node.accent or domain.accent or '#38c8e8' }}" aria-pressed="{{ 'true' if node.id in selected else 'false' }}">
+    {% if node.icon %}<span class="node-icon" aria-hidden="true">{{ node.icon }}</span>{% endif %}
+    <span class="sn-name">{{ node.name }}</span>
+    {% if node.cost_text %}<span class="sn-cost">{{ node.cost_text }}</span>{% endif %}
+    {% if node.req_label %}<span class="sn-req">{{ node.req_label }}</span>{% endif %}
+  </button>
+  <input class="node-check" type="checkbox" name="nodes" value="{{ node.id }}" {% if node.id in selected %}checked{% endif %} {% if node.id in locked and node.id not in selected %}disabled{% endif %} hidden>
+  {% if node.children %}
+  <div class="stree-children">
+    {% for child in node.children %}{{ perk_tree(child, domain, selected, locked) }}{% endfor %}
+  </div>
+  {% endif %}
+</div>
+{% endmacro %}
+{% block title %}{{ heading }}{% endblock %}
+{% block main_class %}wide{% endblock %}
+{% block main %}
+<nav class="mako-breadcrumb-list crumb" aria-label="Trilha">
+  <a class="mako-breadcrumb-link" href="/mesas/{{ table.id }}">{{ table.name }}</a>
+  <span class="mako-breadcrumb-sep" aria-hidden="true">/</span>
+  <span class="mako-breadcrumb-page">{{ heading }}</span>
+</nav>
+<header class="page-head">
+  <h1>{{ heading }}</h1>
+  <p class="hint">{% if is_gm %}O mestre grava direto.{% else %}O mestre precisa aceitar antes da ficha valer na mesa.{% endif %}</p>
+</header>
+
+{% if errors %}
+<div class="mako-alert mako-alert--destructive" role="alert">
+  <div class="mako-alert-title">O servidor recusou a ficha</div>
+  <div class="mako-alert-description">
+    <ul class="errors">{% for error in errors %}<li>{{ error }}</li>{% endfor %}</ul>
+  </div>
+</div>
+{% endif %}
+
+<form id="sheet-form" method="post" action="{{ action }}" novalidate>
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+
+  <div class="sheet-editor">
+  <div class="sheet-editor__main">
+  <section class="mako-window panel form-section">
+    <div class="section-head">
+      <h2>Identidade e atributos</h2>
+      <p>Defina quem é o personagem e distribua os pontos.</p>
+    </div>
+    <div class="identity-grid">
+      <div class="mako-field">
+        <label class="mako-field-label" for="character-name">Nome</label>
+        <input class="mako-input" id="character-name" name="name" required maxlength="80" value="{{ draft.name }}">
+        <small class="field-error" id="character-name-error"></small>
+      </div>
+      <div class="mako-field">
+        <label class="mako-field-label" for="concept">Conceito</label>
+        <input class="mako-input" id="concept" name="concept" maxlength="500" value="{{ draft.concept }}">
+        <small class="field-error" id="concept-error"></small>
+      </div>
+      <div class="mako-field">
+        <label class="mako-field-label" for="level">Nível</label>
+        <input class="mako-input" id="level" name="level" type="number" min="1" max="20" required value="{{ draft.level }}">
+        <small class="field-error" id="level-error"></small>
+      </div>
+    </div>
+    <div class="attr-grid">
+      {% for attr in attributes %}
+      <div class="mako-field">
+        <label class="mako-field-label" for="attr-{{ attr }}">{{ attr }}</label>
+        <input class="mako-input attr-input" id="attr-{{ attr }}" data-attr="{{ attr }}" name="attr_{{ attr }}" type="number" min="-10" max="10" required value="{{ draft.attrs[attr] }}">
+        <p class="mako-field-desc">{{ attr_names[attr] }}</p>
+        <small class="field-error" id="attr-{{ attr }}-error"></small>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="mako-window panel form-section" id="general-section">
+    <div class="section-head">
+      <h2>Habilidade geral</h2>
+      <p>Escolha exatamente uma.</p>
+    </div>
+    <div id="general-group" class="general-list" role="radiogroup" aria-label="Uma habilidade">
+      {% for item in generals %}
+      <label>
+        <input type="radio" name="general" value="{{ item.id }}" {% if draft.general == item.id %}checked{% endif %}>
+        <span>
+          <strong>{{ item.name }}</strong>
+          <span class="hint">{{ item.effect }}</span>
+        </span>
+      </label>
+      {% endfor %}
+    </div>
+    <small class="field-error" id="general-error"></small>
+  </section>
+
+  <section class="mako-window panel form-section" id="disciplines-section">
+    <div class="section-head">
+      <h2>Disciplinas</h2>
+      <p>Comece por uma raiz. Nós seguintes exigem o pai e os atributos indicados.</p>
+    </div>
+    <div class="mako-field search-field">
+      <label class="mako-field-label" for="node-filter">Buscar nó</label>
+      <input class="mako-input" id="node-filter" type="search" placeholder="Nome, domínio ou ramo">
+    </div>
+    <small class="field-error" id="nodes-error"></small>
+    <div class="mako-tabs domain-tabs" id="domain-tabs">
+      <div class="mako-tabs-list" role="tablist">
+        {% for domain in domains %}
+        <button type="button" class="mako-tabs-tab" role="tab" id="tab-{{ domain.id }}" data-panel="{{ domain.id }}" aria-controls="panel-{{ domain.id }}" {% if loop.first %}data-selected aria-selected="true"{% else %}aria-selected="false"{% endif %}>{% if domain.icon %}<span class="tab-icon" aria-hidden="true">{{ domain.icon }}</span>{% endif %}{{ domain.name }}</button>
+        {% endfor %}
+      </div>
+      {% for domain in domains %}
+      <div class="domain-panel" role="tabpanel" id="panel-{{ domain.id }}" data-panel="{{ domain.id }}" {% if not loop.first %}hidden{% endif %} aria-labelledby="tab-{{ domain.id }}">
+        <p class="hint">Clique num nó para ver o efeito e colocar na ficha.</p>
+        {% for branch in domain.branches %}
+        <section class="tree-branch" style="--accent-color: {{ domain.accent or '#38c8e8' }}">
+          <h3 class="branch-name">{{ branch.name }}{% if branch.pillar %} <span>{{ branch.pillar }}</span>{% endif %}</h3>
+          <div class="skill-tree">
+            {% for node in branch.trees %}
+            {{ perk_tree(node, domain, selected, locked) }}
+            {% endfor %}
+          </div>
+        </section>
+        {% endfor %}
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="mako-window panel form-section">
+    <div class="section-head">
+      <h2>Equipamento</h2>
+      <p>A armadura limita o bônus e pode reduzir DES.</p>
+    </div>
+    <div class="equipment-grid">
+      <div class="mako-field">
+        <label class="mako-field-label" for="armor-tier">Armadura</label>
+        <select class="mako-input" id="armor-tier" name="armor_tier">
+          {% for armor in armors %}
+          <option value="{{ armor.id }}" data-min="{{ armor.bonus_min }}" data-max="{{ armor.bonus_max }}" data-for="{{ armor.for_req or 0 }}" data-des="{{ armor.des_penalty }}" {% if draft.armor.tier == armor.id %}selected{% endif %}>{{ armor.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="mako-field">
+        <label class="mako-field-label" for="armor-bonus">Bônus da armadura</label>
+        <input class="mako-input" id="armor-bonus" name="armor_bonus" type="number" min="0" max="6" required value="{{ draft.armor.bonus }}">
+        <small class="field-error" id="armor-bonus-error"></small>
+      </div>
+    </div>
+    <p class="hint" id="armor-help">Leve +1 a +2. Média +3 a +4 e −1 DES. Pesada +5 a +6, −2 DES, FOR 4.</p>
+    <small class="field-error" id="armor-tier-error"></small>
+    <label class="check"><input type="checkbox" name="shield" value="1" {% if draft.shield %}checked{% endif %}> Escudo (+2 CA)</label>
+    <h3>Armas</h3>
+    <div class="choice-list">
+      {% for weapon in weapons %}
+      <label class="check">
+        <input type="checkbox" name="weapons" value="{{ weapon.id }}" {% if weapon.id in draft.weapons %}checked{% endif %}>
+        <span><strong>{{ weapon.name }}</strong> <span class="hint">{{ weapon.damage }} · {{ weapon.props }}</span></span>
+      </label>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="mako-window panel form-section">
+    <div class="section-head">
+      <h2>Notas e envio</h2>
+      <p>Registre detalhes livres. As regras ainda serão conferidas no servidor.</p>
+    </div>
+    <div class="mako-field">
+      <label class="mako-field-label" for="notes">Notas</label>
+      <textarea class="mako-textarea" id="notes" name="notes" maxlength="4000" rows="5">{{ draft.notes }}</textarea>
+      <small class="field-error" id="notes-error"></small>
+    </div>
+    <button class="mako-button" id="submit-sheet" type="submit">{% if is_gm %}Salvar na ficha{% else %}Enviar para o mestre{% endif %}</button>
+  </section>
+  </div>
+
+  <aside class="sheet-editor__status" aria-label="Estado da ficha">
+    <section class="mako-window panel status-panel">
+      <h2>Resumo da ficha</h2>
+      <div class="meter-block">
+        <div><span>Atributos</span><strong id="attr-left">{% if budget %}{{ budget.spent }} / {{ budget.budget }}{% else %}—{% endif %}</strong></div>
+        <div class="mako-gauge-track--boxed"><div id="attr-meter-fill" class="mako-gauge-fill--exp" style="width:0%"></div></div>
+        <progress id="attr-meter" max="10" value="0" hidden></progress>
+      </div>
+      <div class="meter-block">
+        <div><span>PD</span><strong id="pd-left">{% if budget %}{{ budget.pd }} / {{ budget.pd_budget }}{% else %}—{% endif %}</strong></div>
+        <div class="mako-gauge-track--boxed"><div id="pd-meter-fill" class="mako-gauge-fill--limit" style="width:0%"></div></div>
+        <progress id="pd-meter" max="1" value="0" hidden></progress>
+      </div>
+      <div id="client-errors" class="validation-summary" role="alert" tabindex="-1" hidden>
+        <strong>Revise antes de enviar</strong>
+        <ul></ul>
+      </div>
+      <p id="ready-state" class="ready-state">Preencha a ficha para validar.</p>
+    </section>
+  </aside>
+  </div>
+</form>
+<script id="node-catalog" type="application/json">{{ node_catalog|safe }}</script>
+<div id="perk-dialog" class="mako-dialog" hidden>
+  <div class="mako-dialog-backdrop" data-dialog-close></div>
+  <div class="mako-dialog-content mako-window" role="dialog" aria-modal="true" aria-labelledby="perk-title" tabindex="-1">
+    <div class="perk-layout">
+      <span id="perk-icon" class="perk-icon" aria-hidden="true"></span>
+      <div>
+        <h2 class="mako-dialog-title" id="perk-title"></h2>
+        <p id="perk-req" class="hint"></p>
+        <p id="perk-cost" class="hint"></p>
+      </div>
+    </div>
+    <div class="mako-dialog-body">
+      <p id="perk-detail"></p>
+    </div>
+    <button type="button" class="mako-button" id="perk-toggle">Colocar na ficha</button>
+  </div>
+</div>
+{% endblock %}

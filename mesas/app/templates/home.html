@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Entrar{% endblock %}
+{% block main %}
+<section class="mako-window hero">
+  <h1>Mesas</h1>
+  <p class="lede">O mestre abre a mesa, convida o grupo e cada pessoa guarda a própria ficha.</p>
+  {% if user %}
+  <p><a class="mako-button" href="/mesas/nova">Nova mesa</a></p>
+  {% if tables %}
+  <ul class="cards">
+    {% for table in tables %}
+    <li>
+      <a href="/mesas/{{ table.id }}">
+        <strong>{{ table.name }}</strong>
+        <span>{{ "Mestre" if table.role == "gm" else "Jogador" }}</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="hint">Você ainda não está em nenhuma mesa.</p>
+  {% endif %}
+  {% else %}
+  <p><a class="mako-button" href="/auth/discord?next={{ next_path|urlencode }}">Entrar com Discord</a></p>
+  {% endif %}
+</section>
+{% endblock %}

@@ -483,14 +483,14 @@ Trama mágica. Evocação tem três forks elementais (Fogo, Relâmpago, Gelo) �
 
 
 <div class="skill-tree-print">
-<div class="stp-node stp-root"><div class="stp-name">Evocação</div><div class="stp-meta">1 ação + 1 PM</div><div class="stp-detail">Magia elemental básica 1d6+INT. Fora: acende/aquece/apaga área pequena. Elementos abaixo são forks: pode aprofundar mais de um, na ordem de cada linha.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Chama</div><div class="stp-meta">REQ Evocação</div><div class="stp-detail">Fork Fogo: dano em área e queima.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Projétil Ígneo</div><div class="stp-meta">1 ação + 1 PM · REQ Chama · INT 3</div><div class="stp-detail">1d10+INT, alvo único.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Explosão</div><div class="stp-meta">2 ações + 2 PM · REQ Projétil Ígneo · INT 4</div><div class="stp-detail">2d8 em cone 3 grid (fogo).</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Inferno</div><div class="stp-meta">3 ações + 3 PM · REQ Explosão · INT 6</div><div class="stp-detail">3d8 raio 4 grid; ignora resistência a fogo.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Meteoro Ígneo</div><div class="stp-meta">4 ações + 4 PM · REQ Inferno · INT 8</div><div class="stp-detail">4d10 em 6 grid (fogo).</div></div></div></div></div></div></div></div></div></div></div><div class="stp-branch"><div class="stp-node"><div class="stp-name">Raio</div><div class="stp-meta">REQ Evocação</div><div class="stp-detail">Fork Relâmpago: linha e atordoamento.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Faísca</div><div class="stp-meta">1 ação + 1 PM · REQ Raio · INT 3</div><div class="stp-detail">1d8+INT; se crítico, Atordoado 1 turno.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Tempestade</div><div class="stp-meta">2 ações + 2 PM · REQ Faísca · INT 4</div><div class="stp-detail">2d6 em linha 6 grid.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Destruição</div><div class="stp-meta">3 ações + 3 PM · REQ Tempestade · INT 6</div><div class="stp-detail">3d8 na linha; Atordoado (TDD CON).</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Tempestade Primordial</div><div class="stp-meta">4 ações + 4 PM · REQ Destruição · INT 8</div><div class="stp-detail">4d8 linha 10 grid; Atordoado (TDD CON −2).</div></div></div></div></div></div></div></div></div></div></div><div class="stp-branch"><div class="stp-node"><div class="stp-name">Gelo</div><div class="stp-meta">REQ Evocação</div><div class="stp-detail">Fork Gelo: controle, lentidão e prisão.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Lâmina de Gelo</div><div class="stp-meta">1 ação + 1 PM · REQ Gelo · INT 3</div><div class="stp-detail">1d8+INT; alvo −1 grid de movimento.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Prisão Glacial</div><div class="stp-meta">2 ações + 3 PM · REQ Lâmina de Gelo · INT 5</div><div class="stp-detail">Prende alvo (TDD CON). Fora: sela passagem 1 cena.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Nevasca</div><div class="stp-meta">3 ações + 2 PM · REQ Prisão Glacial · INT 6</div><div class="stp-detail">2d6 raio 3 grid; terreno difícil 2 rodadas.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Era Glacial</div><div class="stp-meta">4 ações + 4 PM · REQ Nevasca · INT 8</div><div class="stp-detail">Área 4 grid: inimigos com movimento −2 grid; 3d8 gelo (TDD CON pela metade).</div></div></div></div></div></div></div></div></div></div></div></div>
+<div class="stp-node stp-root"><div class="stp-name">Evocação</div><div class="stp-meta">1 ação + 1 PM</div><div class="stp-detail">Magia elemental básica 1d6+INT. Fora: acende/aquece/apaga área pequena. Elementos abaixo são forks: pode aprofundar mais de um, na ordem de cada linha.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Chama</div><div class="stp-meta">REQ Evocação</div><div class="stp-detail">Fork Fogo: magias até cone 3 / raio 4–6 grid; queima.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Projétil Ígneo</div><div class="stp-meta">1 ação + 1 PM · REQ Chama · INT 3</div><div class="stp-detail">1d10+INT, alvo único.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Explosão</div><div class="stp-meta">2 ações + 2 PM · REQ Projétil Ígneo · INT 4</div><div class="stp-detail">2d8 em cone 3 grid (fogo).</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Inferno</div><div class="stp-meta">3 ações + 3 PM · REQ Explosão · INT 6</div><div class="stp-detail">3d8 raio 4 grid; ignora resistência a fogo.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Meteoro Ígneo</div><div class="stp-meta">4 ações + 4 PM · REQ Inferno · INT 8</div><div class="stp-detail">4d10 raio 6 grid (fogo).</div></div></div></div></div></div></div></div></div></div></div><div class="stp-branch"><div class="stp-node"><div class="stp-name">Raio</div><div class="stp-meta">REQ Evocação</div><div class="stp-detail">Fork Relâmpago: linhas 6–10 grid e Atordoado.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Faísca</div><div class="stp-meta">1 ação + 1 PM · REQ Raio · INT 3</div><div class="stp-detail">1d8+INT; se crítico, Atordoado 1 turno.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Tempestade</div><div class="stp-meta">2 ações + 2 PM · REQ Faísca · INT 4</div><div class="stp-detail">2d6 em linha 6 grid.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Destruição</div><div class="stp-meta">3 ações + 3 PM · REQ Tempestade · INT 6</div><div class="stp-detail">3d8 em linha 6 grid; Atordoado (TDD CON).</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Tempestade Primordial</div><div class="stp-meta">4 ações + 4 PM · REQ Destruição · INT 8</div><div class="stp-detail">4d8 linha 10 grid; Atordoado (TDD CON −2).</div></div></div></div></div></div></div></div></div></div></div><div class="stp-branch"><div class="stp-node"><div class="stp-name">Gelo</div><div class="stp-meta">REQ Evocação</div><div class="stp-detail">Fork Gelo: −1/−2 grid de movimento, raio 3–4 grid e prisão.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Lâmina de Gelo</div><div class="stp-meta">1 ação + 1 PM · REQ Gelo · INT 3</div><div class="stp-detail">1d8+INT; alvo −1 grid de movimento.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Prisão Glacial</div><div class="stp-meta">2 ações + 3 PM · REQ Lâmina de Gelo · INT 5</div><div class="stp-detail">Prende alvo (TDD CON). Fora: sela passagem 1 cena.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Nevasca</div><div class="stp-meta">3 ações + 2 PM · REQ Prisão Glacial · INT 6</div><div class="stp-detail">2d6 raio 3 grid; terreno difícil 2 rodadas.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Era Glacial</div><div class="stp-meta">4 ações + 4 PM · REQ Nevasca · INT 8</div><div class="stp-detail">Raio 4 grid: inimigos −2 grid de movimento; 3d8 gelo (TDD CON pela metade).</div></div></div></div></div></div></div></div></div></div></div></div>
 </div>
 
 
 **Evocação.** Magia elemental básica (1d6+INT). Fora de combate serve para acender, aquecer ou apagar uma área pequena. Os elementos abaixo (Fogo, Relâmpago, Gelo) são forks: você pode aprofundar mais de um, desde que respeite a ordem de cada linha e gaste PD.
 
 
-**Chama.** Fork: caminho paralelo na árvore. Pegar este nó não impede comprar os outros forks da mesma raiz depois — basta seguir a ordem de cada linha e gastar 1 PD por nó. Especialização em fogo: área e queima — controle de espaço pelo calor.
+**Chama.** Fork: caminho paralelo na árvore. Pegar este nó não impede comprar os outros forks da mesma raiz depois — basta seguir a ordem de cada linha e gastar 1 PD por nó. Especialização em fogo. A linha sobe de Projétil Ígneo (alvo único, 1d10+INT) para Explosão (cone 3 grid, 2d8), Inferno (raio 4 grid, 3d8; ignora resistência a fogo) e Meteoro Ígneo (raio 6 grid, 4d10). Área e queima — controle de espaço pelo calor.
 
 
 **Projétil Ígneo.** Feitiço de fogo focado: 1d10+INT em um alvo. Mais dano que a Evocação básica, sem área — precisão flamejante.
@@ -502,10 +502,10 @@ Trama mágica. Evocação tem três forks elementais (Fogo, Relâmpago, Gelo) �
 **Inferno.** Área ampla (raio 4 grid, 3d8) que ignora resistência a fogo. Finisher elemental caro em espaço e PM — limpa salas.
 
 
-**Meteoro Ígneo.** Impacto devastador (4d10 em 6 grid). Magia de artilharia: prepare posição e avise o grupo antes de soltar.
+**Meteoro Ígneo.** Impacto devastador (4d10 em raio 6 grid). Magia de artilharia: prepare posição e avise o grupo antes de soltar.
 
 
-**Raio.** Fork: caminho paralelo na árvore. Pegar este nó não impede comprar os outros forks da mesma raiz depois — basta seguir a ordem de cada linha e gastar 1 PD por nó. Especialização em relâmpago: ataques em linha e atordoamento.
+**Raio.** Fork: caminho paralelo na árvore. Pegar este nó não impede comprar os outros forks da mesma raiz depois — basta seguir a ordem de cada linha e gastar 1 PD por nó. Especialização em relâmpago. A linha sobe de Faísca (alvo único, 1d8+INT; crítico Atordoa 1 turno) para Tempestade (linha 6 grid, 2d6), Destruição (linha 6 grid, 3d8 + Atordoado TDD CON) e Tempestade Primordial (linha 10 grid, 4d8 + Atordoado TDD CON −2).
 
 
 **Faísca.** Relâmpago pontual (1d8+INT); em crítico, Atordoado 1 turno. Atordoado = perde o próximo turno e não usa reações.
@@ -514,13 +514,13 @@ Trama mágica. Evocação tem três forks elementais (Fogo, Relâmpago, Gelo) �
 **Tempestade.** Linha de 6 grid com 2d6: corta corredores e fileiras. Posicione o ângulo para pegar vários inimigos alinhados.
 
 
-**Destruição.** Linha reforçada (3d8) e Atordoado (TDD CON). Controle + dano no caminho do raio.
+**Destruição.** Linha de 6 grid reforçada (3d8) e Atordoado (TDD CON). Controle + dano no caminho do raio.
 
 
 **Tempestade Primordial.** Ápice do relâmpago: linha 10 grid, 4d8, Atordoado com TDD CON −2. Magia de campo de batalha inteiro.
 
 
-**Gelo.** Fork: caminho paralelo na árvore. Pegar este nó não impede comprar os outros forks da mesma raiz depois — basta seguir a ordem de cada linha e gastar 1 PD por nó. Especialização em gelo: lentidão, controle de movimento e prisão.
+**Gelo.** Fork: caminho paralelo na árvore. Pegar este nó não impede comprar os outros forks da mesma raiz depois — basta seguir a ordem de cada linha e gastar 1 PD por nó. Especialização em gelo. A linha sobe de Lâmina de Gelo (1d8+INT; alvo −1 grid de movimento) e Prisão Glacial (prende, TDD CON; fora sela passagem 1 cena) para Nevasca (raio 3 grid, 2d6; terreno difícil 2 rodadas) e Era Glacial (raio 4 grid; inimigos −2 grid de movimento; 3d8 gelo, TDD CON pela metade).
 
 
 **Lâmina de Gelo.** Corte gelado (1d8+INT) que reduz 1 grid do movimento do alvo — dano com freio de perseguição.
@@ -529,10 +529,10 @@ Trama mágica. Evocação tem três forks elementais (Fogo, Relâmpago, Gelo) �
 **Prisão Glacial.** Prende o alvo (TDD CON). Fora de combate, sela uma passagem por 1 cena (porta, corredor, fresta) com gelo.
 
 
-**Nevasca.** Área 3 grid (2d6) vira terreno difícil por 2 rodadas: inimigos gastam mais movimento para atravessar o frio.
+**Nevasca.** Raio 3 grid (2d6) vira terreno difícil por 2 rodadas: inimigos gastam mais movimento para atravessar o frio.
 
 
-**Era Glacial.** Campo de 4 grid: inimigos com −2 grid de movimento e 3d8 de gelo (TDD CON pela metade). Domina o tabuleiro pelo frio.
+**Era Glacial.** Raio 4 grid: inimigos com −2 grid de movimento e 3d8 de gelo (TDD CON pela metade). Domina o tabuleiro pelo frio.
 
 
 ### 👻 Invocação (Combate)
@@ -1782,6 +1782,46 @@ Inimigos morrem a 0 PV (sem a regra de 1 rodada dos jogadores).
 | Capitão da Guarda | 3 | 36 | 16 | 4 | +6 · 1d8+3. 1×/combate: grito — aliados Capanga +1 acerto 1 rodada. AO (1 resposta/rodada, sem custo de ação). | 300 |
 | Assassino novato | 3 | 22 | 15 | 3 | +6 · 1d6+3. Se atacar de furtividade: +1d6. Pode Desengajar por 1 ação (1×/turno). | 250 |
 | Golem de sucata | 3 | 40 | 15 | 2 | +5 · 1d10+2. Lento (deslocamento 3). Imune a veneno/medo. Frágil a crítico: crítico causa +1d8. | 350 |
+| Guardião | 7 | 88 | 18 | 4 | Chefão de caverna — ver ficha abaixo. Não usa ações de ficha de jogador. | 1 800 |
+
+## Guardião (Nv 7)
+
+**🗿 Guardião · Nv 7 · XP 1 800**
+
+Monstro-território: existe só para defender a boca de uma caverna. Não negocia, não persegue fora do limiar, não usa Raiz/PD/Geral.
+ Cada turno gasta o pool em ações próprias abaixo — não tem “atacar / mover / desengajar” de ficha de jogador.
+
+PV 88 · CA 18 · 4 ações · Mov. 2* · Acerto +9 · CD 15
+
+*Só dentro da caverna / limiar (até 2 grid da boca). Se for empurrado para fora, no início do turno dele volta 2 grid em direção à boca sem gastar ação.
+ Imune a medo e veneno mundano. Imune a magia (feitiços, dano mágico e efeitos mágicos não o afetam).
+ Crítico ou ácido mundano: +1d8 extra (juntas da pedra). Sem resistência a cortante.
+ Morre a 0 PV (sem a regra de 1 rodada dos jogadores).
+
+### Ações próprias
+
+| Ação | Custo | Efeito |
+| --- | --- | --- |
+| Mãos de Rocha | 1 | +9 · 2d8+5. Acerto: alvo TDD FOR CD 15 ou fica preso adjacente (sem deslocamento; gasta 1 ação + novo TDD FOR CD 15 para soltar). O Guardião só mantém 1 preso por vez. |
+| Estalactites | 1 | Escolhe linha 4 grid ou área 2×2 no chão da caverna: 3d8 (TDD DES CD 15 pela metade). A área vira terreno difícil até o fim do próximo turno do Guardião. |
+| Sopro de Poeira | 1 | Cone 3 grid a partir da boca: TDD CON CD 14 ou cego 1 rodada (falha por 5+ → também −2 acerto na rodada seguinte). |
+| Selar a Boca | 2 | 1×/combate. Levanta um portão de pedra 2×3 grid na entrada: CA 16, PV 30, imune a medo. Enquanto em pé, ninguém entra nem sai pela boca. Destruir o portão gasta o turno do grupo — o Guardião continua agindo atrás. |
+| Colapso | 3 | 1×/combate, só com ≤35 PV. Raio 3 grid centrado nele: 4d10 (TDD DES CD 16 pela metade). Depois disso a casca racha: CA dele vira 16. |
+
+### Resposta (fora do turno)
+
+Revidar a Pedra — 1×/rodada, quando sofre ataque corpo a corpo: o atacante leva 1d8 e é empurrado 1 grid para longe da boca (TDD FOR CD 14 anula só o empurrão). Não gasta do pool de ações.
+
+### Início do combate (sem ação)
+
+Eco do Limiar — No 1º round, criaturas a 6 grid da boca fazem TDD SAB CD 13 ou ficam Hesitantes 1 rodada (o eco julga intrusos).
+
+### Como é um problema
+
+- Selar a Boca força o grupo a quebrar pedra sob fogo de Estalactites / Sopro.
+- Preso por Mãos de Rocha trava o frontline longe do portão.
+- Colapso pune quem agrupa no limiar quando ele está sangrando.
+- Fora da caverna ele enfraquece: perde Selar, Estalactites, Sopro, Eco e Revidar — só Mãos de Rocha, e tenta voltar.
 
 
 <div class="pagebreak"></div>

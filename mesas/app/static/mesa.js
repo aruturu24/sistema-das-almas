@@ -1,0 +1,500 @@
+(function () {
+  const FOCUSABLE =
+    'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+  let lastFocus = null;
+  const inertBackground = new Set();
+
+  function focusables(dialog) {
+    const panel = dialog.querySelector(".mako-dialog-content") || dialog;
+    return [...panel.querySelectorAll(FOCUSABLE)].filter(
+      (el) => !el.matches(":disabled") && el.getClientRects().length > 0
+    );
+  }
+
+  function openDialog(dialog, trigger = document.activeElement) {
+    if (!dialog || !dialog.hidden) return;
+    lastFocus = trigger;
+    dialog.hidden = false;
+    for (let current = dialog; current && current !== document.body; current = current.parentElement) {
+      for (const sibling of current.parentElement.children) {
+        if (sibling !== current && !sibling.inert) {
+          sibling.inert = true;
+          inertBackground.add(sibling);
+        }
+      }
+    }
+    const items = focusables(dialog);
+    (items[0] || dialog.querySelector(".mako-dialog-content") || dialog).focus();
+  }
+
+  function closeDialog(dialog) {
+    if (!dialog || dialog.hidden) return;
+    dialog.hidden = true;
+    for (const item of inertBackground) item.inert = false;
+    inertBackground.clear();
+    if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+    lastFocus = null;
+  }
+
+  document.addEventListener("click", (event) => {
+    const closer = event.target.closest("[data-dialog-close]");
+    if (!closer) return;
+    const dialog = closer.closest(".mako-dialog");
+    closeDialog(dialog);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    const dialog = document.querySelector(".mako-dialog:not([hidden])");
+    if (!dialog) return;
+    if (event.key === "Escape") {
+      event.preventDefault();
+      closeDialog(dialog);
+      return;
+    }
+    if (event.key !== "Tab") return;
+    const items = focusables(dialog);
+    if (!items.length) {
+      event.preventDefault();
+      return;
+    }
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (!items.includes(document.activeElement)) {
+      event.preventDefault();
+      (event.shiftKey ? last : first).focus();
+    } else if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+
+  window.SdaDialog = { open: openDialog, close: closeDialog };
+})();
+
+(function () {
+  const body = document.body;
+  if (!body.classList.contains("has-scene")) return;
+  const match = getComputedStyle(body).backgroundImage.match(/url\(["']?(.*?)["']?\)/i);
+  if (!match) return;
+  const img = new Image();
+  img.decoding = "async";
+  img.onload = () => {
+    const size = 32;
+    const canvas = document.createElement("canvas");
+    canvas.width = size;
+    canvas.height = size;
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+    if (!ctx) return;
+    ctx.drawImage(img, 0, 0, size, size);
+    const data = ctx.getImageData(0, 0, size, size).data;
+    let total = 0;
+    for (let i = 0; i < data.length; i += 4) {
+      total += 0.2126 * data[i] + 0.7152 * data[i + 1] + 0.0722 * data[i + 2];
+    }
+    const luma = total / (size * size) / 255;
+    body.classList.toggle("scene-light", luma >= 0.55);
+  };
+  img.src = match[1];
+})();
+
+(function () {
+  const catalogEl = document.getElementById("node-catalog");
+  const form = document.getElementById("sheet-form");
+  if (!catalogEl || !form) return;
+  const catalog = JSON.parse(catalogEl.textContent);
+  const byId = Object.fromEntries(catalog.map((node) => [node.id, node]));
+  const attrsOrder = ["FOR", "DES", "CON", "INT", "SAB", "CAR"];
+  const summary = document.getElementById("client-errors");
+  const ready = document.getElementById("ready-state");
+  let interacted = false;
+
+  function attrCost(score) {
+    if (score < 0) return -attrCost(-score);
+    let total = 0;
+    for (let point = 1; point <= score; point += 1) {
+      if (point <= 3) total += 1;
+      else if (point <= 5) total += 2;
+      else if (point <= 7) total += 3;
+      else if (point === 8) total += 4;
+      else if (point === 9) total += 5;
+      else total += 6;
+    }
+    return total;
+  }
+
+  function readValue(id) {
+    const el = document.getElementById(id);
+    return el?.value ?? "";
+  }
+
+  function fieldError(id, message) {
+    const output = document.getElementById(`${id}-error`);
+    const input = document.getElementById(id);
+    if (output) {
+      output.textContent = message || "";
+      if (!output.id) output.id = `${id}-error`;
+    }
+    if (!input) return;
+    input.setAttribute("aria-invalid", message ? "true" : "false");
+    const describedBy = (input.getAttribute("aria-describedby") || "")
+      .split(/\s+/)
+      .filter(Boolean)
+      .filter((token) => token !== `${id}-error`);
+    if (message) describedBy.push(`${id}-error`);
+    if (describedBy.length) input.setAttribute("aria-describedby", describedBy.join(" "));
+    else input.removeAttribute("aria-describedby");
+  }
+
+  function setMeter(progressId, fillId, value, max, over) {
+    const progress = document.getElementById(progressId);
+    const fill = document.getElementById(fillId);
+    const safeMax = Math.max(1, Number(max) || 1);
+    const safeValue = Math.max(0, Number(value) || 0);
+    if (progress) {
+      progress.max = safeMax;
+      progress.value = Math.min(safeValue, safeMax);
+      progress.classList.toggle("is-over", over);
+    }
+    if (fill) {
+      fill.style.width = `${Math.min(100, (safeValue / safeMax) * 100)}%`;
+      if (over) fill.setAttribute("data-full", "true");
+      else fill.removeAttribute("data-full");
+    }
+  }
+
+  function refresh(showErrors) {
+    const errors = [];
+    const level = Number(readValue("level"));
+    const safeLevel = Number.isInteger(level) && level >= 1 && level <= 20 ? level : 1;
+    const attrs = {};
+    document.querySelectorAll(".attr-input").forEach((input) => {
+      attrs[input.dataset.attr] = input.valueAsNumber;
+    });
+
+    const name = readValue("character-name");
+    fieldError("character-name", "");
+    fieldError("concept", "");
+    fieldError("level", "");
+    fieldError("notes", "");
+    fieldError("armor-tier", "");
+    fieldError("armor-bonus", "");
+    attrsOrder.forEach((attr) => fieldError(`attr-${attr}`, ""));
+    ["general-error", "nodes-error", "armor-error"].forEach((id) => {
+      const output = document.getElementById(id);
+      if (output) output.textContent = "";
+    });
+
+    if (!name.trim()) errors.push({ id: "character-name", message: "Diga o nome do personagem." });
+    if (name.length > 80) errors.push({ id: "character-name", message: "O nome passa de 80 caracteres." });
+    if (readValue("concept").length > 500) {
+      errors.push({ id: "concept", message: "O conceito passa de 500 caracteres." });
+    }
+    if (!Number.isInteger(level) || level < 1 || level > 20) {
+      errors.push({ id: "level", message: "O nível deve ficar entre 1 e 20." });
+    }
+
+    let spent = 0;
+    attrsOrder.forEach((attr) => {
+      const value = attrs[attr];
+      if (!Number.isInteger(value) || value < -10 || value > 10) {
+        errors.push({ id: `attr-${attr}`, message: `${attr} deve ficar entre −10 e +10.` });
+      } else if (safeLevel === 1 && value > 4) {
+        errors.push({ id: `attr-${attr}`, message: `${attr} não passa de +4 no nível 1.` });
+      } else if (safeLevel === 1 && value < -4) {
+        errors.push({ id: `attr-${attr}`, message: `${attr} não passa de −4 no nível 1.` });
+      }
+      const score = Math.max(-10, Math.min(10, Number.isFinite(value) ? value : 0));
+      spent += attrCost(score);
+    });
+    const attrBudget = 10 + (safeLevel - 1);
+    if (spent > attrBudget) {
+      errors.push({ id: "attr-FOR", message: `Atributos gastam ${spent}; o limite é ${attrBudget}.` });
+    }
+
+    const chosen = new Set(
+      [...document.querySelectorAll(".node-check:checked")].map((input) => input.value)
+    );
+    let roots = 0;
+    let others = 0;
+    chosen.forEach((id) => {
+      const node = byId[id];
+      if (!node) return;
+      if (node.is_root) roots += 1;
+      else others += 1;
+    });
+    const pd = (roots > 0 ? roots - 1 : 0) + others;
+    const pdBudget = Math.max(0, safeLevel - 1);
+    if (!roots) errors.push({ id: "disciplines-section", message: "Escolha ao menos uma raiz." });
+    if (pd > pdBudget) {
+      errors.push({ id: "disciplines-section", message: `Disciplinas gastam ${pd} PD; o limite é ${pdBudget}.` });
+    }
+
+    const attrLeft = document.getElementById("attr-left");
+    const pdLeft = document.getElementById("pd-left");
+    if (attrLeft) attrLeft.textContent = `${spent} / ${attrBudget}`;
+    if (pdLeft) pdLeft.textContent = `${pd} / ${pdBudget}`;
+    attrLeft.classList.toggle("is-over", spent > attrBudget);
+    pdLeft.classList.toggle("is-over", pd > pdBudget);
+    setMeter("attr-meter", "attr-meter-fill", spent, attrBudget, spent > attrBudget);
+    setMeter("pd-meter", "pd-meter-fill", pd, Math.max(1, pdBudget), pd > pdBudget);
+
+    document.querySelectorAll(".skill-node").forEach((orb) => {
+      const node = byId[orb.dataset.id];
+      if (!node) return;
+      const missingParent = node.parent_id && !chosen.has(node.parent_id);
+      const missingAttrs = Object.entries(node.requires || {})
+        .filter(([key, minimum]) => (attrs[key] || 0) < minimum)
+        .map(([key, minimum]) => `${key} ${minimum}`);
+      const locked = Boolean(missingParent || missingAttrs.length);
+      const checkbox = orb.parentElement.querySelector(".node-check");
+      const reason = missingParent
+        ? `Exige ${byId[node.parent_id].name}`
+        : missingAttrs.length ? `Exige ${missingAttrs.join(", ")}` : "";
+      const blocked = locked && !checkbox.checked;
+      orb.classList.toggle("locked", blocked);
+      orb.classList.toggle("active", checkbox.checked);
+      orb.setAttribute("aria-pressed", checkbox.checked ? "true" : "false");
+      orb.dataset.reason = reason;
+      checkbox.disabled = blocked;
+      if (checkbox.checked && locked) {
+        errors.push({ id: "disciplines-section", message: `${node.name}: ${reason.toLowerCase()}.` });
+      }
+    });
+
+    const pickedGeneral = form.querySelector('input[name="general"]:checked');
+    if (!pickedGeneral) {
+      errors.push({ id: "general-section", message: "Escolha uma habilidade geral." });
+    }
+
+    const armor = document.getElementById("armor-tier");
+    const armorOption = armor.options[armor.selectedIndex];
+    const armorBonus = document.getElementById("armor-bonus");
+    const min = Number(armorOption.dataset.min);
+    const max = Number(armorOption.dataset.max);
+    const forRequired = Number(armorOption.dataset.for);
+    armorBonus.min = String(min);
+    armorBonus.max = String(max);
+    const bonus = armorBonus.valueAsNumber;
+    if (!Number.isInteger(bonus) || bonus < min || bonus > max) {
+      errors.push({ id: "armor-bonus", message: `${armorOption.textContent.trim()} aceita bônus de +${min} a +${max}.` });
+    }
+    if ((attrs.FOR || 0) < forRequired) {
+      errors.push({ id: "armor-tier", message: `${armorOption.textContent.trim()} exige FOR ${forRequired}.` });
+    }
+    if (readValue("notes").length > 4000) {
+      errors.push({ id: "notes", message: "As notas passam de 4000 caracteres." });
+    }
+
+    if (showErrors) {
+      errors.forEach((error) => {
+        if (error.id.startsWith("attr-") || ["character-name", "concept", "level", "notes"].includes(error.id)) {
+          fieldError(error.id, error.message);
+        }
+      });
+      const generalError = errors.find((error) => error.id === "general-section");
+      const nodesError = errors.find((error) => error.id === "disciplines-section");
+      const armorError = errors.find((error) => error.id === "armor-bonus" || error.id === "armor-tier");
+      document.getElementById("general-error").textContent = generalError ? generalError.message : "";
+      document.getElementById("nodes-error").textContent = nodesError ? nodesError.message : "";
+      const armorOut = document.getElementById("armor-error");
+      if (armorOut) armorOut.textContent = armorError ? armorError.message : "";
+      if (armorError) fieldError(armorError.id, armorError.message);
+      summary.hidden = errors.length === 0;
+      summary.querySelector("ul").innerHTML = errors
+        .map((error) => `<li><a href="#${error.id}">${error.message}</a></li>`)
+        .join("");
+    }
+    ready.textContent = errors.length
+      ? `${errors.length} ${errors.length === 1 ? "ajuste pendente" : "ajustes pendentes"}`
+      : "Ficha pronta para enviar.";
+    ready.classList.toggle("is-ready", errors.length === 0);
+    return errors;
+  }
+
+  ["input", "change"].forEach((eventName) => {
+    form.addEventListener(eventName, () => {
+      interacted = true;
+      refresh(true);
+      syncPerk();
+    });
+  });
+  form.addEventListener("submit", (event) => {
+    const errors = refresh(true);
+    if (errors.length) {
+      event.preventDefault();
+      summary.focus();
+    }
+  });
+
+  const filter = document.getElementById("node-filter");
+  function applyFilter() {
+    if (!filter) return;
+    const query = readValue("node-filter").trim().toLowerCase();
+    document.querySelectorAll(".stree-item").forEach((item) => {
+      const own = (item.dataset.search || "").includes(query);
+      const child = [...item.querySelectorAll(".stree-item")].some((nested) => (nested.dataset.search || "").includes(query));
+      item.classList.toggle("is-dim", Boolean(query) && !own && !child);
+    });
+  }
+  if (filter) filter.addEventListener("input", applyFilter);
+
+  const domainTabs = document.getElementById("domain-tabs");
+  if (domainTabs) {
+    const tabs = [...domainTabs.querySelectorAll(".mako-tabs-tab")];
+    tabs.forEach((tab, index) => {
+      const select = () => {
+        const panelId = tab.dataset.panel;
+        tabs.forEach((item) => {
+          const selected = item === tab;
+          if (selected) item.setAttribute("data-selected", "");
+          else item.removeAttribute("data-selected");
+          item.setAttribute("aria-selected", selected ? "true" : "false");
+          item.tabIndex = selected ? 0 : -1;
+        });
+        domainTabs.querySelectorAll(".domain-panel").forEach((panel) => {
+          panel.hidden = panel.dataset.panel !== panelId;
+        });
+      };
+      tab.tabIndex = index === 0 ? 0 : -1;
+      tab.addEventListener("click", select);
+      tab.addEventListener("keydown", (event) => {
+        let next;
+        if (event.key === "ArrowRight") next = (index + 1) % tabs.length;
+        else if (event.key === "ArrowLeft") next = (index + tabs.length - 1) % tabs.length;
+        else if (event.key === "Home") next = 0;
+        else if (event.key === "End") next = tabs.length - 1;
+        else return;
+        event.preventDefault();
+        tabs[next].click();
+        tabs[next].focus();
+      });
+    });
+  }
+
+  const perkDialog = document.getElementById("perk-dialog");
+  const perkToggle = document.getElementById("perk-toggle");
+  function currentOrb() {
+    const id = perkDialog && perkDialog.dataset.nodeId;
+    return id ? form.querySelector(`.skill-node[data-id="${CSS.escape(id)}"]`) : null;
+  }
+  function syncPerk() {
+    const orb = currentOrb();
+    if (!orb || !perkToggle) return;
+    const checkbox = orb.parentElement.querySelector(".node-check");
+    const blocked = orb.classList.contains("locked");
+    perkToggle.disabled = blocked;
+    perkToggle.textContent = checkbox.checked ? "Tirar da ficha" : blocked ? orb.dataset.reason || "Bloqueado" : "Colocar na ficha";
+    document.getElementById("perk-req").textContent = blocked ? orb.dataset.reason : orb.dataset.req;
+  }
+  form.addEventListener("click", (event) => {
+    const orb = event.target.closest(".skill-node");
+    if (!orb || !perkDialog) return;
+    perkDialog.dataset.nodeId = orb.dataset.id;
+    const perkIcon = document.getElementById("perk-icon");
+    if (perkIcon) {
+      const icon = (orb.querySelector(".node-icon")?.textContent || orb.dataset.icon || "").trim();
+      perkIcon.textContent = icon;
+      perkIcon.setAttribute("aria-hidden", "true");
+      perkIcon.hidden = !icon;
+    }
+    document.getElementById("perk-title").textContent = orb.dataset.name || "";
+    document.getElementById("perk-cost").textContent = orb.dataset.cost || "";
+    document.getElementById("perk-detail").textContent = orb.dataset.detail || "";
+    syncPerk();
+    window.SdaDialog.open(perkDialog);
+  });
+  if (perkToggle) {
+    perkToggle.addEventListener("click", () => {
+      const orb = currentOrb();
+      if (!orb || orb.classList.contains("locked")) return;
+      const checkbox = orb.parentElement.querySelector(".node-check");
+      checkbox.checked = !checkbox.checked;
+      checkbox.disabled = false;
+      interacted = true;
+      refresh(true);
+      syncPerk();
+    });
+  }
+  refresh(interacted);
+})();
+
+(function () {
+  const dialog = document.getElementById("disc-dialog");
+  if (!dialog) return;
+  const icon = document.getElementById("disc-icon");
+  const title = document.getElementById("disc-title");
+  const branch = document.getElementById("disc-branch");
+  const req = document.getElementById("disc-req");
+  const cost = document.getElementById("disc-cost");
+  const detail = document.getElementById("disc-detail");
+  const forks = document.getElementById("disc-forks");
+
+  document.addEventListener("click", (event) => {
+    const button = event.target.closest(".disc-open");
+    if (!button) return;
+    if (icon) {
+      const glyph = (button.querySelector(".node-icon")?.textContent || button.dataset.icon || "").trim();
+      icon.textContent = glyph;
+      icon.setAttribute("aria-hidden", "true");
+      icon.hidden = !glyph;
+    }
+    title.textContent = button.dataset.name || "";
+    branch.textContent = button.dataset.branch || "";
+    req.textContent = button.dataset.req ? `Requisitos: ${button.dataset.req}` : "Requisitos: nenhum";
+    cost.textContent = button.dataset.cost ? `Custo: ${button.dataset.cost}` : "";
+    detail.textContent = button.dataset.detail || "Sem descrição.";
+    const template = button.parentElement.querySelector(".disc-forks");
+    forks.replaceChildren(template ? template.content.cloneNode(true) : document.createTextNode(""));
+    window.SdaDialog.open(dialog);
+  });
+})();
+
+(function () {
+  const modal = document.getElementById("roll-modal");
+  if (!modal || !document.querySelector(".roll-form")) return;
+  const title = document.getElementById("roll-modal-title");
+  const detail = document.getElementById("roll-modal-detail");
+  const note = document.getElementById("roll-modal-note");
+  const close = document.getElementById("roll-modal-close");
+
+  function show(data, trigger) {
+    title.textContent = data.summary || "Rolagem";
+    detail.textContent = data.detail || "Não deu para rolar.";
+    note.textContent = data.note || "";
+    window.SdaDialog.open(modal, trigger);
+    close.focus();
+  }
+
+  document.addEventListener("submit", async (event) => {
+    const form = event.target.closest(".roll-form");
+    if (!form) return;
+    const submitter = event.submitter;
+    if (!submitter) return;
+    event.preventDefault();
+    if (modal.dataset.pending) return;
+    modal.dataset.pending = "true";
+    const body = new URLSearchParams(new FormData(form));
+    if (submitter.name) body.set(submitter.name, submitter.value);
+    submitter.disabled = true;
+    try {
+      const response = await fetch(form.action, {
+        method: "POST",
+        headers: {
+          Accept: "application/json",
+          "Content-Type": "application/x-www-form-urlencoded",
+        },
+        body,
+      });
+      const data = await response.json();
+      show(data, submitter);
+    } catch {
+      show({ summary: "Rolagem", detail: "Não deu para rolar." }, submitter);
+    } finally {
+      submitter.disabled = false;
+      delete modal.dataset.pending;
+    }
+  });
+})();

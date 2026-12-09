@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block title %}{{ table.name }}{% endblock %}
+{% block main %}
+<header class="page-head">
+  <h1>{{ table.name }}</h1>
+  <p class="hint">{{ "Mestre" if is_gm else "Jogador" }}</p>
+</header>
+
+<section class="mako-window panel">
+  <h2>Pessoas</h2>
+  <ul class="people">
+    {% for member in members %}
+    <li>{{ member.username }} <span>{{ "mestre" if member.role == "gm" else "jogador" }}</span></li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="mako-window panel">
+  <div class="row-head">
+    <h2>Fichas</h2>
+    <a class="mako-button mako-button--sm" href="/mesas/{{ table.id }}/fichas/nova">Nova ficha</a>
+  </div>
+  {% if cards %}
+  <ul class="cards">
+    {% for card in cards %}
+    <li>
+      <a href="/fichas/{{ card.id }}">
+        <strong>{{ card.name }}</strong>
+        <span>{{ card.owner_name }}{% if card.mine %} · sua{% endif %}</span>
+        <span class="badges">{% for badge in card.badges %}<em>{{ badge }}</em>{% endfor %}</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="hint">Nenhuma ficha visível ainda.</p>
+  {% endif %}
+</section>
+
+{% if is_gm %}
+<section class="mako-window panel">
+  <h2>Propostas</h2>
+  {% if queue %}
+  <ul class="cards">
+    {% for item in queue %}
+    <li><a href="/fichas/{{ item.id }}"><strong>{{ item.name }}</strong><span>{{ item.owner_name }}</span></a></li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="hint">Nada esperando você.</p>
+  {% endif %}
+</section>
+
+<section class="mako-window panel">
+  <h2>Convite</h2>
+  <p class="invite">{{ invite_url }}</p>
+  <form method="post" action="/mesas/{{ table.id }}/convite">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <button type="submit" class="mako-button mako-button--ghost mako-button--sm">Gerar outro link</button>
+  </form>
+</section>
+
+<section class="mako-window panel">
+  <h2>Mesa</h2>
+  <form method="post" action="/mesas/{{ table.id }}/config" enctype="multipart/form-data">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <div class="mako-field">
+      <label class="mako-field-label" for="mesa-name">Nome</label>
+      <input class="mako-input" id="mesa-name" name="name" required maxlength="60" value="{{ table.name }}">
+    </div>
+    <div class="mako-field">
+      <label class="mako-field-label" for="mesa-webhook">Webhook do Discord</label>
+      <input class="mako-input" id="mesa-webhook" name="webhook_url" value="{{ table.webhook_url or '' }}" placeholder="https://discord.com/api/webhooks/…" autocomplete="off">
+    </div>
+    <div class="mako-field">
+      <label class="mako-field-label" for="mesa-bg">Fundo da cena</label>
+      <input class="mako-input" id="mesa-bg" type="file" name="background" accept="image/png,image/jpeg,image/gif,image/webp">
+    </div>
+    {% if table.background_file %}
+    <label class="check"><input type="checkbox" name="clear_background" value="1"> Tirar o fundo e voltar ao céu padrão</label>
+    {% endif %}
+    <button class="mako-button" type="submit">Salvar mesa</button>
+  </form>
+</section>
+{% endif %}
+
+<section class="mako-window panel">
+  <h2>Rolagens</h2>
+  {% if rolls %}
+  <ul class="feed">
+    {% for roll in rolls %}
+    <li>
+      <p><strong>{{ roll.summary }}</strong> <time>{{ roll.when|short_time }}</time></p>
+      <p>{{ roll.detail }}</p>
+      {% if roll.discord_status == "ok" %}<p class="hint">Discord</p>{% endif %}
+      {% if roll.discord_status == "fail" %}<p class="hint">Discord não recebeu</p>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="hint">Ninguém rolou ainda.</p>
+  {% endif %}
+</section>
+{% endblock %}

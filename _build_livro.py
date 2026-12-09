@@ -914,6 +914,43 @@ Some o XP dos inimigos derrotados. A mesa pode usar a tabela abaixo *ou* avança
     if len(best_tables) >= 2:
         md.append(table_md(best_tables[1]) + "\n\n")
 
+    guardiao = re.search(
+        r'<div class="glass-panel reveal" id="guardiao"[^>]*>(.*?)</div>\s*</section>',
+        bestiario,
+        re.S | re.I,
+    )
+    if guardiao:
+        block = guardiao.group(1)
+        md.append("## Guardião (Nv 7)\n\n")
+        title = re.search(r"<h3[^>]*>(.*?)</h3>", block, re.S | re.I)
+        if title:
+            md.append(f"**{strip_tags(title.group(1))}**\n\n")
+        for p in re.findall(r"<p[^>]*>(.*?)</p>", block, re.S | re.I)[:3]:
+            text = strip_tags(p)
+            if text:
+                md.append(text + "\n\n")
+        for t in re.findall(r"<table[^>]*>(.*?)</table>", block, re.S | re.I):
+            rows = []
+            for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", t, re.S | re.I):
+                cells = re.findall(r"<t[hd][^>]*>(.*?)</t[hd]>", tr, re.S | re.I)
+                rows.append([strip_tags(c).replace("\n", " ") for c in cells])
+            if rows:
+                md.append("### Ações próprias\n\n")
+                md.append(table_md(rows) + "\n\n")
+                break
+        for heading, body in re.findall(
+            r"<h4[^>]*>((?:Resposta|Início do combate)[^<]*)</h4>\s*<p[^>]*>(.*?)</p>",
+            block,
+            re.S | re.I,
+        ):
+            md.append(f"### {strip_tags(heading)}\n\n{strip_tags(body)}\n\n")
+        tips = re.search(r"<h4[^>]*>Como é um problema</h4>\s*<ul[^>]*>(.*?)</ul>", block, re.S | re.I)
+        if tips:
+            md.append("### Como é um problema\n\n")
+            for li in re.findall(r"<li[^>]*>(.*?)</li>", tips.group(1), re.S | re.I):
+                md.append(f"- {strip_tags(li)}\n")
+            md.append("\n")
+
     md.append(
         """
 <div class="pagebreak"></div>

@@ -1,0 +1,7 @@
+{
+  "files": ["index.html", "mesas/app/templates/base.html"],
+  "exclude": ["livro-do-jogador/**"],
+  "insertBefore": "</body>",
+  "commentSyntax": "html",
+  "cspChecked": true
+}
