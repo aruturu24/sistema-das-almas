@@ -374,3 +374,239 @@ def test_autocomplete_mesa_alvo_nome(tmp_path):
         )
         names = [item["name"] for item in nome.json()["data"]["choices"]]
         assert "Lâmina" in names
+
+
+def guild_payload(body: dict, *, channel_id: str, guild_id: str = "guild-1", **channel) -> dict:
+    payload = {
+        **body,
+        "guild_id": guild_id,
+        "channel_id": channel_id,
+        "channel": {"id": channel_id, "guild_id": guild_id, "name": channel.pop("name", "sessao"), "type": channel.pop("type", 0), **channel},
+    }
+    return payload
+
+
+def mesa_command(sub: str, options: list | None = None) -> dict:
+    item = {"type": 1, "name": sub}
+    if options:
+        item["options"] = options
+    return {"name": "mesa", "options": [item]}
+
+
+def second_sheet(client, app, gm, player, *, table_name: str, sheet_name: str):
+    sign_in(client, app, gm["id"])
+    created = client.post("/mesas", data={"csrf": csrf_of(client.get("/mesas/nova").text), "name": table_name})
+    table_path = created.url.path
+    invite = re.search(r"/convite/([A-Za-z0-9_\-]+)", created.text).group(1)
+    sign_in(client, app, player["id"])
+    client.post(f"/convite/{invite}", data={"csrf": csrf_of(client.get(f"/convite/{invite}").text)})
+    made = post_form(
+        client,
+        f"{table_path}/fichas",
+        sheet_fields(csrf_of(client.get(f"{table_path}/fichas/nova").text), name=sheet_name, attr_FOR="1"),
+    )
+    sheet_path = made.url.path
+    sign_in(client, app, gm["id"])
+    client.post(f"{sheet_path}/aprovar", data={"csrf": csrf_of(client.get(sheet_path).text)})
+    return table_path, sheet_path
+
+
+def test_channel_bind_uses_table(tmp_path):
+    signing, public_key = make_keys()
+    app = app_factory(tmp_path, public_key=public_key)
+    with TestClient(app) as client:
+        gm, player, _sheet_a, table_a, _invite = approve_sheet(
+            client, app, player_discord="111222333444555666", table_name="Taverna"
+        )
+        table_b, _sheet_b = second_sheet(client, app, gm, player, table_name="Porto", sheet_name="Nara")
+        table_a_id = table_a.rsplit("/", 1)[-1]
+        outsider = make_user(app, "Fora", "999000111222333444")
+
+        many = signed_post(
+            client,
+            signing,
+            {
+                "type": 2,
+                "data": {"name": "ficha", "options": []},
+                "member": {"user": {"id": "111222333444555666"}},
+            },
+        )
+        assert "várias fichas" in many.json()["data"]["content"].casefold()
+
+        dm = signed_post(
+            client,
+            signing,
+            {
+                "type": 2,
+                "data": mesa_command("vincular", [{"name": "mesa", "value": table_a_id}]),
+                "user": {"id": "111222333444555666"},
+            },
+        )
+        assert "canal do servidor" in dm.json()["data"]["content"].casefold()
+
+        refused = signed_post(
+            client,
+            signing,
+            guild_payload(
+                {
+                    "type": 2,
+                    "data": mesa_command("vincular", [{"name": "mesa", "value": table_a_id}]),
+                    "member": {"user": {"id": outsider["discord_id"]}},
+                },
+                channel_id="chan-taverna",
+            ),
+        )
+        assert "não está" in refused.json()["data"]["content"].casefold()
+
+        bound = signed_post(
+            client,
+            signing,
+            guild_payload(
+                {
+                    "type": 2,
+                    "data": mesa_command("vincular", [{"name": "mesa", "value": table_a_id}]),
+                    "member": {"user": {"id": "111222333444555666"}},
+                },
+                channel_id="chan-taverna",
+                name="taverna",
+            ),
+        )
+        assert bound.status_code == 200
+        assert "Taverna" in bound.json()["data"]["content"]
+
+        seen = signed_post(
+            client,
+            signing,
+            guild_payload(
+                {
+                    "type": 2,
+                    "data": mesa_command("ver"),
+                    "member": {"user": {"id": "000"}},
+                },
+                channel_id="chan-taverna",
+            ),
+        )
+        assert "Taverna" in seen.json()["data"]["content"]
+
+        ficha = signed_post(
+            client,
+            signing,
+            guild_payload(
+                {
+                    "type": 2,
+                    "data": {"name": "ficha", "options": []},
+                    "member": {"user": {"id": "111222333444555666"}},
+                },
+                channel_id="chan-taverna",
+            ),
+        )
+        embed = ficha.json()["data"]["embeds"][0]
+        assert embed["title"] == "Lia"
+        assert embed["footer"]["text"] == "Taverna"
+
+        thread = signed_post(
+            client,
+            signing,
+            guild_payload(
+                {
+                    "type": 2,
+                    "data": {"name": "ficha", "options": []},
+                    "member": {"user": {"id": "111222333444555666"}},
+                },
+                channel_id="thread-1",
+                name="combate",
+                type=11,
+                parent_id="chan-taverna",
+            ),
+        )
+        assert thread.json()["data"]["embeds"][0]["title"] == "Lia"
+
+        sign_in(client, app, gm["id"])
+        page = client.get(table_a)
+        assert "#taverna" in page.text
+        other = client.get(table_b)
+        assert "Nenhum canal ligado" in other.text
+
+        stolen = signed_post(
+            client,
+            signing,
+            guild_payload(
+                {
+                    "type": 2,
+                    "data": mesa_command("vincular", [{"name": "mesa", "value": "Porto"}]),
+                    "member": {"user": {"id": "111222333444555666"}},
+                },
+                channel_id="chan-taverna",
+            ),
+        )
+        assert "já está ligado" in stolen.json()["data"]["content"].casefold()
+
+        gone = signed_post(
+            client,
+            signing,
+            guild_payload(
+                {
+                    "type": 2,
+                    "data": mesa_command("desvincular"),
+                    "member": {"user": {"id": "111222333444555666"}},
+                },
+                channel_id="chan-taverna",
+            ),
+        )
+        assert "desligado" in gone.json()["data"]["content"].casefold()
+
+        again = signed_post(
+            client,
+            signing,
+            {
+                "type": 2,
+                "data": {"name": "ficha", "options": []},
+                "member": {"user": {"id": "111222333444555666"}},
+            },
+        )
+        assert "várias fichas" in again.json()["data"]["content"].casefold()
+
+
+def test_mesa_vincular_autocomplete(tmp_path):
+    signing, public_key = make_keys()
+    app = app_factory(tmp_path, public_key=public_key)
+    with TestClient(app) as client:
+        gm, player, _sheet, table_path, _invite = approve_sheet(
+            client, app, gm_discord="gm-auto", player_discord="111222333444555666", table_name="Taverna"
+        )
+        table_id = table_path.rsplit("/", 1)[-1]
+        choices = signed_post(
+            client,
+            signing,
+            {
+                "type": 4,
+                "data": {
+                    "name": "mesa",
+                    "options": [
+                        {
+                            "type": 1,
+                            "name": "vincular",
+                            "options": [{"name": "mesa", "value": "tav", "focused": True}],
+                        }
+                    ],
+                },
+                "member": {"user": {"id": gm["discord_id"]}},
+            },
+        )
+        assert choices.json() == {
+            "type": 8,
+            "data": {"choices": [{"name": "Taverna", "value": table_id}]},
+        }
+        player_choices = signed_post(
+            client,
+            signing,
+            {
+                "type": 4,
+                "data": {
+                    "name": "ficha",
+                    "options": [{"name": "mesa", "value": "tav", "focused": True}],
+                },
+                "member": {"user": {"id": "111222333444555666"}},
+            },
+        )
+        assert player_choices.json()["data"]["choices"] == [{"name": "Taverna", "value": "Taverna"}]

@@ -1,4 +1,4 @@
-"""Slash commands Discord: /ficha, /rolar e /disciplina via Interactions HTTP."""
+"""Slash commands Discord: /ficha, /rolar, /disciplina e /mesa via Interactions HTTP."""
 
 from __future__ import annotations
 
@@ -18,6 +18,7 @@ CHANNEL_MESSAGE = 4
 AUTOCOMPLETE_RESULT = 8
 EPHEMERAL = 1 << 6
 SUB_COMMAND = 1
+THREAD_TYPES = {10, 11, 12}
 
 _DOMAIN_BY_ID = {domain["id"]: domain for domain in rules.DOMAINS}
 _DOMAIN_CHOICES = [{"name": domain["name"], "value": domain["id"]} for domain in rules.DOMAINS]
@@ -117,6 +118,36 @@ COMMANDS = [
             },
         ],
     },
+    {
+        "name": "mesa",
+        "description": "Ligar este canal a uma mesa",
+        "options": [
+            {
+                "type": SUB_COMMAND,
+                "name": "vincular",
+                "description": "Usar este canal para uma mesa sua",
+                "options": [
+                    {
+                        "name": "mesa",
+                        "description": "Mesa à qual você pertence",
+                        "type": 3,
+                        "required": True,
+                        "autocomplete": True,
+                    }
+                ],
+            },
+            {
+                "type": SUB_COMMAND,
+                "name": "desvincular",
+                "description": "Tirar a mesa deste canal",
+            },
+            {
+                "type": SUB_COMMAND,
+                "name": "ver",
+                "description": "Ver a mesa ligada a este canal",
+            },
+        ],
+    },
 ]
 
 
@@ -170,15 +201,21 @@ def _filter_choices(items: list[tuple[str, str]], typed: str, *, limit: int = 25
     return out
 
 
-def _mesa_choices(conn, discord_user_id: str | None, typed: str) -> list[dict]:
+def _mesa_choices(conn, discord_user_id: str | None, typed: str, *, by_membership: bool = False) -> list[dict]:
     if not discord_user_id:
         return []
     account = db.get_user_by_discord_id(conn, discord_user_id)
     if account is None:
         return []
+    pairs: list[tuple[str, str]] = []
+    if by_membership:
+        for table in db.tables_for_user(conn, account["id"]):
+            name = str(table.get("name") or "").strip()
+            if name:
+                pairs.append((name, str(table["id"])))
+        return _filter_choices(pairs, typed)
     owned = [row for row in db.characters_owned_by(conn, account["id"]) if row.get("approved_json")]
     seen: set[str] = set()
-    pairs: list[tuple[str, str]] = []
     for row in owned:
         name = str(row.get("table_name") or "").strip()
         if not name or name.casefold() in seen:
@@ -301,7 +338,87 @@ def minhas_disciplinas_embeds(sheet: dict, domain_id: str | None = None) -> list
     return embeds
 
 
-def _pick_character(owned: list[dict], mesa: str | None) -> tuple[dict | None, str | None]:
+def _channel_context(payload: dict) -> dict:
+    channel = payload.get("channel") or {}
+    channel_id = str(payload.get("channel_id") or channel.get("id") or "")
+    parent_id = str(channel.get("parent_id") or "")
+    guild_id = str(payload.get("guild_id") or channel.get("guild_id") or "")
+    try:
+        channel_type = int(channel["type"]) if channel.get("type") is not None else None
+    except (TypeError, ValueError):
+        channel_type = None
+    bind_id = channel_id
+    bind_name = str(channel.get("name") or "") or None
+    if channel_type in THREAD_TYPES and parent_id:
+        bind_id = parent_id
+        bind_name = None
+    return {
+        "channel_id": channel_id,
+        "parent_id": parent_id,
+        "guild_id": guild_id,
+        "bind_id": bind_id,
+        "channel_name": bind_name,
+        "type": channel_type,
+    }
+
+
+def _bound_table(conn, payload: dict) -> dict | None:
+    ctx = _channel_context(payload)
+    for channel_id in (ctx["channel_id"], ctx["parent_id"], ctx["bind_id"]):
+        if not channel_id:
+            continue
+        found = db.get_channel_binding(conn, channel_id)
+        if found:
+            return found
+    return None
+
+
+def _linked_account(conn, payload: dict) -> tuple[dict | None, dict | None, str | None]:
+    user = _discord_user(payload)
+    if not user or not user.get("id"):
+        return None, None, "Não deu para identificar o Discord."
+    account = db.get_user_by_discord_id(conn, str(user["id"]))
+    if account is None:
+        return user, None, "Nenhuma conta vinculada. Peça ao mestre para vincular sua ficha pelo Discord user ID no site."
+    return user, account, None
+
+
+def _pick_user_table(conn, user_id: int, mesa: str) -> tuple[dict | None, str | None]:
+    tables = db.tables_for_user(conn, user_id)
+    if not tables:
+        return None, "Você ainda não está em nenhuma mesa."
+    needle = mesa.strip()
+    if not needle:
+        names = ", ".join(table["name"] for table in tables)
+        return None, f"Informe a mesa. Suas mesas: {names}."
+    if needle.isdigit():
+        for table in tables:
+            if table["id"] == int(needle):
+                return table, None
+    folded = needle.casefold()
+    exact = [table for table in tables if table["name"].casefold() == folded]
+    if len(exact) == 1:
+        return exact[0], None
+    if len(exact) > 1:
+        names = ", ".join(f"{table['name']} (#{table['id']})" for table in exact)
+        return None, f"Mais de uma mesa com esse nome: {names}."
+    partial = [table for table in tables if folded in table["name"].casefold()]
+    if len(partial) == 1:
+        return partial[0], None
+    if len(partial) > 1:
+        names = ", ".join(table["name"] for table in partial)
+        return None, f"Várias mesas batem. Seja mais específico: {names}."
+    names = ", ".join(table["name"] for table in tables)
+    return None, f"Você não está nessa mesa. Suas mesas: {names}."
+
+
+def _pick_character(
+    owned: list[dict],
+    mesa: str | None,
+    *,
+    table_id: int | None = None,
+    table_name: str | None = None,
+) -> tuple[dict | None, str | None]:
     approved = [row for row in owned if row.get("approved_json")]
     if not approved:
         return None, "Nenhuma ficha aprovada vinculada a esta conta. Peça ao mestre para vincular no site."
@@ -319,9 +436,18 @@ def _pick_character(owned: list[dict], mesa: str | None) -> tuple[dict | None, s
             names = ", ".join(f"{row['table_name']} (#{row['id']})" for row in matched)
             return None, f"Mais de uma ficha nessa mesa: {names}."
         return matched[0], None
+    if table_id is not None:
+        matched = [row for row in approved if int(row["table_id"]) == int(table_id)]
+        label = table_name or f"#{table_id}"
+        if not matched:
+            return None, f"Nenhuma ficha aprovada na mesa {label}."
+        if len(matched) > 1:
+            names = ", ".join(f"{row['table_name']} (#{row['id']})" for row in matched)
+            return None, f"Mais de uma ficha nessa mesa: {names}."
+        return matched[0], None
     if len(approved) > 1:
         names = ", ".join(f"{row['table_name']}" for row in approved)
-        return None, f"Você tem várias fichas. Informe a opção mesa. Mesas: {names}."
+        return None, f"Você tem várias fichas. Informe a opção mesa, ou ligue este canal a uma mesa com /mesa vincular. Mesas: {names}."
     return approved[0], None
 
 
@@ -374,8 +500,9 @@ def ficha_embed(character: dict, payload: dict) -> dict:
         attrs = " · ".join(f"{name} {payload['attrs'][name]:+d}" for name in rules.ATTRS)
         derived = rules.derive(payload)
         hp = rules.current_hp(character, payload)
+        pm = rules.current_pm(character, payload)
         description.append(
-            f"Nível {payload['level']} · PV {hp}/{derived['pv']} · CA {derived['ca']} · PM {derived['pm']} · "
+            f"Nível {payload['level']} · PV {hp}/{derived['pv']} · CA {derived['ca']} · PM {pm}/{derived['pm']} · "
             f"Proficiência +{derived['proficiency']} · Ações {derived['actions']}"
         )
         description.append(f"**Atributos**\n{attrs}")
@@ -441,7 +568,10 @@ async def handle_interaction(conn, payload: dict, *, rng) -> dict:
         user = _discord_user(payload)
         discord_id = str(user["id"]) if user and user.get("id") else None
         if focused == "mesa":
-            return _autocomplete_response(_mesa_choices(conn, discord_id, typed))
+            by_membership = str(data.get("name") or "") == "mesa"
+            return _autocomplete_response(
+                _mesa_choices(conn, discord_id, typed, by_membership=by_membership)
+            )
         if focused == "alvo":
             return _autocomplete_response(_alvo_choices(options, typed))
         if focused == "nome":
@@ -452,6 +582,10 @@ async def handle_interaction(conn, payload: dict, *, rng) -> dict:
 
     data = payload.get("data") or {}
     name = data.get("name")
+    bound = _bound_table(conn, payload)
+
+    if name == "mesa":
+        return _handle_mesa(conn, payload, data, bound)
 
     if name == "disciplina":
         sub, options = _subcommand(data)
@@ -471,17 +605,17 @@ async def handle_interaction(conn, payload: dict, *, rng) -> dict:
                 )
             return _message(embeds=[disciplina_embed(matches[0])])
         if sub == "minhas":
-            user = _discord_user(payload)
-            if not user or not user.get("id"):
-                return _message(content="Não deu para identificar o Discord.", ephemeral=True)
-            account = db.get_user_by_discord_id(conn, str(user["id"]))
-            if account is None:
-                return _message(
-                    content="Nenhuma conta vinculada. Peça ao mestre para vincular sua ficha pelo Discord user ID no site.",
-                    ephemeral=True,
-                )
+            _user, account, error = _linked_account(conn, payload)
+            if error:
+                return _message(content=error, ephemeral=True)
+            assert account is not None
             owned = db.characters_owned_by(conn, account["id"])
-            character, error = _pick_character(owned, options.get("mesa"))
+            character, error = _pick_character(
+                owned,
+                options.get("mesa"),
+                table_id=bound["table_id"] if bound and not options.get("mesa") else None,
+                table_name=bound["table_name"] if bound else None,
+            )
             if error:
                 return _message(content=error, ephemeral=True)
             assert character is not None
@@ -498,18 +632,17 @@ async def handle_interaction(conn, payload: dict, *, rng) -> dict:
         return _message(content="Use `/disciplina ver` ou `/disciplina minhas`.", ephemeral=True)
 
     options = _option_map(data)
-    user = _discord_user(payload)
-    if not user or not user.get("id"):
-        return _message(content="Não deu para identificar o Discord.", ephemeral=True)
-
-    account = db.get_user_by_discord_id(conn, str(user["id"]))
-    if account is None:
-        return _message(
-            content="Nenhuma conta vinculada. Peça ao mestre para vincular sua ficha pelo Discord user ID no site.",
-            ephemeral=True,
-        )
+    _user, account, error = _linked_account(conn, payload)
+    if error:
+        return _message(content=error, ephemeral=True)
+    assert account is not None
     owned = db.characters_owned_by(conn, account["id"])
-    character, error = _pick_character(owned, options.get("mesa"))
+    character, error = _pick_character(
+        owned,
+        options.get("mesa"),
+        table_id=bound["table_id"] if bound and not options.get("mesa") else None,
+        table_name=bound["table_name"] if bound else None,
+    )
     if error:
         return _message(content=error, ephemeral=True)
     assert character is not None
@@ -586,3 +719,60 @@ async def handle_interaction(conn, payload: dict, *, rng) -> dict:
         )
 
     return _message(content="Comando desconhecido.", ephemeral=True)
+
+
+def _handle_mesa(conn, payload: dict, data: dict, bound: dict | None) -> dict:
+    sub, options = _subcommand(data)
+    ctx = _channel_context(payload)
+    if not ctx["guild_id"] or not ctx["bind_id"]:
+        return _message(content="Use este comando no canal do servidor.", ephemeral=True)
+
+    if sub == "ver":
+        if not bound:
+            return _message(content="Este canal ainda não está ligado a nenhuma mesa.", ephemeral=True)
+        return _message(content=f"Este canal está ligado à mesa **{bound['table_name']}**.")
+
+    _user, account, error = _linked_account(conn, payload)
+    if error:
+        return _message(content=error, ephemeral=True)
+    assert account is not None
+
+    if sub == "vincular":
+        table, error = _pick_user_table(conn, account["id"], str(options.get("mesa") or ""))
+        if error:
+            return _message(content=error, ephemeral=True)
+        assert table is not None
+        if bound:
+            if int(bound["table_id"]) == int(table["id"]):
+                return _message(content=f"Este canal já está ligado à mesa **{table['name']}**.")
+            return _message(
+                content=(
+                    f"Este canal já está ligado à mesa **{bound['table_name']}**. "
+                    "Use `/mesa desvincular` antes de ligar outra."
+                ),
+                ephemeral=True,
+            )
+        db.bind_channel(
+            conn,
+            channel_id=ctx["bind_id"],
+            guild_id=ctx["guild_id"],
+            table_id=table["id"],
+            channel_name=ctx["channel_name"],
+            bound_by=account["id"],
+        )
+        return _message(
+            content=(
+                f"Este canal ficou ligado à mesa **{table['name']}**. "
+                "Os comandos daqui usam essa mesa."
+            )
+        )
+
+    if sub == "desvincular":
+        if not bound:
+            return _message(content="Este canal ainda não está ligado a nenhuma mesa.", ephemeral=True)
+        if db.membership(conn, bound["table_id"], account["id"]) is None:
+            return _message(content="Só quem está na mesa pode desligar este canal.", ephemeral=True)
+        db.unbind_channel(conn, bound["channel_id"])
+        return _message(content=f"Canal desligado da mesa **{bound['table_name']}**.")
+
+    return _message(content="Use `/mesa vincular`, `/mesa desvincular` ou `/mesa ver`.", ephemeral=True)

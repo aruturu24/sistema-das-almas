@@ -332,13 +332,42 @@ select.mako-input {
   margin: 0;
 }
 
-.hp-box,
-.hp-pending { margin-top: 14px; }
-.hp-form {
+.resource-stack {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+.resource-form {
   display: flex;
+  align-items: center;
   gap: 8px;
   flex-wrap: wrap;
-  margin-top: 8px;
+}
+.resource-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.resource-input {
+  width: 4.5rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.resource-max {
+  font-family: var(--mako-font-num);
+  opacity: 0.72;
+}
+.resource-pending { margin-top: 12px; }
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .invite {
@@ -443,6 +472,7 @@ button.disc-open:focus-visible:before { opacity: 1; }
 }
 .skill-rolls select,
 .skill-rolls button { width: auto; }
+.skill-rolls li > button { grid-column: -1; }
 .roll-options,
 .roll-attrs {
   display: flex;

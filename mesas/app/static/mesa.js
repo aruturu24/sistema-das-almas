@@ -311,6 +311,11 @@
       ? `${errors.length} ${errors.length === 1 ? "ajuste pendente" : "ajustes pendentes"}`
       : "Ficha pronta para enviar.";
     ready.classList.toggle("is-ready", errors.length === 0);
+    const submitHint = document.getElementById("submit-hint");
+    if (submitHint && !errors.length) {
+      submitHint.hidden = true;
+      submitHint.textContent = "";
+    }
     return errors;
   }
 
@@ -323,9 +328,26 @@
   });
   form.addEventListener("submit", (event) => {
     const errors = refresh(true);
+    const submitHint = document.getElementById("submit-hint");
     if (errors.length) {
       event.preventDefault();
-      summary.focus();
+      summary.hidden = false;
+      if (submitHint) {
+        submitHint.hidden = false;
+        submitHint.textContent =
+          errors.length === 1
+            ? errors[0].message
+            : `${errors.length} ajustes pendentes — veja o resumo da ficha.`;
+      }
+      const rect = summary.getBoundingClientRect();
+      const inView = rect.top >= 0 && rect.bottom <= window.innerHeight;
+      if (!inView) summary.scrollIntoView({ block: "start", behavior: "auto" });
+      summary.focus({ preventScroll: true });
+      return;
+    }
+    if (submitHint) {
+      submitHint.hidden = true;
+      submitHint.textContent = "";
     }
   });
 

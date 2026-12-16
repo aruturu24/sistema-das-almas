@@ -65,7 +65,10 @@
       <strong>{% if hp_now is integer %}{{ hp_now }}/{{ hp_max if hp_max is integer else derived.pv }}{% else %}{{ derived.pv }}/{{ derived.pv }}{% endif %}</strong>
     </div>
     <div><span>CA</span><strong>{{ derived.ca }}</strong></div>
-    <div><span>PM</span><strong>{{ derived.pm }}</strong></div>
+    <div>
+      <span>PM</span>
+      <strong>{% if pm_now is integer %}{{ pm_now }}/{{ pm_max if pm_max is integer else derived.pm }}{% else %}{{ derived.pm }}/{{ derived.pm }}{% endif %}</strong>
+    </div>
     <div><span>Ações</span><strong>{{ derived.actions }}</strong></div>
     <div><span>Proficiência</span><strong>+{{ derived.proficiency }}</strong></div>
     <div><span>Movimento</span><strong>{{ derived.movement }}</strong></div>
@@ -73,19 +76,46 @@
 
   {% set hp_current = hp_now if hp_now is integer else derived.pv %}
   {% set hp_ceiling = hp_max if hp_max is integer else derived.pv %}
-  <div class="mako-gauge mako-gauge--thin" style="margin-top:14px">
-    <span class="mako-label">PV</span>
-    <div class="mako-gauge-value-col">
-      <span class="mako-num">{{ hp_current }}/{{ hp_ceiling }}</span>
-      <div class="mako-gauge-track--thin"><div class="mako-gauge-fill--hp" style="width: {{ ((hp_current / hp_ceiling * 100) if hp_ceiling else 0)|round(1) }}%"></div></div>
+  {% set pm_current = pm_now if pm_now is integer else derived.pm %}
+  {% set pm_ceiling = pm_max if pm_max is integer else derived.pm %}
+  <div class="resource-stack">
+    <div class="mako-gauge mako-gauge--thin">
+      <span class="mako-label">PV</span>
+      <div class="mako-gauge-value-col">
+        <span class="mako-num">{{ hp_current }}/{{ hp_ceiling }}</span>
+        <div class="mako-gauge-track--thin"><div class="mako-gauge-fill--hp" style="width: {{ ((hp_current / hp_ceiling * 100) if hp_ceiling else 0)|round(1) }}%"></div></div>
+      </div>
     </div>
-  </div>
-  <div class="mako-gauge mako-gauge--thin" style="margin-top:8px">
-    <span class="mako-label">PM</span>
-    <div class="mako-gauge-value-col">
-      <span class="mako-num">{{ derived.pm }}</span>
-      <div class="mako-gauge-track--thin"><div class="mako-gauge-fill--mp" style="width: 100%"></div></div>
+    {% if can_adjust_hp %}
+    <form method="post" action="/fichas/{{ character.id }}/vida" class="resource-form">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <label class="resource-field">
+        <span class="visually-hidden">PV atual</span>
+        <input class="mako-input resource-input" type="number" name="value" inputmode="numeric" min="0" max="{{ hp_ceiling }}" value="{{ hp_current }}" required>
+        <span class="resource-max">/ {{ hp_ceiling }}</span>
+      </label>
+      <button class="mako-button mako-button--sm" type="submit">Aplicar PV</button>
+    </form>
+    {% endif %}
+    <div class="mako-gauge mako-gauge--thin">
+      <span class="mako-label">PM</span>
+      <div class="mako-gauge-value-col">
+        <span class="mako-num">{{ pm_current }}/{{ pm_ceiling }}</span>
+        <div class="mako-gauge-track--thin"><div class="mako-gauge-fill--mp" style="width: {{ ((pm_current / pm_ceiling * 100) if pm_ceiling else 0)|round(1) }}%"></div></div>
+      </div>
     </div>
+    {% if can_adjust_hp %}
+    <form method="post" action="/fichas/{{ character.id }}/pm" class="resource-form">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <label class="resource-field">
+        <span class="visually-hidden">PM atual</span>
+        <input class="mako-input resource-input" type="number" name="value" inputmode="numeric" min="0" max="{{ pm_ceiling }}" value="{{ pm_current }}" required>
+        <span class="resource-max">/ {{ pm_ceiling }}</span>
+      </label>
+      <button class="mako-button mako-button--sm" type="submit">Aplicar PM</button>
+    </form>
+    <p class="hint">{% if is_gm %}Mestre altera na hora.{% else %}Sua mudança precisa do aceite do mestre.{% endif %}</p>
+    {% endif %}
   </div>
 
   <ul class="attr-list">
@@ -96,22 +126,9 @@
   {% if derived.des_penalty %}
   <p class="hint">A armadura reduz DES em {{ derived.des_penalty }} na CA, no movimento e nas rolagens de DES.</p>
   {% endif %}
-  {% if can_adjust_hp %}
-  <div class="hp-box">
-    <h2>Vida</h2>
-    <p class="hint">{% if is_gm %}Mestre altera na hora.{% else %}Sua mudança precisa do aceite do mestre.{% endif %}</p>
-    <form method="post" action="/fichas/{{ character.id }}/vida" class="hp-form">
-      <input type="hidden" name="csrf" value="{{ csrf }}">
-      <button class="mako-button mako-button--sm" type="submit" name="delta" value="-5">−5</button>
-      <button class="mako-button mako-button--sm" type="submit" name="delta" value="-1">−1</button>
-      <button class="mako-button mako-button--sm" type="submit" name="delta" value="1">+1</button>
-      <button class="mako-button mako-button--sm" type="submit" name="delta" value="5">+5</button>
-    </form>
-  </div>
-  {% endif %}
   {% if pending_hp is integer %}
-  <div class="hp-pending">
-    <p>Pedido de vida: <strong>{{ pending_hp }}/{{ hp_max if hp_max is integer else derived.pv }}</strong></p>
+  <div class="resource-pending">
+    <p>Pedido de vida: <strong>{{ pending_hp }}/{{ hp_ceiling }}</strong></p>
     {% if is_gm %}
     <div class="actions">
       <form method="post" action="/fichas/{{ character.id }}/vida/aprovar">
@@ -119,6 +136,25 @@
         <button class="mako-button" type="submit">Aceitar vida</button>
       </form>
       <form method="post" action="/fichas/{{ character.id }}/vida/recusar">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <button type="submit" class="mako-button mako-button--ghost">Recusar</button>
+      </form>
+    </div>
+    {% else %}
+    <p class="hint">Aguardando o mestre.</p>
+    {% endif %}
+  </div>
+  {% endif %}
+  {% if pending_pm is integer %}
+  <div class="resource-pending">
+    <p>Pedido de PM: <strong>{{ pending_pm }}/{{ pm_ceiling }}</strong></p>
+    {% if is_gm %}
+    <div class="actions">
+      <form method="post" action="/fichas/{{ character.id }}/pm/aprovar">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <button class="mako-button" type="submit">Aceitar PM</button>
+      </form>
+      <form method="post" action="/fichas/{{ character.id }}/pm/recusar">
         <input type="hidden" name="csrf" value="{{ csrf }}">
         <button type="submit" class="mako-button mako-button--ghost">Recusar</button>
       </form>

@@ -54,6 +54,8 @@ CREATE TABLE IF NOT EXISTS characters (
   review_note TEXT,
   hp INTEGER,
   pending_hp INTEGER,
+  pm INTEGER,
+  pending_pm INTEGER,
   created_at TEXT NOT NULL,
   updated_at TEXT NOT NULL
 );
@@ -69,9 +71,19 @@ CREATE TABLE IF NOT EXISTS rolls (
   created_at TEXT NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS discord_channels (
+  channel_id TEXT PRIMARY KEY,
+  guild_id TEXT NOT NULL,
+  table_id INTEGER NOT NULL REFERENCES tables(id),
+  channel_name TEXT,
+  bound_by INTEGER REFERENCES users(id),
+  created_at TEXT NOT NULL
+);
+
 CREATE INDEX IF NOT EXISTS idx_memberships_user ON memberships(user_id);
 CREATE INDEX IF NOT EXISTS idx_characters_table ON characters(table_id);
 CREATE INDEX IF NOT EXISTS idx_rolls_table ON rolls(table_id);
+CREATE INDEX IF NOT EXISTS idx_discord_channels_table ON discord_channels(table_id);
 """
 
 
@@ -97,6 +109,10 @@ def init_db(conn: sqlite3.Connection) -> None:
         conn.execute("ALTER TABLE characters ADD COLUMN hp INTEGER")
     if "pending_hp" not in cols:
         conn.execute("ALTER TABLE characters ADD COLUMN pending_hp INTEGER")
+    if "pm" not in cols:
+        conn.execute("ALTER TABLE characters ADD COLUMN pm INTEGER")
+    if "pending_pm" not in cols:
+        conn.execute("ALTER TABLE characters ADD COLUMN pending_pm INTEGER")
     conn.commit()
 
 
@@ -456,6 +472,44 @@ def clamp_hp(conn, character_id: int, max_hp: int) -> None:
     conn.commit()
 
 
+def set_pm(conn, character_id: int, pm: int) -> None:
+    conn.execute(
+        "UPDATE characters SET pm = ?, pending_pm = NULL, updated_at = ? WHERE id = ?",
+        (pm, now(), character_id),
+    )
+    conn.commit()
+
+
+def propose_pm(conn, character_id: int, pm: int) -> None:
+    conn.execute(
+        "UPDATE characters SET pending_pm = ?, updated_at = ? WHERE id = ?",
+        (pm, now(), character_id),
+    )
+    conn.commit()
+
+
+def reject_pm(conn, character_id: int) -> None:
+    conn.execute(
+        "UPDATE characters SET pending_pm = NULL, updated_at = ? WHERE id = ?",
+        (now(), character_id),
+    )
+    conn.commit()
+
+
+def clamp_pm(conn, character_id: int, max_pm: int) -> None:
+    row = get_character(conn, character_id)
+    if row is None or row["pm"] is None:
+        return
+    capped = max(0, min(int(row["pm"]), max_pm))
+    if capped == row["pm"]:
+        return
+    conn.execute(
+        "UPDATE characters SET pm = ?, updated_at = ? WHERE id = ?",
+        (capped, now(), character_id),
+    )
+    conn.commit()
+
+
 def add_roll(conn, table_id: int, character_id: int, user_id: int, summary: str, detail: str, discord_status: str) -> int:
     conn.execute(
         """INSERT INTO rolls (table_id, character_id, user_id, summary, detail, discord_status, created_at)
@@ -476,5 +530,54 @@ def recent_rolls(conn, table_id: int, limit: int = 20) -> list[dict]:
         conn.execute(
             "SELECT * FROM rolls WHERE table_id = ? ORDER BY id DESC LIMIT ?",
             (table_id, limit),
+        )
+    )
+
+
+def get_channel_binding(conn, channel_id: str) -> dict | None:
+    if not channel_id:
+        return None
+    return _one(
+        conn.execute(
+            """SELECT dc.*, t.name AS table_name
+               FROM discord_channels dc
+               JOIN tables t ON t.id = dc.table_id
+               WHERE dc.channel_id = ?""",
+            (channel_id,),
+        )
+    )
+
+
+def bind_channel(
+    conn,
+    *,
+    channel_id: str,
+    guild_id: str,
+    table_id: int,
+    channel_name: str | None,
+    bound_by: int | None,
+) -> dict:
+    conn.execute(
+        """INSERT INTO discord_channels (channel_id, guild_id, table_id, channel_name, bound_by, created_at)
+           VALUES (?, ?, ?, ?, ?, ?)""",
+        (channel_id, guild_id, table_id, channel_name, bound_by, now()),
+    )
+    conn.commit()
+    return get_channel_binding(conn, channel_id)
+
+
+def unbind_channel(conn, channel_id: str) -> None:
+    conn.execute("DELETE FROM discord_channels WHERE channel_id = ?", (channel_id,))
+    conn.commit()
+
+
+def channels_for_table(conn, table_id: int) -> list[dict]:
+    return _all(
+        conn.execute(
+            """SELECT * FROM discord_channels
+               WHERE table_id = ?
+               ORDER BY CASE WHEN channel_name IS NULL OR channel_name = '' THEN 1 ELSE 0 END,
+                        channel_name, channel_id""",
+            (table_id,),
         )
     )

@@ -46,11 +46,16 @@ Registre os comandos **num só lugar** (guild *ou* global). Os dois juntos dupli
 
 Campos `mesa`, `alvo` (`/rolar`) e `nome` (`/disciplina ver`) usam autocomplete (lista clicável).
 
+No canal da sessão, quem está na mesa usa `/mesa vincular`. A partir daí `/ficha`, `/rolar` e `/disciplina minhas` usam aquela mesa, sem informar o nome.
+
 Comandos:
 - `/ficha` — resumo privado da ficha vinculada
 - `/rolar` — atributo ou perícia (público no canal)
 - `/disciplina ver nome:…` — consulta qualquer disciplina do catálogo (requisitos + descrição)
 - `/disciplina minhas` — disciplinas da sua ficha, agrupadas por domínio (filtro opcional)
+- `/mesa vincular` — liga o canal atual a uma mesa sua
+- `/mesa ver` — mostra a mesa do canal
+- `/mesa desvincular` — solta o canal
 
 ## O que o grupo faz
 
@@ -58,6 +63,7 @@ Comandos:
 - O jogador cria a ficha. Ela só entra na mesa quando o mestre aceita.
 - Cada pessoa vê a própria ficha. As outras, só se o mestre marcar como pública.
 - O mestre pode vincular a ficha a um Discord user ID. Quem logar com essa conta passa a ser o dono e usa `/ficha`, `/rolar` e `/disciplina minhas` no Discord.
+- Quem está na mesa pode ligar um canal do servidor a ela com `/mesa vincular`. Os comandos desse canal usam essa mesa.
 - Rolagem de atributo e perícia sai na mesa. Se o mestre colou um webhook `https://discord.com/api/webhooks/…`, a mesma rolagem vai para o Discord.
 - O fundo padrão é o céu do site. Uma imagem da mesa troca o fundo da ficha na hora.
 

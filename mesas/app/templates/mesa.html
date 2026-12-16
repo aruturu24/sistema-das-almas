@@ -85,6 +85,20 @@
 {% endif %}
 
 <section class="mako-window panel">
+  <h2>Discord</h2>
+  {% if discord_channels %}
+  <ul class="people">
+    {% for channel in discord_channels %}
+    <li>#{{ channel.channel_name or channel.channel_id }}</li>
+    {% endfor %}
+  </ul>
+  <p class="hint">Neste canal, `/ficha`, `/rolar` e `/disciplina minhas` usam esta mesa.</p>
+  {% else %}
+  <p class="hint">Nenhum canal ligado. No Discord da sessão, use `/mesa vincular`.</p>
+  {% endif %}
+</section>
+
+<section class="mako-window panel">
   <h2>Rolagens</h2>
   {% if rolls %}
   <ul class="feed">

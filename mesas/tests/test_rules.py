@@ -145,6 +145,10 @@ def test_derived_stats():
     derived = rules.derive(sheet)
     assert derived["pv"] == 12
     assert derived["pm"] == 6
+    assert rules.pm_max(sheet) == 6
+    assert rules.current_pm({"pm": None}, sheet) == 6
+    assert rules.current_pm({"pm": 2}, sheet) == 2
+    assert rules.current_pm({"pm": 99}, sheet) == 6
     assert derived["ca"] == 13
     assert derived["actions"] == 1
     assert derived["proficiency"] == 1

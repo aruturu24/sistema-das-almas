@@ -25,6 +25,7 @@ Não há raça nem classe. O personagem escolhe raízes em oito domínios e gast
 - Criação de personagem cabe em cerca de meia hora: conceito, atributos, uma habilidade geral, disciplinas e equipamento.
 - No servidor, o grupo entra pelo Discord. O mestre abre a mesa e manda o link de convite. A ficha do jogador é proposta até o mestre aceitar. Cada um vê a própria ficha; as outras só se o mestre marcar como públicas.
 - O mestre vincula a ficha a um Discord user ID. Quem entra com essa conta vira dono no site e pode usar `/ficha` e `/rolar` no servidor Discord.
+- Quem está na mesa pode ligar um canal do servidor a ela. Nesse canal, os comandos usam essa mesa sem pedir o nome.
 - Rolagem de atributo e perícia sai no feed da mesa, a partir da ficha aceita — pelo site ou pelo slash command. Se o mestre configurou um webhook do Discord, a mesma rolagem vai para lá. Uma imagem da mesa pode trocar o fundo da cena.
 - O livro do jogador é a edição impressa das regras. O site é a consulta viva.
 
@@ -36,7 +37,7 @@ Não há raça nem classe. O personagem escolhe raízes em oito domínios e gast
 - Atributos: FOR, DES, CON, INT, SAB, CAR. Nível 1 começa com 10 pontos e teto +4.
 - Exatamente uma habilidade geral. Disciplinas exigem o nó pai e os atributos do requisito. A primeira raiz é grátis; raízes extras e os outros nós custam PD.
 - Login da mesa só pelo Discord. A ficha do jogador só vale na mesa depois que o mestre aceita. O mestre grava direto e pode transferir a ficha a um Discord user ID.
-- Slash commands `/ficha` (ephemeral), `/rolar` (atributo/perícia) e `/disciplina` (ver catálogo ou minhas por domínio) no Discord; a Interactions Endpoint fica no mesmo servidor FastAPI.
+- Slash commands `/ficha` (ephemeral), `/rolar` (atributo/perícia), `/disciplina` (ver catálogo ou minhas por domínio) e `/mesa` (ligar o canal a uma mesa) no Discord; a Interactions Endpoint fica no mesmo servidor FastAPI.
 - Na mesa, o dado não usa afinidade. A fórmula é d20 + atributo + proficiência, se houver raiz no domínio. O livro ainda descreve afinidade de domínio (+2 fora de combate); essa diferença fica até o texto do livro ser alinhado de propósito.
 - Sem preço, licença, depoimento ou data de lançamento público. Não inventar nenhum desses.
 

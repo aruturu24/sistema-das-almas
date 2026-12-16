@@ -202,6 +202,22 @@ def _armor_label(payload: dict) -> str:
     return text
 
 
+def _resource_target(form: dict, current: int, maximum: int) -> int | None:
+    raw_value = form.get("value")
+    if raw_value not in (None, ""):
+        try:
+            return max(0, min(maximum, int(str(raw_value))))
+        except ValueError:
+            return None
+    try:
+        delta = int(str(form.get("delta") or "0"))
+    except ValueError:
+        return None
+    if delta == 0:
+        return None
+    return max(0, min(maximum, current + delta))
+
+
 def _card(character: dict, level: str, user_id: int) -> dict:
     if level == "approved":
         payload = json.loads(character["approved_json"])
@@ -218,6 +234,8 @@ def _card(character: dict, level: str, user_id: int) -> dict:
             badges.append("Recusada")
         if character.get("pending_hp") is not None:
             badges.append("PV")
+        if character.get("pending_pm") is not None:
+            badges.append("PM")
         if character["is_public"] and character["approved_json"]:
             badges.append("Pública")
     if rules.is_monster(payload):
@@ -359,7 +377,9 @@ async def _store(request: Request, form, *, table: dict, member: dict, character
         else:
             db.save_proposal(request.state.conn, character_id, text)
     if is_gm:
-        db.clamp_hp(request.state.conn, character_id, rules.derive(clean)["pv"])
+        derived = rules.derive(clean)
+        db.clamp_hp(request.state.conn, character_id, derived["pv"])
+        db.clamp_pm(request.state.conn, character_id, derived["pm"])
         db.set_flash(request.state.conn, request.state.session["token"], "Ficha atualizada.")
     else:
         db.set_flash(request.state.conn, request.state.session["token"], "Proposta enviada ao mestre.")
@@ -508,6 +528,15 @@ async def table_page(request: Request, table_id: int):
                     "owner_name": character["owner_name"],
                 }
             )
+        if is_gm and character.get("pending_pm") is not None and character["approved_json"]:
+            approved = json.loads(character["approved_json"])
+            queue.append(
+                {
+                    "id": character["id"],
+                    "name": f"{approved.get('name') or 'Sem nome'} · PM → {character['pending_pm']}",
+                    "owner_name": character["owner_name"],
+                }
+            )
     feed = [
         {
             "summary": roll["summary"],
@@ -528,6 +557,7 @@ async def table_page(request: Request, table_id: int):
         queue=queue,
         rolls=feed,
         invite_url=invite_url,
+        discord_channels=db.channels_for_table(request.state.conn, table_id),
         scene_url=_scene_url(request, table),
     )
 
@@ -740,9 +770,13 @@ async def sheet_page(request: Request, character_id: int, roll: int = 0):
     if approved and derived:
         hp_max = int(derived["pv"])
         hp_now = int(rules.current_hp(character, approved))
+        pm_max = int(derived["pm"])
+        pm_now = int(rules.current_pm(character, approved))
     else:
         hp_max = None
         hp_now = None
+        pm_max = None
+        pm_now = None
     return render(
         request,
         "ficha.html",
@@ -752,7 +786,10 @@ async def sheet_page(request: Request, character_id: int, roll: int = 0):
         derived=derived,
         hp_now=hp_now,
         hp_max=hp_max,
+        pm_now=pm_now,
+        pm_max=pm_max,
         pending_hp=character.get("pending_hp") if level == "all" else None,
+        pending_pm=character.get("pending_pm") if level == "all" else None,
         groups=_grouped(shown) if shown else [],
         weapons=[rules.WEAPONS[item] for item in shown["weapons"]] if shown else [],
         armor_label=_armor_label(shown) if shown else "",
@@ -848,7 +885,9 @@ async def approve_sheet(request: Request, character_id: int):
     else:
         db.approve_character(request.state.conn, character_id)
         approved = json.loads(db.get_character(request.state.conn, character_id)["approved_json"])
-        db.clamp_hp(request.state.conn, character_id, rules.derive(approved)["pv"])
+        derived = rules.derive(approved)
+        db.clamp_hp(request.state.conn, character_id, derived["pv"])
+        db.clamp_pm(request.state.conn, character_id, derived["pm"])
         db.set_flash(request.state.conn, request.state.session["token"], "Proposta aceita.")
     return RedirectResponse(f"/fichas/{character_id}", status_code=303)
 
@@ -870,14 +909,10 @@ async def adjust_hp(request: Request, character_id: int):
     payload = json.loads(character["approved_json"])
     maximum = rules.hp_max(payload)
     current = rules.current_hp(character, payload)
-    try:
-        delta = int(str(form.get("delta") or "0"))
-    except ValueError:
-        delta = 0
-    if delta == 0:
-        db.set_flash(request.state.conn, request.state.session["token"], "Escolha um valor de vida.")
+    target = _resource_target(form, current, maximum)
+    if target is None:
+        db.set_flash(request.state.conn, request.state.session["token"], "Informe a vida atual.")
         return RedirectResponse(f"/fichas/{character_id}", status_code=303)
-    target = max(0, min(maximum, current + delta))
     if member["role"] == "gm":
         db.set_hp(request.state.conn, character_id, target)
         db.set_flash(
@@ -939,6 +974,93 @@ async def reject_hp_change(request: Request, character_id: int):
     else:
         db.reject_hp(request.state.conn, character_id)
         db.set_flash(request.state.conn, request.state.session["token"], "Pedido de vida recusado.")
+    return RedirectResponse(f"/fichas/{character_id}", status_code=303)
+
+
+@router.post("/fichas/{character_id}/pm")
+async def adjust_pm(request: Request, character_id: int):
+    bounced = require_user(request)
+    if bounced:
+        return bounced
+    found = _play(request, character_id)
+    if not found:
+        raise HTTPException(404)
+    character, _table, member = found
+    if not access.can_adjust_hp(request.state.user["id"], member, character):
+        raise HTTPException(status_code=403, detail="Só o dono e o mestre mudam o PM.")
+    form = await posted(request)
+    if not csrf_ok(request, form):
+        return _csrf_fail(request)
+    payload = json.loads(character["approved_json"])
+    if rules.is_monster(payload):
+        raise HTTPException(status_code=400, detail="Monstro não usa PM.")
+    maximum = rules.pm_max(payload)
+    current = rules.current_pm(character, payload)
+    target = _resource_target(form, current, maximum)
+    if target is None:
+        db.set_flash(request.state.conn, request.state.session["token"], "Informe o PM atual.")
+        return RedirectResponse(f"/fichas/{character_id}", status_code=303)
+    if member["role"] == "gm":
+        db.set_pm(request.state.conn, character_id, target)
+        db.set_flash(
+            request.state.conn,
+            request.state.session["token"],
+            f"PM: {current} → {target}/{maximum}.",
+        )
+    else:
+        db.propose_pm(request.state.conn, character_id, target)
+        db.set_flash(
+            request.state.conn,
+            request.state.session["token"],
+            f"Pedido de PM {current} → {target}/{maximum} enviado ao mestre.",
+        )
+    return RedirectResponse(f"/fichas/{character_id}", status_code=303)
+
+
+@router.post("/fichas/{character_id}/pm/aprovar")
+async def approve_pm_change(request: Request, character_id: int):
+    bounced = require_user(request)
+    if bounced:
+        return bounced
+    found = _play(request, character_id)
+    if not found:
+        raise HTTPException(404)
+    character, _table, member = found
+    if not access.can_review(member):
+        raise HTTPException(status_code=403, detail="Só o mestre aceita mudança de PM.")
+    form = await posted(request)
+    if not csrf_ok(request, form):
+        return _csrf_fail(request)
+    if character.get("pending_pm") is None:
+        db.set_flash(request.state.conn, request.state.session["token"], "Não há pedido de PM.")
+    else:
+        payload = json.loads(character["approved_json"])
+        maximum = rules.pm_max(payload)
+        target = max(0, min(maximum, int(character["pending_pm"])))
+        db.set_pm(request.state.conn, character_id, target)
+        db.set_flash(request.state.conn, request.state.session["token"], f"PM aceito: {target}/{maximum}.")
+    return RedirectResponse(f"/fichas/{character_id}", status_code=303)
+
+
+@router.post("/fichas/{character_id}/pm/recusar")
+async def reject_pm_change(request: Request, character_id: int):
+    bounced = require_user(request)
+    if bounced:
+        return bounced
+    found = _play(request, character_id)
+    if not found:
+        raise HTTPException(404)
+    character, _table, member = found
+    if not access.can_review(member):
+        raise HTTPException(status_code=403, detail="Só o mestre recusa mudança de PM.")
+    form = await posted(request)
+    if not csrf_ok(request, form):
+        return _csrf_fail(request)
+    if character.get("pending_pm") is None:
+        db.set_flash(request.state.conn, request.state.session["token"], "Não há pedido de PM.")
+    else:
+        db.reject_pm(request.state.conn, character_id)
+        db.set_flash(request.state.conn, request.state.session["token"], "Pedido de PM recusado.")
     return RedirectResponse(f"/fichas/{character_id}", status_code=303)
 
 

@@ -299,6 +299,20 @@ def current_hp(character: dict, payload: dict) -> int:
     return max(0, min(int(raw), maximum))
 
 
+def pm_max(payload: dict) -> int:
+    if is_monster(payload):
+        return 0
+    return int(derive(payload)["pm"])
+
+
+def current_pm(character: dict, payload: dict) -> int:
+    maximum = pm_max(payload)
+    raw = character.get("pm")
+    if raw is None:
+        return maximum
+    return max(0, min(int(raw), maximum))
+
+
 def monster_special(payload: dict, special_id: str) -> dict | None:
     for item in payload.get("specials") or []:
         if item.get("id") == special_id:

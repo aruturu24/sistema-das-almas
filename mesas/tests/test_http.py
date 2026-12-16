@@ -114,6 +114,7 @@ def test_private_public_and_other_table(tmp_path):
         created = client.post("/mesas", data={"csrf": csrf_of(client.get("/mesas/nova").text), "name": "Taverna"})
         assert created.status_code == 200
         assert "Taverna" in created.text
+        assert "Nenhum canal ligado" in created.text
         table_path = created.url.path
         invite = re.search(r"/convite/([A-Za-z0-9_\-]+)", created.text)
         assert invite
@@ -336,14 +337,18 @@ def test_hp_gm_direct_player_needs_approval(tmp_path):
 
         page = client.get(sheet_path)
         assert "Pedido vai para o mestre" not in page.text
-        hurt = client.post(f"{sheet_path}/vida", data={"csrf": csrf_of(page.text), "delta": "-1"})
+        assert 'name="value"' in page.text
+        assert "Aplicar PV" in page.text
+        assert "Aplicar PM" in page.text
+        hurt = client.post(f"{sheet_path}/vida", data={"csrf": csrf_of(page.text), "value": "7"})
         assert "Vida:" in hurt.text
         assert "Pedido de vida" not in hurt.text
+        assert "7/" in hurt.text
 
         sign_in(client, app, player["id"])
         page = client.get(sheet_path)
         assert "Sua mudança precisa do aceite do mestre." in page.text
-        asked = client.post(f"{sheet_path}/vida", data={"csrf": csrf_of(page.text), "delta": "-1"})
+        asked = client.post(f"{sheet_path}/vida", data={"csrf": csrf_of(page.text), "value": "5"})
         assert "enviado ao mestre" in asked.text
         assert "Aguardando o mestre." in asked.text
 
@@ -356,3 +361,47 @@ def test_hp_gm_direct_player_needs_approval(tmp_path):
         )
         assert "Vida aceita:" in accepted.text
         assert "Pedido de vida:" not in accepted.text
+
+
+def test_pm_gm_direct_player_needs_approval(tmp_path):
+    app = app_factory(tmp_path)
+    with TestClient(app) as client:
+        gm = make_user(app, "Mestre", "gm-pm")
+        player = make_user(app, "Lia", "lia-pm")
+        sign_in(client, app, gm["id"])
+        table = client.post("/mesas", data={"csrf": csrf_of(client.get("/mesas/nova").text), "name": "Fonte"})
+        table_path = table.url.path
+        invite = re.search(r"/convite/([A-Za-z0-9_\-]+)", table.text).group(1)
+        sign_in(client, app, player["id"])
+        client.post(f"/convite/{invite}", data={"csrf": csrf_of(client.get(f"/convite/{invite}").text)})
+        made = post_form(
+            client,
+            f"{table_path}/fichas",
+            sheet_fields(csrf_of(client.get(f"{table_path}/fichas/nova").text), attr_INT=2),
+        )
+        sheet_path = made.url.path
+        sign_in(client, app, gm["id"])
+        client.post(f"{sheet_path}/aprovar", data={"csrf": csrf_of(client.get(sheet_path).text)})
+
+        page = client.get(sheet_path)
+        spent = client.post(f"{sheet_path}/pm", data={"csrf": csrf_of(page.text), "value": "2"})
+        assert "PM:" in spent.text
+        assert "Pedido de PM" not in spent.text
+        assert "2/6" in spent.text
+
+        sign_in(client, app, player["id"])
+        page = client.get(sheet_path)
+        asked = client.post(f"{sheet_path}/pm", data={"csrf": csrf_of(page.text), "value": "1"})
+        assert "enviado ao mestre" in asked.text
+        assert "Pedido de PM:" in asked.text
+
+        sign_in(client, app, gm["id"])
+        review = client.get(sheet_path)
+        assert "Pedido de PM:" in review.text
+        accepted = client.post(
+            f"{sheet_path}/pm/aprovar",
+            data={"csrf": csrf_of(review.text)},
+        )
+        assert "PM aceito:" in accepted.text
+        assert "Pedido de PM:" not in accepted.text
+        assert "1/6" in accepted.text

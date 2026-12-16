@@ -38,25 +38,26 @@
   </div>
   {% set hp_current = hp_now if hp_now is integer else payload.pv %}
   {% set hp_ceiling = hp_max if hp_max is integer else payload.pv %}
-  <div class="mako-gauge mako-gauge--thin" style="margin-top:14px">
-    <span class="mako-label">PV</span>
-    <div class="mako-gauge-value-col">
-      <span class="mako-num">{{ hp_current }}/{{ hp_ceiling }}</span>
-      <div class="mako-gauge-track--thin"><div class="mako-gauge-fill--hp" style="width: {{ ((hp_current / hp_ceiling * 100) if hp_ceiling else 0)|round(1) }}%"></div></div>
+  <div class="resource-stack">
+    <div class="mako-gauge mako-gauge--thin">
+      <span class="mako-label">PV</span>
+      <div class="mako-gauge-value-col">
+        <span class="mako-num">{{ hp_current }}/{{ hp_ceiling }}</span>
+        <div class="mako-gauge-track--thin"><div class="mako-gauge-fill--hp" style="width: {{ ((hp_current / hp_ceiling * 100) if hp_ceiling else 0)|round(1) }}%"></div></div>
+      </div>
     </div>
-  </div>
-  {% if can_adjust_hp %}
-  <div class="hp-box">
-    <h2>Vida</h2>
-    <form method="post" action="/fichas/{{ character.id }}/vida" class="hp-form">
+    {% if can_adjust_hp %}
+    <form method="post" action="/fichas/{{ character.id }}/vida" class="resource-form">
       <input type="hidden" name="csrf" value="{{ csrf }}">
-      <button class="mako-button mako-button--sm" type="submit" name="delta" value="-5">−5</button>
-      <button class="mako-button mako-button--sm" type="submit" name="delta" value="-1">−1</button>
-      <button class="mako-button mako-button--sm" type="submit" name="delta" value="1">+1</button>
-      <button class="mako-button mako-button--sm" type="submit" name="delta" value="5">+5</button>
+      <label class="resource-field">
+        <span class="visually-hidden">PV atual</span>
+        <input class="mako-input resource-input" type="number" name="value" inputmode="numeric" min="0" max="{{ hp_ceiling }}" value="{{ hp_current }}" required>
+        <span class="resource-max">/ {{ hp_ceiling }}</span>
+      </label>
+      <button class="mako-button mako-button--sm" type="submit">Aplicar PV</button>
     </form>
+    {% endif %}
   </div>
-  {% endif %}
 </section>
 
 {% if payload.traits %}
