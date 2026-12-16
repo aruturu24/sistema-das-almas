@@ -18,14 +18,13 @@ MODES = ("normal", "vantagem", "desvantagem")
 _DICE_RE = re.compile(r"^\s*(\d+)d(\d+)([+-]\d+)?\s*$", re.I)
 
 
-def roll_check(
+def check_spec(
     payload: dict,
     *,
     kind: str,
     key: str,
     attribute: str,
     mode: str,
-    rng,
 ) -> dict:
     if mode not in MODES:
         raise ValueError("Modo de rolagem inválido.")
@@ -46,7 +45,39 @@ def roll_check(
             proficiency = derive(payload)["proficiency"]
     else:
         raise ValueError("Rolagem inválida.")
+    return {
+        "kind": kind,
+        "key": key,
+        "attribute": attribute,
+        "mode": mode,
+        "label": label,
+        "proficiency": proficiency,
+    }
 
+
+def describe_request(character_name: str, spec: dict) -> tuple[str, str]:
+    summary = f"Mestre pediu {spec['label']} para {character_name}"
+    if spec["mode"] != "normal":
+        summary += f" ({spec['mode']})"
+    detail = f"{character_name} rola {spec['label']}"
+    if spec["kind"] == "skill":
+        detail += f" com {spec['attribute']}"
+    detail += ". No site ou com /pedido."
+    return summary, detail
+
+
+def roll_check(
+    payload: dict,
+    *,
+    kind: str,
+    key: str,
+    attribute: str,
+    mode: str,
+    rng,
+) -> dict:
+    spec = check_spec(payload, kind=kind, key=key, attribute=attribute, mode=mode)
+    label = spec["label"]
+    proficiency = spec["proficiency"]
     count = 2 if mode != "normal" else 1
     dice = [int(rng.randint(1, 20)) for _ in range(count)]
     used = max(dice) if mode == "vantagem" else min(dice)

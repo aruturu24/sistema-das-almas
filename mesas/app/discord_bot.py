@@ -1,4 +1,4 @@
-"""Slash commands Discord: /ficha, /rolar, /disciplina e /mesa via Interactions HTTP."""
+"""Slash commands Discord: /ficha, /rolar, /pedir, /pedido, /disciplina e /mesa via Interactions HTTP."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ from typing import Any
 from nacl.exceptions import BadSignatureError
 from nacl.signing import VerifyKey
 
-from mesas.app import db, discord_hook, rolls, rules
+from mesas.app import access, db, discord_hook, rolls, rules
 
 PING = 1
 APPLICATION_COMMAND = 2
@@ -82,6 +82,60 @@ COMMANDS = [
             },
             _MESA_OPTION,
         ],
+    },
+    {
+        "name": "pedir",
+        "description": "Pedir um dado para a ficha de um jogador",
+        "options": [
+            {
+                "name": "ficha",
+                "description": "Ficha do jogador",
+                "type": 3,
+                "required": True,
+                "autocomplete": True,
+            },
+            {
+                "name": "tipo",
+                "description": "O que pedir",
+                "type": 3,
+                "required": True,
+                "choices": [
+                    {"name": "Atributo", "value": "atributo"},
+                    {"name": "Perícia", "value": "pericia"},
+                ],
+            },
+            {
+                "name": "alvo",
+                "description": "Atributo (FOR…) ou nome da perícia",
+                "type": 3,
+                "required": True,
+                "autocomplete": True,
+            },
+            {
+                "name": "atributo",
+                "description": "Atributo da perícia, se ela aceitar mais de um",
+                "type": 3,
+                "required": False,
+                "choices": [{"name": name, "value": name} for name in rules.ATTRS],
+            },
+            {
+                "name": "modo",
+                "description": "Normal, vantagem ou desvantagem",
+                "type": 3,
+                "required": False,
+                "choices": [
+                    {"name": "Normal", "value": "normal"},
+                    {"name": "Vantagem", "value": "vantagem"},
+                    {"name": "Desvantagem", "value": "desvantagem"},
+                ],
+            },
+            _MESA_OPTION,
+        ],
+    },
+    {
+        "name": "pedido",
+        "description": "Rolar o dado que o mestre pediu para a sua ficha",
+        "options": [_MESA_OPTION],
     },
     {
         "name": "disciplina",
@@ -222,6 +276,29 @@ def _mesa_choices(conn, discord_user_id: str | None, typed: str, *, by_membershi
             continue
         seen.add(name.casefold())
         pairs.append((name, name))
+    return _filter_choices(pairs, typed)
+
+
+def _ficha_choices(conn, discord_user_id: str | None, typed: str, bound: dict | None) -> list[dict]:
+    if not discord_user_id:
+        return []
+    account = db.get_user_by_discord_id(conn, discord_user_id)
+    if account is None:
+        return []
+    tables = [table for table in db.tables_for_user(conn, account["id"]) if table.get("role") == "gm"]
+    if bound:
+        tables = [table for table in tables if int(table["id"]) == int(bound["table_id"])]
+    pairs: list[tuple[str, str]] = []
+    for table in tables:
+        for character in db.characters_of(conn, table["id"]):
+            payload = json.loads(character["approved_json"]) if character.get("approved_json") else None
+            if not access.can_request_roll({"role": "gm", "table_id": table["id"], "user_id": account["id"]}, character, table, payload):
+                continue
+            name = str((payload or {}).get("name") or "").strip()
+            if not name:
+                continue
+            label = name if len(tables) == 1 else f"{name} · {table['name']}"
+            pairs.append((label, str(character["id"])))
     return _filter_choices(pairs, typed)
 
 
@@ -539,7 +616,7 @@ def _find_skill(alvo: str) -> dict | None:
     return None
 
 
-async def commit_roll(conn, *, table: dict, character: dict, user_id: int, summary: str, detail: str) -> str:
+async def commit_roll(conn, *, table: dict, character: dict, user_id: int, summary: str, detail: str) -> int:
     status = "off"
     if table.get("webhook_url"):
         try:
@@ -550,8 +627,8 @@ async def commit_roll(conn, *, table: dict, character: dict, user_id: int, summa
             status = "ok"
         except Exception:
             status = "fail"
-    db.add_roll(conn, table["id"], character["id"], user_id, summary, detail, status)
-    return status
+    roll_id = db.add_roll(conn, table["id"], character["id"], user_id, summary, detail, status)
+    return roll_id
 
 
 async def handle_interaction(conn, payload: dict, *, rng) -> dict:
@@ -574,6 +651,8 @@ async def handle_interaction(conn, payload: dict, *, rng) -> dict:
             )
         if focused == "alvo":
             return _autocomplete_response(_alvo_choices(options, typed))
+        if focused == "ficha":
+            return _autocomplete_response(_ficha_choices(conn, discord_id, typed, _bound_table(conn, payload)))
         if focused == "nome":
             return _autocomplete_response(_disciplina_nome_choices(typed))
         return _autocomplete_response([])
@@ -586,6 +665,12 @@ async def handle_interaction(conn, payload: dict, *, rng) -> dict:
 
     if name == "mesa":
         return _handle_mesa(conn, payload, data, bound)
+
+    if name == "pedir":
+        return await _handle_pedir(conn, payload, data, bound)
+
+    if name == "pedido":
+        return await _handle_pedido(conn, payload, data, bound, rng)
 
     if name == "disciplina":
         sub, options = _subcommand(data)
@@ -776,3 +861,209 @@ def _handle_mesa(conn, payload: dict, data: dict, bound: dict | None) -> dict:
         return _message(content=f"Canal desligado da mesa **{bound['table_name']}**.")
 
     return _message(content="Use `/mesa vincular`, `/mesa desvincular` ou `/mesa ver`.", ephemeral=True)
+
+
+def _pick_gm_table(conn, user_id: int, mesa: str | None, bound: dict | None) -> tuple[dict | None, str | None]:
+    tables = [table for table in db.tables_for_user(conn, user_id) if table.get("role") == "gm"]
+    if not tables:
+        return None, "Só o mestre pede dado."
+    if mesa:
+        table, error = _pick_user_table(conn, user_id, mesa)
+        if error:
+            return None, error
+        assert table is not None
+        if table.get("role") != "gm":
+            return None, "Só o mestre pede dado nessa mesa."
+        return table, None
+    if bound:
+        for table in tables:
+            if int(table["id"]) == int(bound["table_id"]):
+                return table, None
+        return None, "Só o mestre desta mesa pede dado."
+    if len(tables) == 1:
+        return tables[0], None
+    names = ", ".join(table["name"] for table in tables)
+    return None, f"Informe a mesa. Suas mesas de mestre: {names}."
+
+
+def _pick_request_character(conn, table: dict, ficha: str) -> tuple[dict | None, str | None]:
+    needle = ficha.strip()
+    if not needle:
+        return None, "Informe a ficha do jogador."
+    found = []
+    member = {"role": "gm", "table_id": table["id"], "user_id": table["gm_user_id"]}
+    for character in db.characters_of(conn, table["id"]):
+        payload = json.loads(character["approved_json"]) if character.get("approved_json") else None
+        if not access.can_request_roll(member, character, table, payload):
+            continue
+        name = str((payload or {}).get("name") or "")
+        if needle.isdigit() and int(needle) == int(character["id"]):
+            found.append(character)
+        elif needle.casefold() == name.casefold() or needle.casefold() in name.casefold():
+            found.append(character)
+    if not found:
+        return None, "Essa ficha não tem jogador associado, ou ainda não está na mesa."
+    exact = [
+        character
+        for character in found
+        if (needle.isdigit() and int(needle) == int(character["id"]))
+        or needle.casefold() == str(json.loads(character["approved_json"]).get("name") or "").casefold()
+    ]
+    chosen = exact or found
+    if len(chosen) > 1:
+        names = ", ".join(json.loads(character["approved_json"]).get("name") or str(character["id"]) for character in chosen)
+        return None, f"Várias fichas batem. Seja mais específico: {names}."
+    return chosen[0], None
+
+
+def _spec_from_options(payload: dict, options: dict[str, Any]) -> dict:
+    tipo = str(options.get("tipo") or "")
+    alvo = str(options.get("alvo") or "").strip()
+    modo = str(options.get("modo") or "normal")
+    if tipo == "atributo":
+        attribute = alvo.upper()
+        return rolls.check_spec(payload, kind="attr", key=attribute, attribute=attribute, mode=modo)
+    if tipo == "pericia":
+        skill = _find_skill(alvo)
+        if skill is None:
+            raise ValueError("Perícia inválida.")
+        attribute = str(options.get("atributo") or "")
+        if not attribute:
+            if len(skill["attributes"]) == 1:
+                attribute = skill["attributes"][0]
+            else:
+                choices = ", ".join(skill["attributes"])
+                raise ValueError(f"Essa perícia pede o atributo: {choices}.")
+        return rolls.check_spec(
+            payload,
+            kind="skill",
+            key=skill["id"],
+            attribute=attribute.upper(),
+            mode=modo,
+        )
+    raise ValueError("Escolha atributo ou perícia.")
+
+
+async def _announce_request(table: dict, character: dict, spec: dict) -> None:
+    if not table.get("webhook_url"):
+        return
+    summary, detail = rolls.describe_request(json.loads(character["approved_json"])["name"], spec)
+    try:
+        await discord_hook.post_webhook(
+            table["webhook_url"],
+            discord_hook.request_payload(
+                table["name"],
+                summary,
+                detail,
+                str(character.get("owner_discord_id") or ""),
+            ),
+        )
+    except Exception:
+        return
+
+
+async def _handle_pedir(conn, payload: dict, data: dict, bound: dict | None) -> dict:
+    _user, account, error = _linked_account(conn, payload)
+    if error:
+        return _message(content=error, ephemeral=True)
+    assert account is not None
+    options = _option_map(data)
+    table, error = _pick_gm_table(conn, account["id"], options.get("mesa"), bound)
+    if error:
+        return _message(content=error, ephemeral=True)
+    assert table is not None
+    character, error = _pick_request_character(conn, table, str(options.get("ficha") or ""))
+    if error:
+        return _message(content=error, ephemeral=True)
+    assert character is not None
+    sheet = json.loads(character["approved_json"])
+    try:
+        spec = _spec_from_options(sheet, options)
+    except ValueError as exc:
+        return _message(content=str(exc), ephemeral=True)
+    db.add_roll_request(
+        conn,
+        table_id=table["id"],
+        character_id=character["id"],
+        requested_by=account["id"],
+        kind=spec["kind"],
+        key=spec["key"],
+        attribute=spec["attribute"],
+        mode=spec["mode"],
+        label=spec["label"],
+    )
+    full_table = db.get_table(conn, table["id"]) or table
+    await _announce_request(full_table, character, spec)
+    summary, detail = rolls.describe_request(sheet["name"], spec)
+    mention = character.get("owner_discord_id") or ""
+    content = f"<@{mention}>" if mention else None
+    return _message(
+        content=content,
+        embeds=[
+            {
+                "title": f"Pedido · {full_table['name']}",
+                "description": f"**{summary}**\n{detail}",
+                "color": 0xF0E442,
+            }
+        ],
+    )
+
+
+async def _handle_pedido(conn, payload: dict, data: dict, bound: dict | None, rng) -> dict:
+    _user, account, error = _linked_account(conn, payload)
+    if error:
+        return _message(content=error, ephemeral=True)
+    assert account is not None
+    options = _option_map(data)
+    owned = db.characters_owned_by(conn, account["id"])
+    character, error = _pick_character(
+        owned,
+        options.get("mesa"),
+        table_id=bound["table_id"] if bound and not options.get("mesa") else None,
+        table_name=bound["table_name"] if bound else None,
+    )
+    if error:
+        return _message(content=error, ephemeral=True)
+    assert character is not None
+    member = db.membership(conn, character["table_id"], account["id"])
+    if not access.can_fulfill_request(account["id"], member, character):
+        return _message(content="Só o jogador desta ficha rola o pedido.", ephemeral=True)
+    pending = db.pending_request_for(conn, character["id"])
+    if not pending:
+        return _message(content="O mestre não pediu dado para esta ficha.", ephemeral=True)
+    sheet = json.loads(character["approved_json"])
+    try:
+        result = rolls.roll_check(
+            sheet,
+            kind=pending["kind"],
+            key=pending["key"],
+            attribute=pending["attribute"],
+            mode=pending["mode"],
+            rng=rng,
+        )
+    except ValueError as exc:
+        return _message(content=str(exc), ephemeral=True)
+    table = {
+        "id": character["table_id"],
+        "name": character["table_name"],
+        "webhook_url": character.get("webhook_url"),
+    }
+    summary, detail = rolls.describe(sheet["name"], result)
+    roll_id = await commit_roll(
+        conn,
+        table=table,
+        character=character,
+        user_id=account["id"],
+        summary=summary,
+        detail=detail,
+    )
+    db.fulfill_roll_request(conn, pending["id"], roll_id)
+    return _message(
+        embeds=[
+            {
+                "title": f"Rolagem · {table['name']}",
+                "description": f"**{summary}**\n{detail}",
+                "color": 0x00F0FF,
+            }
+        ]
+    )

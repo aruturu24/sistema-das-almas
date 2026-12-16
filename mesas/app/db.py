@@ -80,10 +80,27 @@ CREATE TABLE IF NOT EXISTS discord_channels (
   created_at TEXT NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS roll_requests (
+  id INTEGER PRIMARY KEY,
+  table_id INTEGER NOT NULL REFERENCES tables(id),
+  character_id INTEGER NOT NULL REFERENCES characters(id),
+  requested_by INTEGER NOT NULL REFERENCES users(id),
+  kind TEXT NOT NULL,
+  key TEXT NOT NULL,
+  attribute TEXT NOT NULL,
+  mode TEXT NOT NULL,
+  label TEXT NOT NULL,
+  status TEXT NOT NULL CHECK (status IN ('pending', 'done', 'cancelled')),
+  roll_id INTEGER REFERENCES rolls(id),
+  created_at TEXT NOT NULL
+);
+
 CREATE INDEX IF NOT EXISTS idx_memberships_user ON memberships(user_id);
 CREATE INDEX IF NOT EXISTS idx_characters_table ON characters(table_id);
 CREATE INDEX IF NOT EXISTS idx_rolls_table ON rolls(table_id);
 CREATE INDEX IF NOT EXISTS idx_discord_channels_table ON discord_channels(table_id);
+CREATE INDEX IF NOT EXISTS idx_roll_requests_table ON roll_requests(table_id);
+CREATE INDEX IF NOT EXISTS idx_roll_requests_character ON roll_requests(character_id);
 """
 
 
@@ -532,6 +549,95 @@ def recent_rolls(conn, table_id: int, limit: int = 20) -> list[dict]:
             (table_id, limit),
         )
     )
+
+
+def cancel_pending_requests(conn, character_id: int) -> None:
+    conn.execute(
+        "UPDATE roll_requests SET status = 'cancelled' WHERE character_id = ? AND status = 'pending'",
+        (character_id,),
+    )
+
+
+def add_roll_request(
+    conn,
+    *,
+    table_id: int,
+    character_id: int,
+    requested_by: int,
+    kind: str,
+    key: str,
+    attribute: str,
+    mode: str,
+    label: str,
+) -> dict:
+    cancel_pending_requests(conn, character_id)
+    conn.execute(
+        """INSERT INTO roll_requests (
+             table_id, character_id, requested_by, kind, key, attribute, mode, label, status, roll_id, created_at
+           ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'pending', NULL, ?)""",
+        (table_id, character_id, requested_by, kind, key, attribute, mode, label, now()),
+    )
+    request_id = conn.execute("SELECT last_insert_rowid()").fetchone()[0]
+    conn.commit()
+    return get_roll_request(conn, int(request_id))
+
+
+def get_roll_request(conn, request_id: int) -> dict | None:
+    return _one(conn.execute("SELECT * FROM roll_requests WHERE id = ?", (request_id,)))
+
+
+def pending_request_for(conn, character_id: int) -> dict | None:
+    return _one(
+        conn.execute(
+            "SELECT * FROM roll_requests WHERE character_id = ? AND status = 'pending' ORDER BY id DESC LIMIT 1",
+            (character_id,),
+        )
+    )
+
+
+def pending_requests_for_table(conn, table_id: int) -> list[dict]:
+    return _all(
+        conn.execute(
+            """SELECT rr.*, c.owner_user_id, c.approved_json, c.table_id AS character_table_id,
+                      u.username AS owner_name, u.discord_id AS owner_discord_id
+               FROM roll_requests rr
+               JOIN characters c ON c.id = rr.character_id
+               JOIN users u ON u.id = c.owner_user_id
+               WHERE rr.table_id = ? AND rr.status = 'pending'
+               ORDER BY rr.id""",
+            (table_id,),
+        )
+    )
+
+
+def pending_requests_for_owner(conn, user_id: int) -> list[dict]:
+    return _all(
+        conn.execute(
+            """SELECT rr.*, c.owner_user_id, c.approved_json, t.name AS table_name
+               FROM roll_requests rr
+               JOIN characters c ON c.id = rr.character_id
+               JOIN tables t ON t.id = rr.table_id
+               WHERE c.owner_user_id = ? AND rr.status = 'pending'
+               ORDER BY rr.id""",
+            (user_id,),
+        )
+    )
+
+
+def fulfill_roll_request(conn, request_id: int, roll_id: int) -> None:
+    conn.execute(
+        "UPDATE roll_requests SET status = 'done', roll_id = ? WHERE id = ? AND status = 'pending'",
+        (roll_id, request_id),
+    )
+    conn.commit()
+
+
+def cancel_roll_request(conn, request_id: int) -> None:
+    conn.execute(
+        "UPDATE roll_requests SET status = 'cancelled' WHERE id = ? AND status = 'pending'",
+        (request_id,),
+    )
+    conn.commit()
 
 
 def get_channel_binding(conn, channel_id: str) -> dict | None:

@@ -35,3 +35,29 @@ def can_adjust_hp(user_id: int, membership: dict | None, character: dict) -> boo
 
 def can_review(membership: dict | None) -> bool:
     return membership is not None and membership["role"] == "gm"
+
+
+def has_associated_player(character: dict, table: dict) -> bool:
+    return int(character["owner_user_id"]) != int(table["gm_user_id"])
+
+
+def can_request_roll(membership: dict | None, character: dict, table: dict, payload: dict | None) -> bool:
+    if not can_review(membership):
+        return False
+    if not character.get("approved_json"):
+        return False
+    if not has_associated_player(character, table):
+        return False
+    if not payload or payload.get("sheet") == "monster":
+        return False
+    return True
+
+
+def can_fulfill_request(user_id: int, membership: dict | None, character: dict) -> bool:
+    if membership is None or membership["table_id"] != character["table_id"]:
+        return False
+    if membership["user_id"] != user_id:
+        return False
+    if not character.get("approved_json"):
+        return False
+    return character["owner_user_id"] == user_id

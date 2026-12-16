@@ -481,6 +481,9 @@ button.disc-open:focus-visible:before { opacity: 1; }
   margin-bottom: 12px;
 }
 .roll-result h2 { color: var(--mako-ink-yellow); }
+.request-list { margin: 0 0 16px; }
+.request-list h2 { margin: 0 0 8px; }
+.request-form { margin: 0; }
 
 /* Dialogs */
 .mako-dialog[hidden] { display: none !important; }

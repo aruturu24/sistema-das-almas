@@ -31,16 +31,22 @@ def _allowed(url: str) -> bool:
     return parts.path.startswith("/api/webhooks/") and len(parts.path) > len("/api/webhooks/")
 
 
-def embed_payload(table_name: str, summary: str, detail: str) -> dict:
+def embed_payload(table_name: str, summary: str, detail: str, *, kind: str = "Rolagem") -> dict:
     return {
         "embeds": [
             {
-                "title": f"Rolagem · {table_name}",
+                "title": f"{kind} · {table_name}",
                 "description": f"**{summary}**\n{detail}",
-                "color": 0x00F0FF,
+                "color": 0xF0E442 if kind == "Pedido" else 0x00F0FF,
             }
         ]
     }
+
+
+def request_payload(table_name: str, summary: str, detail: str, discord_id: str) -> dict:
+    payload = embed_payload(table_name, summary, detail, kind="Pedido")
+    payload["content"] = f"<@{discord_id}> use `/pedido` no Discord ou o botão no site."
+    return payload
 
 
 async def post_webhook(url: str, payload: dict) -> None:

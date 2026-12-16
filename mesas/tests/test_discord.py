@@ -610,3 +610,119 @@ def test_mesa_vincular_autocomplete(tmp_path):
             },
         )
         assert player_choices.json()["data"]["choices"] == [{"name": "Taverna", "value": "Taverna"}]
+
+
+def test_pedir_and_pedido_commands(tmp_path, monkeypatch):
+    sent = []
+
+    async def fake(url, payload):
+        sent.append((url, payload))
+
+    monkeypatch.setattr("mesas.app.discord_hook.post_webhook", fake)
+    signing, public_key = make_keys()
+    app = app_factory(tmp_path, public_key=public_key)
+    with TestClient(app) as client:
+        gm, player, sheet_path, table_path, invite = approve_sheet(
+            client, app, gm_discord="gm-pedir", player_discord="111222333444555666"
+        )
+        sign_in(client, app, gm["id"])
+        client.post(
+            f"{table_path}/config",
+            data={
+                "csrf": csrf_of(client.get(table_path).text),
+                "name": "Taverna",
+                "webhook_url": "https://discord.com/api/webhooks/1/token",
+            },
+        )
+        other = make_user(app, "Nox", "999888777666555444")
+        sign_in(client, app, other["id"])
+        client.post(f"/convite/{invite}", data={"csrf": csrf_of(client.get(f"/convite/{invite}").text)})
+
+        player_ask = signed_post(
+            client,
+            signing,
+            {
+                "type": 2,
+                "data": {
+                    "name": "pedir",
+                    "options": [
+                        {"name": "ficha", "value": "Lia"},
+                        {"name": "tipo", "value": "atributo"},
+                        {"name": "alvo", "value": "FOR"},
+                    ],
+                },
+                "member": {"user": {"id": "111222333444555666"}},
+            },
+        )
+        assert "mestre" in player_ask.json()["data"]["content"].casefold()
+
+        asked = signed_post(
+            client,
+            signing,
+            {
+                "type": 2,
+                "data": {
+                    "name": "pedir",
+                    "options": [
+                        {"name": "ficha", "value": "Lia"},
+                        {"name": "tipo", "value": "atributo"},
+                        {"name": "alvo", "value": "FOR"},
+                    ],
+                },
+                "member": {"user": {"id": "gm-pedir"}},
+            },
+        )
+        assert asked.status_code == 200
+        body = asked.json()
+        assert "flags" not in body["data"]
+        assert "<@111222333444555666>" in body["data"]["content"]
+        assert "Mestre pediu Força para Lia" in body["data"]["embeds"][0]["description"]
+        assert sent and sent[-1][1]["embeds"][0]["title"].startswith("Pedido")
+
+        stolen = signed_post(
+            client,
+            signing,
+            {
+                "type": 2,
+                "data": {"name": "pedido", "options": []},
+                "member": {"user": {"id": "999888777666555444"}},
+            },
+        )
+        assert "nenhuma ficha" in stolen.json()["data"]["content"].casefold() or "vincul" in stolen.json()["data"]["content"].casefold()
+
+        gm_try = signed_post(
+            client,
+            signing,
+            {
+                "type": 2,
+                "data": {"name": "pedido", "options": []},
+                "member": {"user": {"id": "gm-pedir"}},
+            },
+        )
+        assert "nenhuma ficha" in gm_try.json()["data"]["content"].casefold() or "não pediu" in gm_try.json()["data"]["content"].casefold() or "vincul" in gm_try.json()["data"]["content"].casefold()
+
+        app.state.rng = Seq([15])
+        rolled = signed_post(
+            client,
+            signing,
+            {
+                "type": 2,
+                "data": {"name": "pedido", "options": []},
+                "member": {"user": {"id": "111222333444555666"}},
+            },
+        )
+        assert "= 17" in rolled.json()["data"]["embeds"][0]["description"]
+
+        again = signed_post(
+            client,
+            signing,
+            {
+                "type": 2,
+                "data": {"name": "pedido", "options": []},
+                "member": {"user": {"id": "111222333444555666"}},
+            },
+        )
+        assert "não pediu" in again.json()["data"]["content"].casefold()
+
+        sign_in(client, app, player["id"])
+        assert "Pedido do mestre" not in client.get(sheet_path).text

@@ -44,13 +44,15 @@ Registre os comandos **num só lugar** (guild *ou* global). Os dois juntos dupli
 .\.venv\Scripts\python.exe mesas\scripts\register_discord_commands.py --clear-guild SEU_GUILD_ID
 ```
 
-Campos `mesa`, `alvo` (`/rolar`) e `nome` (`/disciplina ver`) usam autocomplete (lista clicável).
+Campos `mesa`, `alvo` (`/rolar` e `/pedir`), `ficha` (`/pedir`) e `nome` (`/disciplina ver`) usam autocomplete (lista clicável).
 
-No canal da sessão, quem está na mesa usa `/mesa vincular`. A partir daí `/ficha`, `/rolar` e `/disciplina minhas` usam aquela mesa, sem informar o nome.
+No canal da sessão, quem está na mesa usa `/mesa vincular`. A partir daí `/ficha`, `/rolar`, `/pedir`, `/pedido` e `/disciplina minhas` usam aquela mesa, sem informar o nome.
 
 Comandos:
 - `/ficha` — resumo privado da ficha vinculada
 - `/rolar` — atributo ou perícia (público no canal)
+- `/pedir` — mestre pede um dado para a ficha de um jogador
+- `/pedido` — o jogador da ficha rola o dado pedido
 - `/disciplina ver nome:…` — consulta qualquer disciplina do catálogo (requisitos + descrição)
 - `/disciplina minhas` — disciplinas da sua ficha, agrupadas por domínio (filtro opcional)
 - `/mesa vincular` — liga o canal atual a uma mesa sua
@@ -65,6 +67,7 @@ Comandos:
 - O mestre pode vincular a ficha a um Discord user ID. Quem logar com essa conta passa a ser o dono e usa `/ficha`, `/rolar` e `/disciplina minhas` no Discord.
 - Quem está na mesa pode ligar um canal do servidor a ela com `/mesa vincular`. Os comandos desse canal usam essa mesa.
 - Rolagem de atributo e perícia sai na mesa. Se o mestre colou um webhook `https://discord.com/api/webhooks/…`, a mesma rolagem vai para o Discord.
+- O mestre pede um dado na ficha do jogador (site ou `/pedir`). Só vale para ficha aceita com jogador associado. O pedido aparece na mesa, na home do jogador e, se houver webhook, no Discord. Só o dono da ficha rola, pelo botão ou com `/pedido`.
 - O fundo padrão é o céu do site. Uma imagem da mesa troca o fundo da ficha na hora.
 
 ## Regras

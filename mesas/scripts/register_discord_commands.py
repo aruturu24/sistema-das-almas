@@ -1,4 +1,4 @@
-"""Registra /ficha, /rolar, /disciplina e /mesa no Discord (global ou em um guild)."""
+"""Registra /ficha, /rolar, /pedir, /pedido, /disciplina e /mesa no Discord (global ou em um guild)."""
 
 from __future__ import annotations
 

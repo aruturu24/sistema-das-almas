@@ -272,6 +272,85 @@ def _play(request: Request, character_id: int):
     return character, table, member
 
 
+def _sheet_name(character: dict) -> str:
+    raw = character.get("approved_json")
+    if not raw:
+        return "Sem nome"
+    try:
+        return json.loads(raw).get("name") or "Sem nome"
+    except json.JSONDecodeError:
+        return "Sem nome"
+
+
+def _request_card(row: dict, user_id: int) -> dict:
+    mode = row["mode"]
+    label = row["label"] if mode == "normal" else f"{row['label']} ({mode})"
+    name = _sheet_name(row)
+    return {
+        "id": row["id"],
+        "character_id": row["character_id"],
+        "character_name": name,
+        "owner_name": row.get("owner_name") or "",
+        "label": label,
+        "table_name": row.get("table_name") or "",
+        "mine": int(row["owner_user_id"]) == int(user_id),
+        "when": row["created_at"],
+    }
+
+
+def _spec_from_form(form, payload: dict) -> dict:
+    raw = str(form.get("roll") or "")
+    mode = str(form.get("mode") or "normal")
+    if rules.is_monster(payload):
+        raise ValueError("Monstro não recebe pedido de dado.")
+    if raw.startswith("attr:"):
+        attribute = raw.split(":", 1)[1]
+        return rolls.check_spec(payload, kind="attr", key=attribute, attribute=attribute, mode=mode)
+    if raw.startswith("skill:"):
+        skill_id = raw.split(":", 1)[1]
+        skill = rules.SKILL_BY_ID.get(skill_id)
+        if skill is None:
+            raise ValueError("Perícia inválida.")
+        attribute = skill["attributes"][0] if len(skill["attributes"]) == 1 else str(form.get(f"attr_{skill_id}") or "")
+        return rolls.check_spec(payload, kind="skill", key=skill_id, attribute=attribute, mode=mode)
+    raise ValueError("Escolha o que pedir.")
+
+
+async def _announce_request(table: dict, character: dict, spec: dict) -> str:
+    summary, detail = rolls.describe_request(_sheet_name(character), spec)
+    if not table.get("webhook_url"):
+        return "off"
+    try:
+        await discord_hook.post_webhook(
+            table["webhook_url"],
+            discord_hook.request_payload(
+                table["name"],
+                summary,
+                detail,
+                str(character.get("owner_discord_id") or ""),
+            ),
+        )
+        return "ok"
+    except Exception:
+        return "fail"
+
+
+async def _publish_roll(conn, table: dict, character: dict, user_id: int, payload: dict, result: dict) -> tuple[int, str, str, str]:
+    summary, detail = rolls.describe(payload["name"], result)
+    status = "off"
+    if table.get("webhook_url"):
+        try:
+            await discord_hook.post_webhook(
+                table["webhook_url"],
+                discord_hook.embed_payload(table["name"], summary, detail),
+            )
+            status = "ok"
+        except Exception:
+            status = "fail"
+    roll_id = db.add_roll(conn, table["id"], character["id"], user_id, summary, detail, status)
+    return roll_id, summary, detail, status
+
+
 def sniff_image(data: bytes) -> str | None:
     if len(data) < 12 or len(data) > _MAX_IMAGE:
         return None
@@ -390,7 +469,16 @@ async def _store(request: Request, form, *, table: dict, member: dict, character
 async def home(request: Request, next: str = "/"):
     user = request.state.user
     tables = db.tables_for_user(request.state.conn, user["id"]) if user else []
-    return render(request, "home.html", tables=tables, next_path=security.safe_next(next))
+    pending = []
+    if user:
+        pending = [_request_card(row, user["id"]) for row in db.pending_requests_for_owner(request.state.conn, user["id"])]
+    return render(
+        request,
+        "home.html",
+        tables=tables,
+        pending_requests=pending,
+        next_path=security.safe_next(next),
+    )
 
 
 @router.post("/discord/interactions")
@@ -546,6 +634,9 @@ async def table_page(request: Request, table_id: int):
         }
         for roll in db.recent_rolls(request.state.conn, table_id)
     ]
+    pending_requests = [
+        _request_card(row, user["id"]) for row in db.pending_requests_for_table(request.state.conn, table_id)
+    ]
     invite_url = f"{request.base_url}convite/{table['invite_code']}" if is_gm else ""
     return render(
         request,
@@ -556,6 +647,7 @@ async def table_page(request: Request, table_id: int):
         cards=cards,
         queue=queue,
         rolls=feed,
+        pending_requests=pending_requests,
         invite_url=invite_url,
         discord_channels=db.channels_for_table(request.state.conn, table_id),
         scene_url=_scene_url(request, table),
@@ -766,6 +858,19 @@ async def sheet_page(request: Request, character_id: int, roll: int = 0):
             public_sheet=bool(character["is_public"]),
         )
 
+    roll_pending = db.pending_request_for(request.state.conn, character["id"])
+    pending_card = None
+    if roll_pending:
+        pending_card = _request_card(
+            {
+                **roll_pending,
+                "approved_json": character["approved_json"],
+                "owner_user_id": character["owner_user_id"],
+                "owner_name": character["owner_name"],
+            },
+            user["id"],
+        )
+
     derived = rules.derive(shown) if shown else None
     if approved and derived:
         hp_max = int(derived["pv"])
@@ -793,10 +898,19 @@ async def sheet_page(request: Request, character_id: int, roll: int = 0):
         groups=_grouped(shown) if shown else [],
         weapons=[rules.WEAPONS[item] for item in shown["weapons"]] if shown else [],
         armor_label=_armor_label(shown) if shown else "",
-        skills=rules.skill_rows(shown) if shown and access.can_roll(user["id"], member, character) else [],
+        skills=rules.skill_rows(shown)
+        if shown
+        and (
+            access.can_roll(user["id"], member, character)
+            or access.can_request_roll(member, character, table, shown)
+        )
+        else [],
         attributes=rules.ATTRS,
         attr_names=rules.ATTR_NAMES,
         can_roll=access.can_roll(user["id"], member, character),
+        can_request=access.can_request_roll(member, character, table, shown),
+        can_fulfill=access.can_fulfill_request(user["id"], member, character),
+        pending_request=pending_card,
         can_adjust_hp=access.can_adjust_hp(user["id"], member, character),
         can_edit=access.can_edit(user["id"], member, character),
         is_gm=member["role"] == "gm",
@@ -1152,6 +1266,117 @@ async def link_sheet(request: Request, character_id: int):
         f"Ficha vinculada a {owner['username']} ({discord_id}).",
     )
     return RedirectResponse(f"/fichas/{character_id}", status_code=303)
+
+
+@router.post("/fichas/{character_id}/pedir")
+async def request_roll(request: Request, character_id: int):
+    bounced = require_user(request)
+    if bounced:
+        return bounced
+    found = _play(request, character_id)
+    if not found:
+        raise HTTPException(404)
+    character, table, member = found
+    payload = _loads(character["approved_json"])
+    if not access.can_request_roll(member, character, table, payload):
+        raise HTTPException(status_code=403, detail="Só o mestre pede dado de ficha com jogador associado.")
+    form = await posted(request)
+    if not csrf_ok(request, form):
+        return _csrf_fail(request)
+    assert payload is not None
+    try:
+        spec = _spec_from_form(form, payload)
+    except ValueError as exc:
+        db.set_flash(request.state.conn, request.state.session["token"], str(exc))
+        return RedirectResponse(f"/fichas/{character_id}", status_code=303)
+    db.add_roll_request(
+        request.state.conn,
+        table_id=table["id"],
+        character_id=character["id"],
+        requested_by=request.state.user["id"],
+        kind=spec["kind"],
+        key=spec["key"],
+        attribute=spec["attribute"],
+        mode=spec["mode"],
+        label=spec["label"],
+    )
+    status = await _announce_request(table, character, spec)
+    note = {
+        "ok": "Pedido enviado. O Discord também recebeu.",
+        "fail": "Pedido enviado. O Discord não recebeu.",
+    }.get(status, "Pedido enviado.")
+    db.set_flash(request.state.conn, request.state.session["token"], note)
+    return RedirectResponse(f"/fichas/{character_id}", status_code=303)
+
+
+@router.post("/pedidos/{request_id}/rolar")
+async def fulfill_request(request: Request, request_id: int):
+    bounced = require_user(request)
+    if bounced:
+        return bounced
+    row = db.get_roll_request(request.state.conn, request_id)
+    if not row or row["status"] != "pending":
+        raise HTTPException(404)
+    found = _play(request, row["character_id"])
+    if not found:
+        raise HTTPException(404)
+    character, table, member = found
+    if not access.can_fulfill_request(request.state.user["id"], member, character):
+        raise HTTPException(status_code=403, detail="Só o jogador desta ficha rola o pedido.")
+    form = await posted(request)
+    if not csrf_ok(request, form):
+        return _csrf_fail(request)
+    payload = json.loads(character["approved_json"])
+    try:
+        result = rolls.roll_check(
+            payload,
+            kind=row["kind"],
+            key=row["key"],
+            attribute=row["attribute"],
+            mode=row["mode"],
+            rng=request.app.state.rng,
+        )
+    except ValueError as exc:
+        db.set_flash(request.state.conn, request.state.session["token"], str(exc))
+        return RedirectResponse(f"/fichas/{character['id']}", status_code=303)
+    roll_id, _summary, _detail, status = await _publish_roll(
+        request.state.conn,
+        table,
+        character,
+        request.state.user["id"],
+        payload,
+        result,
+    )
+    db.fulfill_roll_request(request.state.conn, request_id, roll_id)
+    note = {"ok": "Enviado ao Discord.", "fail": "O Discord não recebeu a rolagem."}.get(status, "")
+    if note:
+        db.set_flash(request.state.conn, request.state.session["token"], note)
+    return RedirectResponse(f"/fichas/{character['id']}?roll={roll_id}", status_code=303)
+
+
+@router.post("/pedidos/{request_id}/cancelar")
+async def cancel_request(request: Request, request_id: int):
+    bounced = require_user(request)
+    if bounced:
+        return bounced
+    row = db.get_roll_request(request.state.conn, request_id)
+    if not row or row["status"] != "pending":
+        raise HTTPException(404)
+    found = _play(request, row["character_id"])
+    if not found:
+        raise HTTPException(404)
+    character, table, member = found
+    if not access.can_review(member):
+        raise HTTPException(status_code=403, detail="Só o mestre cancela o pedido.")
+    form = await posted(request)
+    if not csrf_ok(request, form):
+        return _csrf_fail(request)
+    db.cancel_roll_request(request.state.conn, request_id)
+    db.set_flash(request.state.conn, request.state.session["token"], "Pedido cancelado.")
+    nxt = str(form.get("next") or "")
+    if nxt == "mesa":
+        return RedirectResponse(f"/mesas/{table['id']}", status_code=303)
+    return RedirectResponse(f"/fichas/{character['id']}", status_code=303)
 
 
 @router.post("/fichas/{character_id}/rolar")

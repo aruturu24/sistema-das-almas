@@ -57,6 +57,28 @@
 </section>
 {% endif %}
 
+{% if pending_request %}
+<section class="mako-window panel roll-result">
+  <h2>Pedido do mestre</h2>
+  <p><strong>{{ pending_request.label }}</strong></p>
+  {% if can_fulfill %}
+  <form method="post" action="/pedidos/{{ pending_request.id }}/rolar">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <button class="mako-button" type="submit">Rolar o pedido</button>
+  </form>
+  <p class="hint">No Discord, use `/pedido`.</p>
+  {% elif is_gm %}
+  <p class="hint">Esperando {{ character.owner_name }}.</p>
+  <form method="post" action="/pedidos/{{ pending_request.id }}/cancelar">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <button type="submit" class="mako-button mako-button--ghost">Cancelar pedido</button>
+  </form>
+  {% else %}
+  <p class="hint">Esperando {{ character.owner_name }}.</p>
+  {% endif %}
+</section>
+{% endif %}
+
 <section class="mako-window panel">
   <div class="stats">
     <div><span>Nível</span><strong>{{ payload.level }}</strong></div>
@@ -256,6 +278,44 @@
 <section class="mako-window panel">
   <h2>Notas</h2>
   <p class="notes">{{ payload.notes }}</p>
+</section>
+{% endif %}
+
+{% if can_request %}
+<section class="mako-window panel">
+  <h2>Pedir dado</h2>
+  <p class="hint">Só {{ character.owner_name }} rola este pedido.</p>
+  <form method="post" action="/fichas/{{ character.id }}/pedir" class="request-form">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <div class="roll-options">
+      <label class="check"><input type="radio" name="mode" value="normal" checked> Normal</label>
+      <label class="check"><input type="radio" name="mode" value="vantagem"> Vantagem</label>
+      <label class="check"><input type="radio" name="mode" value="desvantagem"> Desvantagem</label>
+    </div>
+    <div class="roll-attrs">
+      {% for attr in attributes %}
+      <button class="mako-button mako-button--sm" type="submit" name="roll" value="attr:{{ attr }}">{{ attr }}</button>
+      {% endfor %}
+    </div>
+    <ul class="skill-rolls">
+      {% for skill in skills %}
+      <li>
+        <div>
+          <strong>{{ skill.name }}</strong>
+          <span class="hint">{{ skill.note }}{% if skill.has_root %} · proficiência +{{ skill.proficiency }}{% else %} · sem disciplina{% endif %}</span>
+        </div>
+        {% if skill.attributes|length > 1 %}
+        <select class="mako-input" name="attr_{{ skill.id }}">
+          {% for attr in skill.attributes %}
+          <option value="{{ attr }}">{{ attr }}</option>
+          {% endfor %}
+        </select>
+        {% endif %}
+        <button class="mako-button mako-button--sm" type="submit" name="roll" value="skill:{{ skill.id }}">Pedir</button>
+      </li>
+      {% endfor %}
+    </ul>
+  </form>
 </section>
 {% endif %}
 

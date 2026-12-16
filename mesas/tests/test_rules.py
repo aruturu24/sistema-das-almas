@@ -278,6 +278,23 @@ def test_view_level():
     assert access.can_roll(2, member, own)
     assert not access.can_roll(2, member, public)
     assert access.can_roll(9, gm, public)
+    table = {"id": 1, "gm_user_id": 9}
+    sheet = {"name": "Lia", "sheet": "player"}
+    monster = {"name": "Lobo", "sheet": "monster"}
+    gm_sheet = {"table_id": 1, "owner_user_id": 9, "approved_json": "{}"}
+    assert access.can_request_roll(gm, own, table, sheet)
+    assert not access.can_request_roll(member, own, table, sheet)
+    assert not access.can_request_roll(gm, gm_sheet, table, sheet)
+    assert not access.can_request_roll(gm, public, table, monster)
+    assert access.can_fulfill_request(2, member, own)
+    assert not access.can_fulfill_request(9, gm, own)
+    assert not access.can_fulfill_request(2, member, public)
+
+
+def test_request_webhook_mentions_player():
+    payload = discord_hook.request_payload("Cais", "Mestre pediu Força para Lia", "Lia rola Força.", "123")
+    assert payload["content"].startswith("<@123>")
+    assert payload["embeds"][0]["title"] == "Pedido · Cais"
 
 
 def test_webhook_urls():

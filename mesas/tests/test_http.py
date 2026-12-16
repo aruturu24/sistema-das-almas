@@ -405,3 +405,108 @@ def test_pm_gm_direct_player_needs_approval(tmp_path):
         assert "PM aceito:" in accepted.text
         assert "Pedido de PM:" not in accepted.text
         assert "1/6" in accepted.text
+
+
+def test_gm_requests_roll_only_owner_fulfills(tmp_path, monkeypatch):
+    sent = []
+
+    async def fake(url, payload):
+        sent.append((url, payload))
+
+    monkeypatch.setattr("mesas.app.discord_hook.post_webhook", fake)
+    app = app_factory(tmp_path)
+    with TestClient(app) as client:
+        gm = make_user(app, "Mestre", "gm-req")
+        player = make_user(app, "Lia", "lia-req")
+        other = make_user(app, "Nox", "nox-req")
+        sign_in(client, app, gm["id"])
+        table = client.post("/mesas", data={"csrf": csrf_of(client.get("/mesas/nova").text), "name": "Porto"})
+        table_path = table.url.path
+        client.post(
+            f"{table_path}/config",
+            data={"csrf": csrf_of(table.text), "name": "Porto", "webhook_url": WEBHOOK},
+        )
+        invite = re.search(r"/convite/([A-Za-z0-9_\-]+)", client.get(table_path).text).group(1)
+
+        gm_sheet = post_form(
+            client,
+            f"{table_path}/fichas",
+            sheet_fields(csrf_of(client.get(f"{table_path}/fichas/nova").text), name="NPC"),
+        )
+        gm_page = client.get(gm_sheet.url.path)
+        assert "Pedir dado" not in gm_page.text
+        blocked = client.post(
+            f"{gm_sheet.url.path}/pedir",
+            data={"csrf": csrf_of(gm_page.text), "roll": "attr:FOR", "mode": "normal"},
+        )
+        assert blocked.status_code == 403
+
+        sign_in(client, app, player["id"])
+        client.post(f"/convite/{invite}", data={"csrf": csrf_of(client.get(f"/convite/{invite}").text)})
+        made = post_form(
+            client,
+            f"{table_path}/fichas",
+            sheet_fields(csrf_of(client.get(f"{table_path}/fichas/nova").text), attr_FOR="2"),
+        )
+        sheet_path = made.url.path
+        waiting = client.get(sheet_path)
+        sign_in(client, app, gm["id"])
+        early = client.post(
+            f"{sheet_path}/pedir",
+            data={"csrf": csrf_of(client.get(sheet_path).text), "roll": "attr:FOR", "mode": "normal"},
+        )
+        assert early.status_code == 403
+        client.post(f"{sheet_path}/aprovar", data={"csrf": csrf_of(client.get(sheet_path).text)})
+        client.post(
+            f"{sheet_path}/publica",
+            data={"csrf": csrf_of(client.get(sheet_path).text), "public": "1"},
+        )
+        gm_view = client.get(sheet_path)
+        assert "Pedir dado" in gm_view.text
+        asked = client.post(
+            f"{sheet_path}/pedir",
+            data={"csrf": csrf_of(gm_view.text), "roll": "attr:FOR", "mode": "vantagem"},
+        )
+        assert "Pedido enviado" in asked.text
+        assert "Pedido do mestre" in asked.text
+        assert "Esperando Lia" in asked.text
+        assert sent and sent[0][0] == WEBHOOK
+        assert sent[0][1]["embeds"][0]["title"].startswith("Pedido")
+        assert "<@lia-req>" in sent[0][1]["content"]
+        request_id = re.search(r"/pedidos/(\d+)/cancelar", asked.text).group(1)
+
+        stolen = client.post(f"/pedidos/{request_id}/rolar", data={"csrf": csrf_of(asked.text)})
+        assert stolen.status_code == 403
+
+        sign_in(client, app, other["id"])
+        client.post(f"/convite/{invite}", data={"csrf": csrf_of(client.get(f"/convite/{invite}").text)})
+        other_table = client.get(table_path)
+        assert "Pedidos de dado" in other_table.text
+        assert "Rolar" not in other_table.text
+        refused = client.post(
+            f"/pedidos/{request_id}/rolar",
+            data={"csrf": csrf_of(other_table.text)},
+        )
+        assert refused.status_code == 403
+
+        sign_in(client, app, player["id"])
+        home = client.get("/")
+        assert "Pedido do mestre" in home.text
+        mesa = client.get(table_path)
+        assert "Força (vantagem)" in mesa.text
+        assert 'action="/pedidos/' in mesa.text
+        app.state.rng = Seq([4, 18])
+        rolled = client.post(
+            f"/pedidos/{request_id}/rolar",
+            data={"csrf": csrf_of(mesa.text)},
+        )
+        assert "Lia rolou Força" in rolled.text
+        assert "vantagem" in rolled.text
+        assert "= 20" in rolled.text
+        assert "Pedido do mestre" not in rolled.text
+        again = client.post(
+            f"/pedidos/{request_id}/rolar",
+            data={"csrf": csrf_of(client.get(sheet_path).text)},
+        )
+        assert again.status_code == 404
+        assert "Pedido do mestre" not in client.get("/").text

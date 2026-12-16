@@ -6,6 +6,26 @@
   <p class="lede">O mestre abre a mesa, convida o grupo e cada pessoa guarda a própria ficha.</p>
   {% if user %}
   <p><a class="mako-button" href="/mesas/nova">Nova mesa</a></p>
+  {% if pending_requests %}
+  <section class="request-list">
+    <h2>Pedido do mestre</h2>
+    <ul class="feed">
+      {% for item in pending_requests %}
+      <li>
+        <p><strong>{{ item.character_name }}</strong> · {{ item.label }}</p>
+        <p class="hint">{{ item.table_name }}</p>
+        <div class="actions">
+          <form method="post" action="/pedidos/{{ item.id }}/rolar">
+            <input type="hidden" name="csrf" value="{{ csrf }}">
+            <button class="mako-button" type="submit">Rolar</button>
+          </form>
+          <a class="mako-button mako-button--ghost" href="/fichas/{{ item.character_id }}">Ver ficha</a>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
   {% if tables %}
   <ul class="cards">
     {% for table in tables %}
