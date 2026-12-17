@@ -1,10 +1,11 @@
 /* Product layout on Materia UI CSS — Operate surfaces */
 :root {
-  --sda-measure: min(980px, calc(100% - 32px));
-  --sda-measure-wide: min(1180px, calc(100% - 32px));
+  --sda-measure: min(1100px, calc(100% - 40px));
+  --sda-measure-wide: min(1320px, calc(100% - 40px));
   --sda-danger: #ffb8bf;
-  --sda-shell-h: 88px;
+  --sda-shell-h: 72px;
   --mako-ink-muted: #b8bccf;
+  --sda-tile-min: 220px;
   color-scheme: dark;
 }
 
@@ -23,8 +24,8 @@ body.mako-root {
   background: var(--mako-ground, #000);
   color: var(--mako-ink, #f0f0f4);
   font-family: var(--mako-font);
-  font-size: clamp(18px, 2.1vw, 26px);
-  line-height: 1.15;
+  font-size: clamp(14px, 0.95vw, 16px);
+  line-height: 1.25;
   text-shadow: var(--mako-text-shadow);
   -webkit-font-smoothing: none;
   overflow-x: clip;
@@ -166,7 +167,7 @@ main.wide { width: var(--sda-measure-wide); }
 main {
   position: relative;
   z-index: 1;
-  padding: 20px 0 72px;
+  padding: 16px 0 56px;
 }
 
 h1, h2, h3 {
@@ -177,9 +178,9 @@ h1, h2, h3 {
   margin: 0 0 0.45em;
 }
 
-h1 { font-size: clamp(1.45em, 4vw, 2.1em); line-height: 1; }
-h2 { font-size: 1.05em; color: var(--mako-ink-label); }
-h3 { font-size: 0.95em; color: var(--mako-ink); }
+h1 { font-size: clamp(1.25em, 2.4vw, 1.65em); line-height: 1.1; }
+h2 { font-size: 1em; color: var(--mako-ink-label); }
+h3 { font-size: 0.9em; color: var(--mako-ink); }
 
 .lede, .hint, .mako-muted, time, .sda-who {
   color: var(--mako-ink-muted);
@@ -187,11 +188,11 @@ h3 { font-size: 0.95em; color: var(--mako-ink); }
 
 .lede { max-width: 38rem; margin: 0 0 1rem; }
 
-.page-head { margin-bottom: 16px; }
+.page-head { margin-bottom: 12px; }
 
 .mako-window.panel,
 .mako-window.hero {
-  margin: 0 0 16px;
+  margin: 0 0 12px;
   width: 100%;
 }
 
@@ -226,7 +227,53 @@ h3 { font-size: 0.95em; color: var(--mako-ink); }
   margin: 0;
 }
 
-.cards { display: grid; gap: 8px; }
+.cards,
+.people,
+.disc-list,
+.fork-list,
+.general-list,
+.choice-list,
+.node-list,
+.monster-actions,
+.skill-rolls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.cards > li,
+.disc-list > li,
+.fork-list > li,
+.node-list > li,
+.monster-actions > li,
+.skill-rolls > li,
+.general-list > label,
+.choice-list > label {
+  flex: 1 1 var(--sda-tile-min);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.node-list > li {
+  padding: 8px;
+  background: #ffffff08;
+}
+.disc-list > li {
+  padding: 0;
+  background: transparent;
+}
+.node-list > li > span {
+  display: block;
+  color: var(--mako-ink-muted);
+  font-size: 0.85em;
+}
+
+.people > li {
+  flex: 1 1 160px;
+  min-width: 0;
+  max-width: 100%;
+}
 
 .cards a,
 .people li,
@@ -242,16 +289,18 @@ h3 { font-size: 0.95em; color: var(--mako-ink); }
 .cards a {
   display: grid;
   gap: 2px;
-  padding: 8px 10px 8px 28px;
+  height: 100%;
+  padding: 8px 10px 8px 22px;
   position: relative;
+  box-sizing: border-box;
 }
 .cards a:before {
   content: "";
   position: absolute;
-  left: -4px;
+  left: -2px;
   top: 50%;
-  width: 35px;
-  height: 22px;
+  width: 28px;
+  height: 18px;
   background-image: var(--mako-cursor-url);
   background-size: contain;
   background-repeat: no-repeat;
@@ -271,8 +320,9 @@ h3 { font-size: 0.95em; color: var(--mako-ink); }
 .people li {
   display: flex;
   justify-content: space-between;
-  gap: 12px;
-  padding: 6px 4px;
+  gap: 8px;
+  padding: 6px 8px;
+  background: #ffffff08;
 }
 
 .badges {
@@ -317,13 +367,19 @@ select.mako-input {
 .check input { width: auto; accent-color: var(--mako-ink-label); }
 
 .stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
-  gap: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
-.stats div,
+.stats > div {
+  flex: 1 1 96px;
+  min-width: 0;
+  padding: 6px 8px;
+  background: #ffffff08;
+}
 .attr-list li {
-  padding: 6px 4px;
+  padding: 6px 8px;
+  background: #ffffff08;
 }
 .stats span,
 .attr-list span,
@@ -340,11 +396,15 @@ select.mako-input {
 }
 .attr-list {
   list-style: none;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  display: flex;
+  flex-wrap: wrap;
   gap: 8px;
-  padding: 14px 0 0;
+  padding: 12px 0 0;
   margin: 0;
+}
+.attr-list > li {
+  flex: 1 1 100px;
+  min-width: 0;
 }
 
 .resource-stack {
@@ -395,9 +455,9 @@ select.mako-input {
 
 .feed li {
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-  padding: 10px 0;
+  padding: 8px 0;
 }
-.feed p { margin: 0 0 4px; }
+.feed p { margin: 0 0 2px; }
 
 .flash,
 .error,
@@ -503,30 +563,31 @@ select.mako-input {
   border: 0;
 }
 
-.disc-list { display: grid; gap: 8px; }
 button.disc-open {
   width: 100%;
+  height: 100%;
   display: flex;
-  gap: 12px;
+  gap: 8px;
   align-items: flex-start;
   text-align: left;
   margin: 0;
-  padding: 10px 8px 10px 28px;
+  padding: 8px 8px 8px 22px;
   border: 0;
-  background: transparent;
+  background: #ffffff08;
   color: inherit;
   font: inherit;
   text-shadow: inherit;
   cursor: pointer;
   position: relative;
+  box-sizing: border-box;
 }
 button.disc-open:before {
   content: "";
   position: absolute;
-  left: -6px;
-  top: 12px;
-  width: 35px;
-  height: 22px;
+  left: -2px;
+  top: 10px;
+  width: 28px;
+  height: 18px;
   background-image: var(--mako-cursor-url);
   background-size: contain;
   background-repeat: no-repeat;
@@ -541,12 +602,19 @@ button.disc-open:focus-visible {
 }
 button.disc-open:hover:before,
 button.disc-open:focus-visible:before { opacity: 1; }
-.disc-open__icon { font-size: 1.1em; line-height: 1; }
-.disc-open__body { display: grid; gap: 4px; min-width: 0; }
-.disc-open__body span { color: var(--mako-ink-muted); font-size: 0.85em; }
+.disc-open__icon { font-size: 1em; line-height: 1; }
+.disc-open__body { display: grid; gap: 2px; min-width: 0; }
+.disc-open__body span {
+  color: var(--mako-ink-muted);
+  font-size: 0.8em;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
 .disc-forks-title { margin: 16px 0 8px; color: var(--mako-ink-label); }
-.fork-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
-.fork-list li { padding: 8px 4px; }
+.fork-list { list-style: none; padding: 0; margin: 0; }
+.fork-list li { padding: 8px; background: #ffffff08; }
 .fork-list li.owned { color: var(--mako-ink-label-hi); }
 .fork-list small,
 .fork-list span {
@@ -556,8 +624,8 @@ button.disc-open:focus-visible:before { opacity: 1; }
   font-size: 0.85em;
 }
 
-.monster-actions { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
-.monster-action { padding: 8px 4px; }
+.monster-actions { list-style: none; padding: 0; margin: 0; }
+.monster-action { padding: 8px; background: #ffffff08; }
 .monster-action__head {
   display: flex;
   flex-wrap: wrap;
@@ -574,12 +642,14 @@ button.disc-open:focus-visible:before { opacity: 1; }
 }
 .monster-action__rolls form { margin: 0; }
 
-.skill-rolls li {
+.skill-rolls > li {
   display: grid;
   grid-template-columns: 1fr auto auto;
-  gap: 8px;
+  gap: 6px;
   align-items: center;
-  margin: 0 0 10px;
+  margin: 0;
+  padding: 6px 8px;
+  background: #ffffff08;
 }
 .skill-roll {
   display: grid;
@@ -647,7 +717,7 @@ button.disc-open:focus-visible:before { opacity: 1; }
   align-items: start;
 }
 .sheet-editor__main { min-width: 0; }
-.sheet-editor__status { position: sticky; top: 88px; }
+.sheet-editor__status { position: sticky; top: calc(var(--sda-shell-h) + 8px); }
 
 .section-head {
   margin-bottom: 14px;
@@ -676,20 +746,21 @@ button.disc-open:focus-visible:before { opacity: 1; }
   margin-top: 12px;
 }
 
-.choice-list { display: grid; gap: 8px; }
 .choice-list label {
   display: flex;
-  gap: 10px;
+  gap: 8px;
   align-items: flex-start;
+  padding: 6px 8px;
+  background: #ffffff08;
   cursor: pointer;
 }
-.general-list { display: grid; gap: 10px; }
 .general-list label {
   display: grid;
   grid-template-columns: auto 1fr;
-  gap: 10px;
+  gap: 8px;
   align-items: start;
-  padding: 8px 4px;
+  padding: 8px;
+  background: #ffffff08;
   cursor: pointer;
 }
 .general-list label:hover,
@@ -955,15 +1026,28 @@ body.has-scene .crumb a {
   :root {
     --sda-measure: calc(100% - 16px);
     --sda-measure-wide: calc(100% - 16px);
+    --sda-tile-min: 100%;
   }
-  body.mako-root { font-size: 16px; }
+  body.mako-root { font-size: 15px; }
   .sheet-editor,
   .identity-grid,
   .equipment-grid,
   .attr-grid,
-  .attr-list,
-  .skill-rolls li {
+  .skill-rolls > li {
     grid-template-columns: 1fr;
+  }
+  .cards > li,
+  .people > li,
+  .disc-list > li,
+  .fork-list > li,
+  .node-list > li,
+  .monster-actions > li,
+  .skill-rolls > li,
+  .general-list > label,
+  .choice-list > label,
+  .stats > div,
+  .attr-list > li {
+    flex: 1 1 100%;
   }
   .sheet-editor__status { position: static; grid-row: 1; }
   .skill-rolls button,
@@ -1007,4 +1091,9 @@ body.has-scene .crumb a {
     max-height: min(88vh, 100%);
     overflow: auto;
   }
+}
+
+@media (min-width: 1100px) {
+  :root { --sda-tile-min: 260px; }
+  .skill-rolls > li { flex-basis: 320px; }
 }
