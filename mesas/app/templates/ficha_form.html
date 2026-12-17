@@ -170,9 +170,26 @@
       <h2>Notas e envio</h2>
       <p>Registre detalhes livres. As regras ainda serão conferidas no servidor.</p>
     </div>
-    <div class="mako-field">
-      <label class="mako-field-label" for="notes">Notas</label>
-      <textarea class="mako-textarea" id="notes" name="notes" maxlength="4000" rows="5">{{ draft.notes }}</textarea>
+    <div class="mako-field notes-field">
+      <label class="mako-field-label" id="notes-label" for="notes">Notas</label>
+      <div class="notes-toolbar" data-notes-toolbar hidden role="toolbar" aria-label="Formatação das notas" aria-controls="notes-editor">
+        <button type="button" class="notes-tool" data-cmd="bold" aria-label="Negrito">N</button>
+        <button type="button" class="notes-tool notes-tool--italic" data-cmd="italic" aria-label="Itálico">I</button>
+        <button type="button" class="notes-tool" data-cmd="formatBlock" data-value="h3" aria-label="Título">Título</button>
+        <button type="button" class="notes-tool" data-cmd="insertUnorderedList" aria-label="Lista">Lista</button>
+        <button type="button" class="notes-tool" data-cmd="insertOrderedList" aria-label="Lista numerada">1.</button>
+        <button type="button" class="notes-tool" data-cmd="formatBlock" data-value="blockquote" aria-label="Citação">Citação</button>
+        <button type="button" class="notes-tool" data-cmd="link" aria-label="Link">Link</button>
+      </div>
+      <div class="notes-linkbar" data-notes-linkbar hidden>
+        <label class="visually-hidden" for="notes-link-url">Endereço do link</label>
+        <input class="mako-input" id="notes-link-url" type="url" inputmode="url" placeholder="https://" autocomplete="off">
+        <button type="button" class="mako-button mako-button--sm" data-notes-link-ok>Inserir</button>
+        <button type="button" class="mako-button mako-button--ghost mako-button--sm" data-notes-link-cancel>Cancelar</button>
+      </div>
+      <div id="notes-editor" class="notes-editor mako-textarea" hidden contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="notes-label" data-placeholder="Aparência, história, combinados da mesa…">{{ draft.notes | markdown_notes }}</div>
+      <textarea class="mako-textarea" id="notes" name="notes" maxlength="4000" rows="8" aria-describedby="notes-help">{{ draft.notes }}</textarea>
+      <p class="hint" id="notes-help">Pode usar markdown: **negrito**, listas e links.</p>
       <small class="field-error" id="notes-error"></small>
     </div>
     <button class="mako-button" id="submit-sheet" type="submit">{% if is_gm %}Salvar na ficha{% else %}Enviar para o mestre{% endif %}</button>

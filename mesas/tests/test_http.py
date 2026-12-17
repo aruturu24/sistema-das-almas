@@ -510,3 +510,30 @@ def test_gm_requests_roll_only_owner_fulfills(tmp_path, monkeypatch):
         )
         assert again.status_code == 404
         assert "Pedido do mestre" not in client.get("/").text
+
+
+def test_sheet_notes_render_markdown_and_editor(tmp_path):
+    app = app_factory(tmp_path)
+    with TestClient(app) as client:
+        gm = make_user(app, "Mestre", "gm-notes")
+        sign_in(client, app, gm["id"])
+        table = client.post("/mesas", data={"csrf": csrf_of(client.get("/mesas/nova").text), "name": "Notas"})
+        table_path = table.url.path
+        notes = "**Forte**\n\n- um\n- dois\n\n<script>alert(1)</script>\n\n[ruim](javascript:alert(1))"
+        made = post_form(
+            client,
+            f"{table_path}/fichas",
+            sheet_fields(csrf_of(client.get(f"{table_path}/fichas/nova").text), notes=notes),
+        )
+        page = client.get(made.url.path)
+        assert page.status_code == 200
+        assert "<strong>Forte</strong>" in page.text
+        assert "<li>um</li>" in page.text
+        assert "<script>alert(1)</script>" not in page.text
+        assert "javascript:" not in page.text
+        assert "Mostrar mais" in page.text
+        editor = client.get(f"{made.url.path}/editar")
+        assert editor.status_code == 200
+        assert 'data-notes-toolbar' in editor.text
+        assert 'id="notes-editor"' in editor.text
+        assert "<strong>Forte</strong>" in editor.text

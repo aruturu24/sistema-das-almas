@@ -390,7 +390,103 @@ select.mako-input {
   margin: 0 0 16px;
 }
 
-.notes { white-space: pre-wrap; }
+.notes { line-height: 1.35; }
+.notes > :first-child { margin-top: 0; }
+.notes > :last-child { margin-bottom: 0; }
+.notes p,
+.notes ul,
+.notes ol,
+.notes blockquote,
+.notes pre { margin: 0 0 0.55em; }
+.notes ul,
+.notes ol { padding-left: 1.2em; }
+.notes h3,
+.notes h4 {
+  font-size: 1em;
+  color: var(--mako-ink-label);
+  margin: 0.65em 0 0.3em;
+}
+.notes blockquote {
+  margin-left: 0;
+  padding-left: 0.7em;
+  border-left: 2px solid var(--mako-ink-label);
+}
+.notes pre,
+.notes code { font-size: 0.9em; }
+.notes pre {
+  overflow-x: auto;
+  white-space: pre-wrap;
+}
+.notes-block.is-clamped .notes {
+  max-height: 9em;
+  overflow: hidden;
+}
+.notes-block.is-clamped:not(.is-open) .notes {
+  mask-image: linear-gradient(#000 62%, transparent);
+}
+.notes-more { margin-top: 8px; }
+.notes-more[hidden],
+.notes-toolbar[hidden],
+.notes-linkbar[hidden],
+.notes-editor[hidden] { display: none !important; }
+
+.notes-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 8px;
+  position: sticky;
+  top: var(--sda-shell-h);
+  z-index: 4;
+  padding: 6px 0;
+  background: #000050;
+}
+.notes-tool {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid #eceef2;
+  background: #000070;
+  color: inherit;
+  font: inherit;
+  text-shadow: inherit;
+  cursor: pointer;
+}
+.notes-tool--italic { font-style: italic; }
+.notes-tool[aria-pressed="true"] {
+  background: #183878;
+  color: var(--mako-ink-label-hi);
+}
+.notes-linkbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 0 0 8px;
+}
+.notes-linkbar .mako-input { flex: 1 1 12rem; }
+.notes-editor {
+  min-height: 10rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.notes-editor:focus { outline: none; }
+.notes-editor.is-empty:before {
+  content: attr(data-placeholder);
+  color: var(--mako-ink-muted);
+  pointer-events: none;
+}
+.notes-field.is-rich .mako-textarea[name="notes"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
 
 .disc-list { display: grid; gap: 8px; }
 button.disc-open {

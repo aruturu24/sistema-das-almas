@@ -14,7 +14,7 @@ from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 
-from mesas.app import access, db, discord_auth, discord_bot, discord_hook, rolls, rules, security
+from mesas.app import access, db, discord_auth, discord_bot, discord_hook, notes, rolls, rules, security
 
 router = APIRouter()
 _APP_DIR = Path(__file__).parent
@@ -50,6 +50,7 @@ def _signed(value) -> str:
 
 TEMPLATES.env.filters["short_time"] = _short_time
 TEMPLATES.env.filters["signed"] = _signed
+TEMPLATES.env.filters["markdown_notes"] = notes.render_notes
 
 
 def render(request: Request, name: str, status_code: int = 200, **ctx):

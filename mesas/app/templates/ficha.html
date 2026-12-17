@@ -274,12 +274,7 @@
   {% endif %}
 </section>
 
-{% if payload.notes %}
-<section class="mako-window panel">
-  <h2>Notas</h2>
-  <p class="notes">{{ payload.notes }}</p>
-</section>
-{% endif %}
+{% include "notas.html" %}
 
 {% if can_request %}
 <section class="mako-window panel">

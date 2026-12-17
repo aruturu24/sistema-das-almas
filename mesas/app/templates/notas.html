@@ -1,0 +1,9 @@
+{% if payload.notes %}
+<section class="mako-window panel">
+  <h2>Notas</h2>
+  <div class="notes-block" data-notes>
+    <div class="notes" id="sheet-notes">{{ payload.notes | markdown_notes }}</div>
+    <button type="button" class="mako-button mako-button--ghost mako-button--sm notes-more" data-notes-more hidden aria-expanded="false" aria-controls="sheet-notes">Mostrar mais</button>
+  </div>
+</section>
+{% endif %}
