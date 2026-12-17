@@ -1,0 +1,359 @@
+/* Shared chrome for non-Materia CSS libraries. Loaded only with those packs. */
+html:not([data-sda-pack="materia"]) {
+  --mako-radius: 8px;
+  --mako-font: system-ui, "Segoe UI", sans-serif;
+  --mako-font-pixel: var(--mako-font);
+  --mako-font-num: var(--mako-font);
+  --mako-font-size: 1rem;
+  --mako-line-height: 1.45;
+  --mako-text-shadow: none;
+  --mako-cursor-url: none;
+  --sda-line: color-mix(in srgb, var(--mako-ink) 18%, transparent);
+}
+
+html:not([data-sda-pack="materia"]),
+html:not([data-sda-pack="materia"]) body.mako-root {
+  background: var(--mako-ground);
+  color: var(--mako-ink);
+}
+
+html:not([data-sda-pack="materia"]) body.mako-root {
+  max-width: none;
+  margin: 0;
+  text-shadow: none;
+  -webkit-font-smoothing: auto;
+  font-family: var(--mako-font);
+}
+
+html:not([data-sda-pack="materia"]) body.mako-root,
+html:not([data-sda-pack="materia"]) body.mako-root h1,
+html:not([data-sda-pack="materia"]) body.mako-root h2,
+html:not([data-sda-pack="materia"]) body.mako-root h3,
+html:not([data-sda-pack="materia"]) body.mako-root h4,
+html:not([data-sda-pack="materia"]) body.mako-root h5,
+html:not([data-sda-pack="materia"]) body.mako-root button,
+html:not([data-sda-pack="materia"]) body.mako-root input,
+html:not([data-sda-pack="materia"]) body.mako-root select,
+html:not([data-sda-pack="materia"]) body.mako-root textarea,
+html:not([data-sda-pack="materia"]) body.mako-root table,
+html:not([data-sda-pack="materia"]) body.mako-root .mako-num,
+html:not([data-sda-pack="materia"]) body.mako-root .combo-text,
+html:not([data-sda-pack="materia"]) body.mako-root .sn-cost,
+html:not([data-sda-pack="materia"]) body.mako-root .attr-tag {
+  font-family: var(--mako-font);
+  letter-spacing: normal;
+}
+
+html:not([data-sda-pack="materia"]) .sda-shell,
+html:not([data-sda-pack="materia"]) .score-foot {
+  background: var(--mako-win-tl);
+  border-color: var(--sda-line);
+}
+
+html:not([data-sda-pack="materia"]) nav,
+html:not([data-sda-pack="materia"]) .nav-links {
+  display: flex;
+  justify-content: flex-start;
+}
+
+html:not([data-sda-pack="materia"]) h1,
+html:not([data-sda-pack="materia"]) h2,
+html:not([data-sda-pack="materia"]) h3 {
+  text-shadow: none;
+}
+
+html:not([data-sda-pack="materia"]) a {
+  color: var(--mako-ink-label);
+}
+
+html:not([data-sda-pack="materia"]) .mako-window {
+  background: var(--mako-win-tl);
+  color: var(--mako-ink);
+  border: 1px solid var(--mako-border-mid);
+  border-radius: var(--mako-radius);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--mako-ink) 12%, transparent);
+  padding: 14px 16px;
+  text-shadow: none;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+html:not([data-sda-pack="materia"]) .mako-window--compact {
+  padding: 8px 10px;
+}
+
+html:not([data-sda-pack="materia"]) .mako-button,
+html:not([data-sda-pack="materia"]) a.mako-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: auto;
+  margin: 0;
+  padding: 8px 14px;
+  border: 1px solid var(--mako-border-mid);
+  border-radius: var(--mako-radius);
+  background: var(--mako-ink-label);
+  color: var(--mako-btn-ink, #fff);
+  font: inherit;
+  line-height: 1.2;
+  text-decoration: none;
+  text-shadow: none;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+html:not([data-sda-pack="materia"]) .mako-button:before,
+html:not([data-sda-pack="materia"]) .mako-list-item:before,
+html:not([data-sda-pack="materia"]) .mako-menubar-trigger:before,
+html:not([data-sda-pack="materia"]) .mako-tabs-tab:before,
+html:not([data-sda-pack="materia"]) .nav-links a:before {
+  content: none;
+  display: none;
+}
+
+html:not([data-sda-pack="materia"]) .mako-button--ghost {
+  background: transparent;
+  color: var(--mako-ink);
+}
+
+html:not([data-sda-pack="materia"]) .mako-button--sm {
+  padding: 5px 10px;
+  font-size: 0.9em;
+}
+
+html:not([data-sda-pack="materia"]) .mako-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+html:not([data-sda-pack="materia"]) .mako-input,
+html:not([data-sda-pack="materia"]) .mako-textarea,
+html:not([data-sda-pack="materia"]) select.mako-input {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--mako-border-mid);
+  border-radius: var(--mako-radius);
+  background: var(--mako-field, var(--mako-ground));
+  background-image: none;
+  color: var(--mako-ink);
+  font: inherit;
+  letter-spacing: normal;
+  text-shadow: none;
+  box-shadow: none;
+  height: auto;
+}
+
+html:not([data-sda-pack="materia"]) .mako-textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+html:not([data-sda-pack="materia"]) .mako-field {
+  display: grid;
+  gap: 6px;
+}
+
+html:not([data-sda-pack="materia"]) .mako-field-label,
+html:not([data-sda-pack="materia"]) .mako-label {
+  color: var(--mako-ink-label);
+}
+
+html:not([data-sda-pack="materia"]) .mako-muted,
+html:not([data-sda-pack="materia"]) .lede,
+html:not([data-sda-pack="materia"]) .hint {
+  color: var(--mako-ink-muted);
+}
+
+html:not([data-sda-pack="materia"]) .mako-list-item,
+html:not([data-sda-pack="materia"]) .mako-menubar-trigger,
+html:not([data-sda-pack="materia"]) .mako-tabs-tab {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--mako-ink);
+  box-shadow: none;
+  text-align: left;
+  text-shadow: none;
+  font: inherit;
+}
+
+html:not([data-sda-pack="materia"]) .mako-menubar-trigger {
+  width: auto;
+  padding: 4px 8px;
+}
+
+html:not([data-sda-pack="materia"]) .mako-list-item:hover,
+html:not([data-sda-pack="materia"]) .mako-list-item:focus-visible,
+html:not([data-sda-pack="materia"]) .mako-list-item[data-selected],
+html:not([data-sda-pack="materia"]) .mako-tabs-tab[data-selected] {
+  background: color-mix(in srgb, var(--mako-ink-label) 16%, transparent);
+  color: var(--mako-ink);
+}
+
+html:not([data-sda-pack="materia"]) .mako-tabs-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0;
+}
+
+html:not([data-sda-pack="materia"]) .mako-tabs-tab {
+  width: auto;
+}
+
+html:not([data-sda-pack="materia"]) .mako-alert {
+  display: grid;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 1px solid var(--mako-border-mid);
+  border-radius: var(--mako-radius);
+  background: var(--mako-win-tr, var(--mako-win-tl));
+}
+
+html:not([data-sda-pack="materia"]) .mako-alert-title {
+  color: var(--mako-ink-label);
+  font-weight: 600;
+}
+
+html:not([data-sda-pack="materia"]) .mako-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: #0008;
+}
+
+html:not([data-sda-pack="materia"]) .mako-dialog-content {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 50;
+  transform: translate(-50%, -50%);
+}
+
+html:not([data-sda-pack="materia"]) .mako-gauge-track--thin,
+html:not([data-sda-pack="materia"]) .mako-gauge-track--boxed {
+  background: color-mix(in srgb, var(--mako-ink) 16%, transparent);
+  border-radius: 999px;
+  overflow: hidden;
+  min-height: 8px;
+}
+
+html:not([data-sda-pack="materia"]) .mako-gauge-fill--hp,
+html:not([data-sda-pack="materia"]) .mako-gauge-fill--mp,
+html:not([data-sda-pack="materia"]) .mako-gauge-fill--exp,
+html:not([data-sda-pack="materia"]) .mako-gauge-fill--limit {
+  height: 100%;
+  background: var(--mako-ink-label);
+}
+
+html:not([data-sda-pack="materia"]) .mako-breadcrumb-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+html:not([data-sda-pack="materia"]) .condition-card,
+html:not([data-sda-pack="materia"]) .player-sheet,
+html:not([data-sda-pack="materia"]) .pillar-card,
+html:not([data-sda-pack="materia"]) .build-card,
+html:not([data-sda-pack="materia"]) .step-card,
+html:not([data-sda-pack="materia"]) .rule-callout {
+  background: color-mix(in srgb, var(--mako-ink) 8%, transparent);
+  border-color: var(--sda-line);
+}
+
+html[data-sda-scheme="light"] .step-card,
+html[data-sda-scheme="light"] .rule-callout,
+html[data-sda-scheme="light"] .condition-card,
+html[data-sda-scheme="light"] .player-sheet,
+html[data-sda-scheme="light"] .pillar-card,
+html[data-sda-scheme="light"] .build-card,
+html[data-sda-scheme="light"] .table-scroll th,
+html[data-sda-scheme="light"] .table-scroll tr:nth-child(even),
+html[data-sda-scheme="light"] .attr-tag,
+html[data-sda-scheme="light"] .pillar-tag,
+html[data-sda-scheme="light"] .branch-pillar,
+html[data-sda-scheme="light"] .perk-modal-chip,
+html[data-sda-scheme="light"] .tree-branch {
+  background: color-mix(in srgb, var(--mako-ink) 7%, #fff);
+}
+
+html:not([data-sda-pack="materia"]) .tree-branch .skill-node {
+  background: var(--mako-win-tl);
+  color: var(--mako-ink);
+  border-color: var(--mako-border-mid);
+}
+
+html:not([data-sda-pack="materia"]) .tree-branch .sn-name,
+html:not([data-sda-pack="materia"]) .tree-branch .sn-req {
+  color: var(--mako-ink);
+}
+
+html:not([data-sda-pack="materia"]) .tree-branch .sn-cost {
+  color: var(--mako-ink-yellow);
+}
+
+html[data-sda-scheme="light"] .pillar-combate { color: #9b1c2e; }
+html[data-sda-scheme="light"] .pillar-mundo { color: #0f7a32; }
+html[data-sda-scheme="light"] .glow-magenta { color: #8a2f9b; }
+html[data-sda-scheme="light"] .glow-lime { color: #0f7a32; }
+
+html:not([data-sda-pack="materia"]) .feed li,
+html:not([data-sda-pack="materia"]) .section-head {
+  border-color: var(--sda-line);
+}
+
+html:not([data-sda-pack="materia"]) .notes-toolbar {
+  background: var(--mako-win-tl);
+}
+
+html:not([data-sda-pack="materia"]) .notes-tool {
+  background: var(--mako-field, var(--mako-ground));
+  border-color: var(--mako-border-mid);
+  color: var(--mako-ink);
+}
+
+html:not([data-sda-pack="materia"]) .notes-tool[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--mako-ink-label) 18%, transparent);
+  color: var(--mako-ink-label);
+}
+
+html:not([data-sda-pack="materia"]) button.skill-node {
+  background: var(--mako-win-tr, var(--mako-win-tl));
+  border-color: var(--mako-border-mid);
+  box-shadow: none;
+  color: var(--mako-ink);
+}
+
+html:not([data-sda-pack="materia"]) button.skill-node .sn-cost {
+  background: var(--mako-win-tl);
+  color: var(--mako-ink-yellow);
+}
+
+html:not([data-sda-pack="materia"]) .invite {
+  font-family: var(--mako-font);
+  letter-spacing: normal;
+  font-size: 0.95em;
+}
+
+html:not([data-sda-pack="materia"]) .sda-theme__menu {
+  max-height: min(70vh, 520px);
+  overflow: auto;
+}
+
+.sda-theme__group {
+  padding: 8px 10px 4px;
+  color: var(--mako-ink-muted);
+  font-size: 0.75em;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}

@@ -142,12 +142,25 @@ main.wide { width: var(--sda-measure-wide); }
 
 .sda-theme__menu[hidden] { display: none !important; }
 
+.sda-theme__menu {
+  max-height: min(70vh, 520px);
+  overflow: auto;
+}
+
 .sda-theme__menu .mako-list-item {
   width: 100%;
 }
 
 .sda-theme__menu .mako-list-item[data-selected] {
   color: var(--mako-ink-label-hi);
+}
+
+.sda-theme__group {
+  padding: 8px 10px 4px;
+  color: var(--mako-ink-muted);
+  font-size: 0.75em;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 main {

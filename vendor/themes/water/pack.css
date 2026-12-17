@@ -1,0 +1,51 @@
+html[data-sda-pack="water"] {
+  --mako-ground: var(--background-body);
+  --mako-ink: var(--text-main);
+  --mako-ink-muted: var(--text-muted);
+  --mako-ink-label: var(--links);
+  --mako-ink-label-hi: var(--text-bright);
+  --mako-ink-yellow: #8a6d00;
+  --mako-ink-red: #b42318;
+  --mako-ink-green: #067647;
+  --mako-win-tl: var(--background-alt);
+  --mako-win-tr: var(--background);
+  --mako-border-mid: var(--border);
+  --mako-field: var(--background);
+  --mako-btn-ink: var(--text-bright);
+  --mako-font: system-ui, "Segoe UI", sans-serif;
+  --mako-radius: 6px;
+}
+
+html[data-sda-pack="water"][data-sda-scheme="dark"] {
+  --mako-ink-yellow: #f5c451;
+  --mako-ink-red: #f97066;
+  --mako-ink-green: #75e0a7;
+  --mako-btn-ink: #111;
+}
+
+html[data-sda-pack="water"] body.mako-root {
+  max-width: none;
+  margin: 0;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+html[data-sda-pack="water"] .mako-window {
+  background: var(--background-alt);
+  border: 1px solid var(--border);
+}
+
+html[data-sda-pack="water"] .mako-button:not(.mako-button--ghost) {
+  background: var(--button-base);
+  color: var(--text-bright);
+  border-color: transparent;
+}
+
+html[data-sda-pack="water"] .mako-button:not(.mako-button--ghost):hover {
+  background: var(--button-hover);
+}
+
+html[data-sda-pack="water"] .sda-shell,
+html[data-sda-pack="water"] .score-foot {
+  background: var(--background);
+}

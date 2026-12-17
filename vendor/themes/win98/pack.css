@@ -1,0 +1,80 @@
+html[data-sda-pack="win98"] {
+  --mako-ground: #008080;
+  --mako-ink: #222222;
+  --mako-ink-muted: #3a3a3a;
+  --mako-ink-label: #000080;
+  --mako-ink-label-hi: #1084d0;
+  --mako-ink-yellow: #7a5b00;
+  --mako-ink-red: #8b0000;
+  --mako-ink-green: #0b5d1e;
+  --mako-win-tl: #c0c0c0;
+  --mako-win-tr: #c0c0c0;
+  --mako-border-mid: #808080;
+  --mako-field: #ffffff;
+  --mako-btn-ink: #222222;
+  --mako-font: "Pixelated MS Sans Serif", Arial, sans-serif;
+  --mako-radius: 0;
+  color-scheme: light;
+}
+
+html[data-sda-pack="win98"] body.mako-root {
+  font-size: 14px;
+  line-height: 1.35;
+  background: #008080;
+  color: #222;
+}
+
+html[data-sda-pack="win98"] .mako-window {
+  background: silver;
+  color: #222;
+  border: 0;
+  border-radius: 0;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #dfdfdf, inset -2px -2px grey, inset 2px 2px #fff;
+  padding: 10px 12px;
+}
+
+html[data-sda-pack="win98"] .mako-button,
+html[data-sda-pack="win98"] a.mako-button {
+  background: silver;
+  color: #222;
+  border: 0;
+  border-radius: 0;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #fff, inset -2px -2px grey, inset 2px 2px #dfdfdf;
+  min-height: 23px;
+}
+
+html[data-sda-pack="win98"] .mako-button--ghost {
+  background: silver;
+  color: #222;
+}
+
+html[data-sda-pack="win98"] .mako-input,
+html[data-sda-pack="win98"] .mako-textarea,
+html[data-sda-pack="win98"] select.mako-input {
+  background: #fff;
+  color: #222;
+  border: 0;
+  border-radius: 0;
+  box-shadow: inset -1px -1px #fff, inset 1px 1px grey, inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a;
+}
+
+html[data-sda-pack="win98"] .sda-shell,
+html[data-sda-pack="win98"] .score-foot {
+  background: silver;
+  color: #222;
+  border-bottom: 0;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #fff, inset -2px -2px grey, inset 2px 2px #dfdfdf;
+}
+
+html[data-sda-pack="win98"] a {
+  color: #0000ee;
+}
+
+html[data-sda-pack="win98"] .mako-list-item,
+html[data-sda-pack="win98"] .mako-menubar-trigger,
+html[data-sda-pack="win98"] .mako-tabs-tab {
+  color: #222;
+  min-width: 0;
+  min-height: 0;
+  box-shadow: none;
+}

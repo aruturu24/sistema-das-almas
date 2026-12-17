@@ -41,32 +41,55 @@ body.mako-root {
 }
 
 /* Kill leftover third-party face stacks from old markup */
-body.mako-root,
-body.mako-root h1,
-body.mako-root h2,
-body.mako-root h3,
-body.mako-root h4,
-body.mako-root h5,
-body.mako-root button,
-body.mako-root input,
-body.mako-root select,
-body.mako-root textarea,
-body.mako-root table,
-body.mako-root th,
-body.mako-root td,
-body.mako-root .combo-btn,
-body.mako-root .combo-text,
-body.mako-root .sn-name,
-body.mako-root .discipline-name,
-body.mako-root .branch-name,
-body.mako-root .section-title {
+html:not([data-sda-pack]) body.mako-root,
+html:not([data-sda-pack]) body.mako-root h1,
+html:not([data-sda-pack]) body.mako-root h2,
+html:not([data-sda-pack]) body.mako-root h3,
+html:not([data-sda-pack]) body.mako-root h4,
+html:not([data-sda-pack]) body.mako-root h5,
+html:not([data-sda-pack]) body.mako-root button,
+html:not([data-sda-pack]) body.mako-root input,
+html:not([data-sda-pack]) body.mako-root select,
+html:not([data-sda-pack]) body.mako-root textarea,
+html:not([data-sda-pack]) body.mako-root table,
+html:not([data-sda-pack]) body.mako-root th,
+html:not([data-sda-pack]) body.mako-root td,
+html:not([data-sda-pack]) body.mako-root .combo-btn,
+html:not([data-sda-pack]) body.mako-root .combo-text,
+html:not([data-sda-pack]) body.mako-root .sn-name,
+html:not([data-sda-pack]) body.mako-root .discipline-name,
+html:not([data-sda-pack]) body.mako-root .branch-name,
+html:not([data-sda-pack]) body.mako-root .section-title,
+html[data-sda-pack="materia"] body.mako-root,
+html[data-sda-pack="materia"] body.mako-root h1,
+html[data-sda-pack="materia"] body.mako-root h2,
+html[data-sda-pack="materia"] body.mako-root h3,
+html[data-sda-pack="materia"] body.mako-root h4,
+html[data-sda-pack="materia"] body.mako-root h5,
+html[data-sda-pack="materia"] body.mako-root button,
+html[data-sda-pack="materia"] body.mako-root input,
+html[data-sda-pack="materia"] body.mako-root select,
+html[data-sda-pack="materia"] body.mako-root textarea,
+html[data-sda-pack="materia"] body.mako-root table,
+html[data-sda-pack="materia"] body.mako-root th,
+html[data-sda-pack="materia"] body.mako-root td,
+html[data-sda-pack="materia"] body.mako-root .combo-btn,
+html[data-sda-pack="materia"] body.mako-root .combo-text,
+html[data-sda-pack="materia"] body.mako-root .sn-name,
+html[data-sda-pack="materia"] body.mako-root .discipline-name,
+html[data-sda-pack="materia"] body.mako-root .branch-name,
+html[data-sda-pack="materia"] body.mako-root .section-title {
   font-family: var(--mako-font) !important;
 }
 
-body.mako-root .mako-num,
-body.mako-root .combo-text,
-body.mako-root .sn-cost,
-body.mako-root .attr-tag {
+html:not([data-sda-pack]) body.mako-root .mako-num,
+html:not([data-sda-pack]) body.mako-root .combo-text,
+html:not([data-sda-pack]) body.mako-root .sn-cost,
+html:not([data-sda-pack]) body.mako-root .attr-tag,
+html[data-sda-pack="materia"] body.mako-root .mako-num,
+html[data-sda-pack="materia"] body.mako-root .combo-text,
+html[data-sda-pack="materia"] body.mako-root .sn-cost,
+html[data-sda-pack="materia"] body.mako-root .attr-tag {
   font-family: var(--mako-font-num) !important;
   letter-spacing: -0.04em;
 }
@@ -206,8 +229,16 @@ a:hover { color: var(--mako-ink-label-hi); }
   padding: 8px 4px;
 }
 .sda-theme__menu[hidden] { display: none !important; }
+.sda-theme__menu { max-height: min(70vh, 520px); overflow: auto; }
 .sda-theme__menu .mako-list-item { width: 100%; }
 .sda-theme__menu .mako-list-item[data-selected] { color: var(--mako-ink-label-hi); }
+.sda-theme__group {
+  padding: 8px 10px 4px;
+  color: var(--mako-ink-muted);
+  font-size: 0.75em;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
 
 /* Hero / sections */
 .hero,

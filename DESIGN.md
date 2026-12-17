@@ -60,7 +60,7 @@ components:
 
 ## Overview
 
-Sistema das Almas usa o pacote `@bruceblay/materia-ui-css` (vendored) como pele única do site de regras e do servidor de mesas. O produto continua em português, alpha de playtest; a UI fala a língua de menu de RPG de 1997 (janela bevel, cursor de mão, gauges HP/MP), não de partitura nem de taverna.
+Sistema das Almas usa o pacote `@bruceblay/materia-ui-css` (vendored) como pele padrão do site de regras e do servidor de mesas. O produto continua em português, alpha de playtest; a UI fala a língua de menu de RPG de 1997 (janela bevel, cursor de mão, gauges HP/MP), não de partitura nem de taverna. O seletor de tema também oferece Pico CSS, Water.css, NES.css, 98.css e Bootstrap; cada biblioteca entra só quando o tema correspondente está ativo.
 
 ## Colors
 
@@ -92,7 +92,7 @@ Cantos de janela ~6px. Orbes de disciplina são círculos com borda prata. Evita
 - **Dialog** (`.mako-dialog-*`): rolagem, disciplina, uso, perk.
 - **Alert / badge**: flash e estados.
 
-Tema do usuário: `data-mako-theme` no `<html>`, persistido em `localStorage` chave `sda-mako-theme`, compartilhado entre regras e mesas.
+Tema do usuário: `data-sda-pack` / `data-sda-choice` no `<html>`, persistido em `localStorage` chave `sda-theme` (legado `sda-mako-theme`), compartilhado entre regras e mesas. Materia continua com `data-mako-theme` para as seis cores de janela. CSS de Pico, Water, NES, 98.css e Bootstrap não entra no HTML inicial.
 
 ## Do's and Don'ts
 

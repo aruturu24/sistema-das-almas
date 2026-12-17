@@ -1,0 +1,54 @@
+html[data-sda-pack="bootstrap"] {
+  --mako-ground: var(--bs-body-bg);
+  --mako-ink: var(--bs-body-color);
+  --mako-ink-muted: var(--bs-secondary-color);
+  --mako-ink-label: var(--bs-primary);
+  --mako-ink-label-hi: var(--bs-link-hover-color, var(--bs-primary));
+  --mako-ink-yellow: #997404;
+  --mako-ink-red: var(--bs-danger);
+  --mako-ink-green: var(--bs-success);
+  --mako-win-tl: var(--bs-body-bg);
+  --mako-win-tr: var(--bs-tertiary-bg);
+  --mako-border-mid: var(--bs-border-color);
+  --mako-field: var(--bs-body-bg);
+  --mako-btn-ink: #fff;
+  --mako-font: var(--bs-body-font-family);
+  --mako-radius: var(--bs-border-radius);
+}
+
+html[data-sda-pack="bootstrap"][data-bs-theme="dark"] {
+  --mako-ink-yellow: #ffda6a;
+  --mako-btn-ink: #fff;
+}
+
+html[data-sda-pack="bootstrap"] .mako-window {
+  background: var(--bs-body-bg);
+  border: 1px solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius-lg, 0.5rem);
+  box-shadow: var(--bs-box-shadow-sm, 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075));
+}
+
+html[data-sda-pack="bootstrap"] .mako-button:not(.mako-button--ghost) {
+  background: var(--bs-primary);
+  border-color: var(--bs-primary);
+  color: #fff;
+}
+
+html[data-sda-pack="bootstrap"] .mako-button--ghost {
+  background: transparent;
+  border-color: var(--bs-border-color);
+  color: var(--bs-body-color);
+}
+
+html[data-sda-pack="bootstrap"] .mako-input,
+html[data-sda-pack="bootstrap"] .mako-textarea,
+html[data-sda-pack="bootstrap"] select.mako-input {
+  background: var(--bs-body-bg);
+  color: var(--bs-body-color);
+  border-color: var(--bs-border-color);
+}
+
+html[data-sda-pack="bootstrap"] .sda-shell,
+html[data-sda-pack="bootstrap"] .score-foot {
+  background: var(--bs-tertiary-bg);
+}

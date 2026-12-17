@@ -1,0 +1,75 @@
+@font-face {
+  font-family: "Press Start 2P";
+  src: url("../../materia/fonts/press-start-2p-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+html[data-sda-pack="nes"] {
+  --mako-ground: #212529;
+  --mako-ink: #ffffff;
+  --mako-ink-muted: #d0d0d0;
+  --mako-ink-label: #92cc41;
+  --mako-ink-label-hi: #ffffff;
+  --mako-ink-yellow: #f7d51d;
+  --mako-ink-red: #e76e55;
+  --mako-ink-green: #92cc41;
+  --mako-win-tl: #212529;
+  --mako-win-tr: #212529;
+  --mako-border-mid: #ffffff;
+  --mako-field: #ffffff;
+  --mako-btn-ink: #212529;
+  --mako-font: "Press Start 2P", monospace;
+  --mako-radius: 0;
+  color-scheme: dark;
+}
+
+html[data-sda-pack="nes"] body.mako-root {
+  font-size: 12px;
+  line-height: 1.7;
+  background: #212529;
+  color: #fff;
+}
+
+html[data-sda-pack="nes"] .mako-window {
+  background: #212529;
+  color: #fff;
+  border: 4px solid #fff;
+  box-shadow: 0 0 0 4px #212529, 0 0 0 8px #fff;
+  border-radius: 0;
+  image-rendering: pixelated;
+}
+
+html[data-sda-pack="nes"] .mako-button:not(.mako-button--ghost) {
+  background: #fff;
+  color: #212529;
+  border: 4px solid #212529;
+  box-shadow: 0 0 0 4px #fff;
+  border-radius: 0;
+}
+
+html[data-sda-pack="nes"] .mako-button--ghost {
+  color: #fff;
+  border: 4px solid #fff;
+}
+
+html[data-sda-pack="nes"] .mako-input,
+html[data-sda-pack="nes"] .mako-textarea,
+html[data-sda-pack="nes"] select.mako-input {
+  background: #fff;
+  color: #212529;
+  border: 4px solid #212529;
+  box-shadow: 0 0 0 4px #fff;
+  border-radius: 0;
+}
+
+html[data-sda-pack="nes"] .sda-shell,
+html[data-sda-pack="nes"] .score-foot {
+  background: #000;
+  color: #fff;
+}
+
+html[data-sda-pack="nes"] a {
+  color: #92cc41;
+}

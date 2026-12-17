@@ -1,0 +1,42 @@
+html[data-sda-pack="pico"] {
+  --mako-ground: var(--pico-background-color);
+  --mako-ink: var(--pico-color);
+  --mako-ink-muted: var(--pico-muted-color);
+  --mako-ink-label: var(--pico-primary);
+  --mako-ink-label-hi: var(--pico-primary-hover);
+  --mako-ink-yellow: #9a6b00;
+  --mako-ink-red: #b42318;
+  --mako-ink-green: #067647;
+  --mako-win-tl: var(--pico-card-background-color);
+  --mako-win-tr: var(--pico-card-sectioning-background-color);
+  --mako-border-mid: var(--pico-muted-border-color);
+  --mako-field: var(--pico-form-element-background-color);
+  --mako-btn-ink: var(--pico-primary-inverse);
+  --mako-font: var(--pico-font-family);
+  --mako-radius: var(--pico-border-radius);
+  color-scheme: light;
+}
+
+html[data-sda-pack="pico"][data-theme="dark"] {
+  --mako-ink-yellow: #f5c451;
+  --mako-ink-red: #f97066;
+  --mako-ink-green: #75e0a7;
+  color-scheme: dark;
+}
+
+html[data-sda-pack="pico"] .mako-window {
+  background: var(--pico-card-background-color);
+  box-shadow: var(--pico-card-box-shadow);
+  border-color: var(--pico-card-border-color);
+}
+
+html[data-sda-pack="pico"] .mako-button:not(.mako-button--ghost) {
+  background: var(--pico-primary-background);
+  border-color: var(--pico-primary-border);
+  color: var(--pico-primary-inverse);
+}
+
+html[data-sda-pack="pico"] .sda-shell,
+html[data-sda-pack="pico"] .score-foot {
+  background: var(--pico-card-background-color);
+}

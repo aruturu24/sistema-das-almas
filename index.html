@@ -1,12 +1,14 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-sda-theme-base="vendor" data-sda-site-css="almas-mako.css">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sistema das Almas · Alpha</title>
-<script src="vendor/materia/theme-boot.js"></script>
+<script src="vendor/themes/boot.js"></script>
+<noscript>
 <link rel="stylesheet" href="vendor/materia/mako.min.css">
 <link rel="stylesheet" href="almas-mako.css">
+</noscript>
 </head>
 <body class="mako-root">
 
@@ -36,16 +38,9 @@
     <div class="sda-shell__actions">
       <div class="sda-theme">
         <button type="button" class="mako-menubar-trigger" data-sda-theme-trigger aria-expanded="false" aria-haspopup="true" aria-controls="sda-theme-menu">
-          Janela · <span id="sda-theme-label">Azul clássico</span>
+          Tema · <span id="sda-theme-label">Azul clássico</span>
         </button>
-        <div id="sda-theme-menu" class="mako-window mako-window--compact sda-theme__menu" data-sda-theme-menu hidden role="menu" aria-label="Cor da janela">
-          <button type="button" class="mako-list-item" role="menuitemradio" data-sda-theme-option="" data-selected>Azul clássico</button>
-          <button type="button" class="mako-list-item" role="menuitemradio" data-sda-theme-option="mako">Mako</button>
-          <button type="button" class="mako-list-item" role="menuitemradio" data-sda-theme-option="crimson">Carmesim</button>
-          <button type="button" class="mako-list-item" role="menuitemradio" data-sda-theme-option="amethyst">Ametista</button>
-          <button type="button" class="mako-list-item" role="menuitemradio" data-sda-theme-option="midnight">Meia-noite</button>
-          <button type="button" class="mako-list-item" role="menuitemradio" data-sda-theme-option="gold">Ouro</button>
-        </div>
+        <div id="sda-theme-menu" class="mako-window mako-window--compact sda-theme__menu" data-sda-theme-menu hidden role="menu" aria-label="Tema"></div>
       </div>
     </div>
   </div>
@@ -4514,7 +4509,7 @@ if ('requestIdleCallback' in window) {
 </div>
 
 <footer class="score-foot mako-window mako-window--compact"><span id="score-here">Prefácio</span><span id="score-next">Seguinte · Criação</span></footer>
-<script src="vendor/materia/theme.js"></script>
+<script src="vendor/themes/theme.js"></script>
 
 <script>
 (function () {

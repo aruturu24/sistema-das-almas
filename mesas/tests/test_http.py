@@ -104,6 +104,27 @@ def test_home_and_discord_config(tmp_path):
         assert "DISCORD_CLIENT_ID" in missing.text
 
 
+def test_theme_libraries_load_on_demand(tmp_path):
+    app = app_factory(tmp_path)
+    with TestClient(app) as client:
+        page = client.get("/")
+        html = page.text
+        assert "/static/themes/boot.js" in html
+        assert "mako.min.css" not in html.split("<noscript>")[0]
+        assert "pico.min.css" not in html
+        assert "bootstrap.min.css" not in html
+        assert "nes.min.css" not in html
+        assert "water/" not in html
+        boot = client.get("/static/themes/boot.js")
+        assert boot.status_code == 200
+        assert "pico-light" in boot.text
+        assert client.get("/static/themes/pico/pico.min.css").status_code == 200
+        assert client.get("/static/themes/bootstrap/bootstrap.min.css").status_code == 200
+        assert client.get("/static/themes/nes/nes.min.css").status_code == 200
+        assert client.get("/static/themes/win98/98.css").status_code == 200
+        assert client.get("/static/themes/water/dark.min.css").status_code == 200
+
+
 def test_private_public_and_other_table(tmp_path):
     app = app_factory(tmp_path)
     with TestClient(app) as client:
