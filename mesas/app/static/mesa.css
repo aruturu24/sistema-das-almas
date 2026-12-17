@@ -568,6 +568,22 @@ button.disc-open:focus-visible:before { opacity: 1; }
   align-items: center;
   margin: 0 0 10px;
 }
+.skill-roll {
+  display: grid;
+  grid-template-columns: 0.85em 1fr;
+  gap: 8px;
+  align-items: start;
+  min-width: 0;
+}
+.skill-prof {
+  display: block;
+  width: 0.7em;
+  height: 0.7em;
+  margin-top: 0.28em;
+  background: var(--mako-ink-label);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+.skill-prof--off { visibility: hidden; }
 .skill-rolls select,
 .skill-rolls button { width: auto; }
 .skill-rolls li > button { grid-column: -1; }

@@ -205,8 +205,10 @@ def test_skill_roll_uses_covering_root(tmp_path):
         page = client.get(sheet_path)
         briga = next(skill for skill in SKILLS if skill["name"].startswith("Briga"))
         atletismo = next(skill for skill in SKILLS if skill["name"].startswith("Atletismo"))
-        assert "proficiência +1" in page.text
-        assert "sem raiz" in page.text
+        assert 'class="skill-prof"' in page.text
+        assert "Proficiência +1" in page.text
+        assert "proficiência +1" not in page.text
+        assert "sem raiz" not in page.text
         app.state.rng = Seq([10])
         trained = client.post(
             f"{sheet_path}/rolar",

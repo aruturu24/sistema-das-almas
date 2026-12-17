@@ -1,4 +1,15 @@
 {% extends "base.html" %}
+{% macro skill_heading(skill) %}
+<div class="skill-roll">
+  <span class="skill-prof{% if not skill.has_root %} skill-prof--off{% endif %}"{% if skill.has_root %} title="Proficiência +{{ skill.proficiency }}"{% endif %}>
+    {% if skill.has_root %}<span class="visually-hidden">Proficiência +{{ skill.proficiency }}</span>{% endif %}
+  </span>
+  <div>
+    <strong>{{ skill.name }}</strong>
+    {% if skill.note %}<span class="hint">{{ skill.note }}</span>{% endif %}
+  </div>
+</div>
+{% endmacro %}
 {% block title %}{{ payload.name if payload else "Ficha" }}{% endblock %}
 {% block main %}
 <nav class="mako-breadcrumb-list crumb" aria-label="Trilha">
@@ -356,10 +367,7 @@
     <ul class="skill-rolls">
       {% for skill in skills %}
       <li>
-        <div>
-          <strong>{{ skill.name }}</strong>
-          <span class="hint">{{ skill.note }}{% if skill.has_root %} · proficiência +{{ skill.proficiency }}{% else %} · sem raiz{% endif %}</span>
-        </div>
+        {{ skill_heading(skill) }}
         {% if skill.attributes|length > 1 %}
         <select class="mako-input" name="attr_{{ skill.id }}">
           {% for attr in skill.attributes %}
@@ -393,10 +401,7 @@
     <ul class="skill-rolls">
       {% for skill in skills %}
       <li>
-        <div>
-          <strong>{{ skill.name }}</strong>
-          <span class="hint">{{ skill.note }}{% if skill.has_root %} · proficiência +{{ skill.proficiency }}{% else %} · sem raiz{% endif %}</span>
-        </div>
+        {{ skill_heading(skill) }}
         {% if skill.attributes|length > 1 %}
         <select class="mako-input" name="attr_{{ skill.id }}">
           {% for attr in skill.attributes %}
