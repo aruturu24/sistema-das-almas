@@ -453,10 +453,14 @@
   const cost = document.getElementById("disc-cost");
   const detail = document.getElementById("disc-detail");
   const forks = document.getElementById("disc-forks");
+  const forksTitle = dialog.querySelector(".disc-forks-title");
+  const useBtn = document.getElementById("disc-use");
+  let current = null;
 
   document.addEventListener("click", (event) => {
     const button = event.target.closest(".disc-open");
     if (!button) return;
+    current = button;
     if (icon) {
       const glyph = (button.querySelector(".node-icon")?.textContent || button.dataset.icon || "").trim();
       icon.textContent = glyph;
@@ -465,13 +469,181 @@
     }
     title.textContent = button.dataset.name || "";
     branch.textContent = button.dataset.branch || "";
-    req.textContent = button.dataset.req ? `Requisitos: ${button.dataset.req}` : "Requisitos: nenhum";
+    const general = button.classList.contains("general-open");
+    req.textContent = general ? "" : button.dataset.req ? `Requisitos: ${button.dataset.req}` : "Requisitos: nenhum";
+    req.hidden = general;
     cost.textContent = button.dataset.cost ? `Custo: ${button.dataset.cost}` : "";
     detail.textContent = button.dataset.detail || "Sem descrição.";
     const template = button.parentElement.querySelector(".disc-forks");
     forks.replaceChildren(template ? template.content.cloneNode(true) : document.createTextNode(""));
+    if (forksTitle) forksTitle.hidden = general;
+    forks.hidden = general;
+    if (useBtn) useBtn.hidden = button.dataset.usable !== "1";
     window.SdaDialog.open(dialog);
   });
+
+  if (useBtn) {
+    useBtn.addEventListener("click", () => {
+      if (!current) return;
+      window.SdaDialog.close(dialog);
+      window.SdaUse?.open(current);
+    });
+  }
+})();
+
+(function () {
+  const dialog = document.getElementById("use-dialog");
+  const catalogEl = document.getElementById("use-targets");
+  if (!dialog || !catalogEl) return;
+  const targets = JSON.parse(catalogEl.textContent);
+  const title = document.getElementById("use-title");
+  const detail = document.getElementById("use-detail");
+  const modesBox = document.getElementById("use-modes");
+  const targetsBox = document.getElementById("use-targets-box");
+  const targetsLabel = document.getElementById("use-targets-label");
+  const targetList = document.getElementById("use-target-list");
+  const error = document.getElementById("use-error");
+  const confirm = document.getElementById("use-confirm");
+  const resultModal = document.getElementById("roll-modal");
+  const resultTitle = document.getElementById("roll-modal-title");
+  const resultDetail = document.getElementById("roll-modal-detail");
+  const resultNote = document.getElementById("roll-modal-note");
+  let current = null;
+
+  function selectedMode() {
+    return modesBox.querySelector("input[name='use-mode']:checked")?.value || "";
+  }
+
+  function needsPick() {
+    if (!current || current.dataset.pick !== "1") return false;
+    if (current.dataset.modes && selectedMode() === "ask") return false;
+    return true;
+  }
+
+  function fillTargets() {
+    const max = Number(current.dataset.max || 0);
+    const heal = current.dataset.heal === "1";
+    targetsLabel.textContent = heal ? "Quem curar" : "Quem recebe";
+    targetList.replaceChildren();
+    targets.forEach((item) => {
+      const label = document.createElement("label");
+      label.className = "check";
+      const input = document.createElement("input");
+      input.type = max === 1 ? "radio" : "checkbox";
+      input.name = "use-target";
+      input.value = String(item.id);
+      label.append(input, document.createTextNode(item.name));
+      targetList.append(label);
+    });
+    targetsBox.hidden = !needsPick();
+  }
+
+  function fillModes() {
+    const modes = (current.dataset.modes || "").split(",").filter(Boolean);
+    modesBox.replaceChildren();
+    if (!modes.length) {
+      modesBox.hidden = true;
+      return;
+    }
+    modes.forEach((mode, index) => {
+      const label = document.createElement("label");
+      label.className = "check";
+      const input = document.createElement("input");
+      input.type = "radio";
+      input.name = "use-mode";
+      input.value = mode;
+      input.checked = index === 0;
+      const text = mode === "ask" ? "Pergunta a espírito" : "Curar";
+      label.append(input, document.createTextNode(text));
+      modesBox.append(label);
+    });
+    modesBox.hidden = false;
+    modesBox.querySelectorAll("input").forEach((input) => {
+      input.addEventListener("change", fillTargets);
+    });
+  }
+
+  function showError(message) {
+    error.hidden = !message;
+    error.textContent = message || "";
+  }
+
+  function showResult(data) {
+    if (!resultModal) {
+      window.location.reload();
+      return;
+    }
+    resultTitle.textContent = data.summary || "Uso";
+    resultDetail.textContent = data.detail || "Não deu para usar.";
+    resultNote.textContent = data.note || "";
+    resultModal.dataset.reload = data.reload ? "true" : "";
+    window.SdaDialog.open(resultModal, confirm);
+  }
+
+  window.SdaUse = {
+    open(button) {
+      current = button;
+      title.textContent = `Usar ${button.dataset.name || ""}`.trim();
+      detail.textContent = button.dataset.detail || "";
+      showError("");
+      fillModes();
+      fillTargets();
+      window.SdaDialog.open(dialog, button);
+    },
+  };
+
+  confirm.addEventListener("click", async () => {
+    if (!current || dialog.dataset.pending) return;
+    const picked = [...targetList.querySelectorAll("input:checked")].map((input) => input.value);
+    if (needsPick() && !picked.length) {
+      showError(current.dataset.heal === "1" ? "Escolha quem curar." : "Escolha a ficha.");
+      return;
+    }
+    const max = Number(current.dataset.max || 0);
+    if (needsPick() && max && picked.length > max) {
+      showError(`Escolha no máximo ${max}.`);
+      return;
+    }
+    dialog.dataset.pending = "true";
+    confirm.disabled = true;
+    const body = new URLSearchParams();
+    body.set("csrf", dialog.dataset.csrf || "");
+    body.set("ability", current.dataset.ability || "");
+    const mode = selectedMode();
+    if (mode) body.set("mode", mode);
+    picked.forEach((id) => body.append("target", id));
+    try {
+      const response = await fetch(dialog.dataset.action, {
+        method: "POST",
+        headers: {
+          Accept: "application/json",
+          "Content-Type": "application/x-www-form-urlencoded",
+        },
+        body,
+      });
+      const data = await response.json();
+      window.SdaDialog.close(dialog);
+      showResult(data);
+    } catch {
+      showError("Não deu para usar.");
+    } finally {
+      confirm.disabled = false;
+      delete dialog.dataset.pending;
+    }
+  });
+
+  if (resultModal) {
+    const reloadIfNeeded = () => {
+      if (resultModal.dataset.reload === "true") window.location.reload();
+    };
+    resultModal.addEventListener("click", (event) => {
+      if (!event.target.closest("[data-dialog-close]")) return;
+      reloadIfNeeded();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") reloadIfNeeded();
+    });
+  }
 })();
 
 (function () {

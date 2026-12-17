@@ -89,7 +89,7 @@ Cantos de janela ~6px. Orbes de disciplina são círculos com borda prata. Evita
 - **Field** (`.mako-field`, `.mako-input`, `.mako-textarea`, `.mako-field-label`): formulários nativos.
 - **Gauge** (`.mako-gauge-*`): PV/PM e medidores de orçamento.
 - **Tabs / list / menubar**: wayfinding e seletor de tema.
-- **Dialog** (`.mako-dialog-*`): rolagem, disciplina, perk.
+- **Dialog** (`.mako-dialog-*`): rolagem, disciplina, uso, perk.
 - **Alert / badge**: flash e estados.
 
 Tema do usuário: `data-mako-theme` no `<html>`, persistido em `localStorage` chave `sda-mako-theme`, compartilhado entre regras e mesas.

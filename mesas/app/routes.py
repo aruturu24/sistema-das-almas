@@ -14,7 +14,7 @@ from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 
-from mesas.app import access, db, discord_auth, discord_bot, discord_hook, notes, rolls, rules, security
+from mesas.app import abilities, access, db, discord_auth, discord_bot, discord_hook, notes, rolls, rules, security
 
 router = APIRouter()
 _APP_DIR = Path(__file__).parent
@@ -188,8 +188,27 @@ def _grouped(payload: dict) -> list[dict]:
             }
             for child in sorted(children_of.get(node["id"], []), key=lambda item: item["name"])
         ]
-        bucket["nodes"].append({**node, "req_label": rules._req_label(node), "forks": forks})
+        bucket["nodes"].append(
+            {**node, "req_label": rules._req_label(node), "forks": forks, **abilities.present_node(node)}
+        )
     return ordered
+
+
+def _table_sheets(conn, table_id: int) -> tuple[dict[int, dict], list[dict]]:
+    sheets: dict[int, dict] = {}
+    targets: list[dict] = []
+    for character in db.characters_of(conn, table_id):
+        if not character.get("approved_json"):
+            continue
+        payload = json.loads(character["approved_json"])
+        name = payload.get("name") or "Sem nome"
+        sheets[int(character["id"])] = {
+            "name": name,
+            "hp": int(rules.current_hp(character, payload)),
+            "hp_max": int(rules.hp_max(payload)),
+        }
+        targets.append({"id": int(character["id"]), "name": name})
+    return sheets, targets
 
 
 def _armor_label(payload: dict) -> str:
@@ -897,6 +916,10 @@ async def sheet_page(request: Request, character_id: int, roll: int = 0):
         pending_hp=character.get("pending_hp") if level == "all" else None,
         pending_pm=character.get("pending_pm") if level == "all" else None,
         groups=_grouped(shown) if shown else [],
+        general=abilities.present_general(shown["general"]) if shown else None,
+        use_targets=_table_sheets(request.state.conn, table["id"])[1]
+        if shown and access.can_roll(user["id"], member, character)
+        else [],
         weapons=[rules.WEAPONS[item] for item in shown["weapons"]] if shown else [],
         armor_label=_armor_label(shown) if shown else "",
         skills=rules.skill_rows(shown)
@@ -1472,6 +1495,85 @@ async def roll_sheet(request: Request, character_id: int):
     note = {"ok": "Enviado ao Discord.", "fail": "O Discord não recebeu a rolagem."}.get(status, "")
     if wants_json:
         return JSONResponse({"summary": summary, "detail": detail, "note": note})
+    if note:
+        db.set_flash(request.state.conn, request.state.session["token"], note)
+    return RedirectResponse(f"/fichas/{character_id}?roll={roll_id}", status_code=303)
+
+
+@router.post("/fichas/{character_id}/usar")
+async def use_ability(request: Request, character_id: int):
+    bounced = require_user(request)
+    if bounced:
+        return bounced
+    found = _play(request, character_id)
+    if not found:
+        raise HTTPException(404)
+    character, table, member = found
+    if not access.can_roll(request.state.user["id"], member, character):
+        detail = "Essa ficha ainda não usa habilidade." if not character["approved_json"] else "Só o dono e o mestre usam esta ficha."
+        raise HTTPException(status_code=403, detail=detail)
+    form = await posted(request)
+    wants_json = "application/json" in request.headers.get("accept", "")
+    if not csrf_ok(request, form):
+        if wants_json:
+            return JSONResponse(
+                {"summary": "Uso", "detail": "Essa ação expirou. Recarregue a página.", "note": ""},
+                status_code=403,
+            )
+        return _csrf_fail(request)
+    payload = json.loads(character["approved_json"])
+    if rules.is_monster(payload):
+        raise HTTPException(status_code=400, detail="Monstro não usa disciplina.")
+    raw_targets = form.getlist("target") if hasattr(form, "getlist") else []
+    target_ids: list[int] = []
+    for raw in raw_targets:
+        try:
+            target_ids.append(int(str(raw)))
+        except ValueError:
+            continue
+    sheets, _targets = _table_sheets(request.state.conn, table["id"])
+    try:
+        result = abilities.resolve(
+            payload,
+            character,
+            str(form.get("ability") or ""),
+            target_ids=target_ids,
+            sheets=sheets,
+            rng=request.app.state.rng,
+            mode=str(form.get("mode") or ""),
+        )
+    except ValueError as exc:
+        if wants_json:
+            return JSONResponse({"summary": "Uso", "detail": str(exc), "note": "", "reload": False}, status_code=400)
+        db.set_flash(request.state.conn, request.state.session["token"], str(exc))
+        return RedirectResponse(f"/fichas/{character_id}", status_code=303)
+    if result["pm"] is not None:
+        db.set_pm(request.state.conn, character_id, int(result["pm"]))
+    for heal in result["heals"]:
+        db.set_hp(request.state.conn, int(heal["id"]), int(heal["hp"]))
+    summary, detail = result["summary"], result["detail"]
+    status = "off"
+    if table["webhook_url"]:
+        try:
+            await discord_hook.post_webhook(
+                table["webhook_url"],
+                discord_hook.embed_payload(table["name"], summary, detail, kind="Uso"),
+            )
+            status = "ok"
+        except Exception:
+            status = "fail"
+    roll_id = db.add_roll(
+        request.state.conn,
+        table["id"],
+        character["id"],
+        request.state.user["id"],
+        summary,
+        detail,
+        status,
+    )
+    note = {"ok": "Enviado ao Discord.", "fail": "O Discord não recebeu o uso."}.get(status, "")
+    if wants_json:
+        return JSONResponse({"summary": summary, "detail": detail, "note": note, "reload": True})
     if note:
         db.set_flash(request.state.conn, request.state.session["token"], note)
     return RedirectResponse(f"/fichas/{character_id}?roll={roll_id}", status_code=303)

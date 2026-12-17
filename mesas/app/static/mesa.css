@@ -594,6 +594,19 @@ button.disc-open:focus-visible:before { opacity: 1; }
   box-sizing: border-box;
 }
 .mako-dialog-content .mako-button { margin-top: 8px; }
+.dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.dialog-actions .mako-button { margin-top: 0; }
+.use-modes,
+.use-targets {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0;
+}
 
 /* Sheet editor */
 .sheet-editor {
@@ -891,7 +904,11 @@ button.skill-node .sn-cost {
 #disc-dialog .mako-dialog-title,
 #disc-dialog .hint,
 #disc-dialog .mako-dialog-body,
-#disc-dialog #disc-detail {
+#disc-dialog #disc-detail,
+#use-dialog .mako-dialog-title,
+#use-dialog .hint,
+#use-dialog .mako-dialog-body,
+#use-dialog #use-detail {
   overflow-wrap: break-word;
   word-break: normal;
   white-space: normal;

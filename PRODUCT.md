@@ -27,6 +27,7 @@ Não há raça nem classe. O personagem escolhe raízes em oito domínios e gast
 - O mestre vincula a ficha a um Discord user ID. Quem entra com essa conta vira dono no site e pode usar `/ficha` e `/rolar` no servidor Discord.
 - Quem está na mesa pode ligar um canal do servidor a ela. Nesse canal, os comandos usam essa mesa sem pedir o nome.
 - Rolagem de atributo e perícia sai no feed da mesa, a partir da ficha aceita — pelo site ou pelo slash command. Se o mestre configurou um webhook do Discord, a mesma rolagem vai para lá. Uma imagem da mesa pode trocar o fundo da cena.
+- Na ficha, o dono e o mestre usam disciplina e habilidade geral com ação. Cura pede a ficha alvo. O uso gasta PM, aplica PV e entra no feed.
 - O mestre pede um dado para uma ficha aceita com jogador associado. O pedido aparece no site e, com webhook, no Discord. Só o dono da ficha rola esse pedido, pelo botão no site ou com `/pedido`.
 - O livro do jogador é a edição impressa das regras. O site é a consulta viva.
 

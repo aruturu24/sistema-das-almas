@@ -189,14 +189,37 @@
 </section>
 
 <section class="mako-window panel">
-  <h2>{{ derived.general_name }}</h2>
-  <p>{{ derived.general_effect }}</p>
+  <h2>Habilidade geral</h2>
+  <p class="hint">Clique para ver{% if can_roll %} e usar{% endif %}.</p>
+  <ul class="node-list disc-list">
+    <li>
+      <button type="button" class="disc-open general-open"
+        data-name="{{ general.name }}"
+        data-cost="{{ general.cost_text }}"
+        data-req=""
+        data-detail="{{ general.detail }}"
+        data-branch="Habilidade geral"
+        data-icon=""
+        data-ability="{{ general.ability }}"
+        data-usable="{{ 1 if general.usable else 0 }}"
+        data-pick="{{ 1 if general.pick else 0 }}"
+        data-max="{{ general.max_targets }}"
+        data-self="{{ 1 if general.self else 0 }}"
+        data-heal="{{ 1 if general.heal else 0 }}"
+        data-modes="{{ general.modes|join(',') }}">
+        <span class="disc-open__body">
+          <strong>{{ general.name }}</strong>
+          <span>{{ general.detail }}</span>
+        </span>
+      </button>
+    </li>
+  </ul>
 </section>
 
 <section class="mako-window panel">
   <h2>Disciplinas</h2>
   {% if groups %}
-  <p class="hint">Clique numa disciplina para ver descrição, requisitos e forks.</p>
+  <p class="hint">Clique numa disciplina para ver descrição, requisitos e forks{% if can_roll %}, e usar se tiver ação{% endif %}.</p>
   {% for group in groups %}
   <h3>{{ group.name }}</h3>
   <ul class="node-list disc-list">
@@ -208,7 +231,14 @@
         data-req="{{ node.req_label or 'Nenhum' }}"
         data-detail="{{ node.detail or 'Sem descrição.' }}"
         data-branch="{{ node.branch }}"
-        data-icon="{{ node.icon or '' }}">
+        data-icon="{{ node.icon or '' }}"
+        data-ability="{{ node.ability }}"
+        data-usable="{{ 1 if node.usable else 0 }}"
+        data-pick="{{ 1 if node.pick else 0 }}"
+        data-max="{{ node.max_targets }}"
+        data-self="{{ 1 if node.self else 0 }}"
+        data-heal="{{ 1 if node.heal else 0 }}"
+        data-modes="{{ node.modes|join(',') }}">
         {% if node.icon %}<span class="disc-open__icon node-icon" aria-hidden="true">{{ node.icon }}</span>{% endif %}
         <span class="disc-open__body">
           <strong>{{ node.name }}</strong>
@@ -235,30 +265,61 @@
     {% endfor %}
   </ul>
   {% endfor %}
-  <div id="disc-dialog" class="mako-dialog" hidden>
-    <div class="mako-dialog-backdrop" data-dialog-close></div>
-    <div class="mako-dialog-content mako-window" role="dialog" aria-modal="true" aria-labelledby="disc-title" tabindex="-1">
-      <div class="perk-layout">
-        <span id="disc-icon" class="perk-icon" aria-hidden="true"></span>
-        <div>
-          <h2 class="mako-dialog-title" id="disc-title"></h2>
-          <p id="disc-branch" class="hint"></p>
-          <p id="disc-req" class="hint"></p>
-          <p id="disc-cost" class="hint"></p>
-        </div>
-      </div>
-      <div class="mako-dialog-body">
-        <p id="disc-detail"></p>
-        <h3 class="disc-forks-title">Forks</h3>
-        <div id="disc-forks"></div>
-      </div>
-      <button type="button" class="mako-button" id="disc-close" data-dialog-close>Fechar</button>
-    </div>
-  </div>
   {% else %}
   <p class="hint">Nenhuma disciplina na ficha.</p>
   {% endif %}
 </section>
+
+<div id="disc-dialog" class="mako-dialog" hidden>
+  <div class="mako-dialog-backdrop" data-dialog-close></div>
+  <div class="mako-dialog-content mako-window" role="dialog" aria-modal="true" aria-labelledby="disc-title" tabindex="-1">
+    <div class="perk-layout">
+      <span id="disc-icon" class="perk-icon" aria-hidden="true"></span>
+      <div>
+        <h2 class="mako-dialog-title" id="disc-title"></h2>
+        <p id="disc-branch" class="hint"></p>
+        <p id="disc-req" class="hint"></p>
+        <p id="disc-cost" class="hint"></p>
+      </div>
+    </div>
+    <div class="mako-dialog-body">
+      <p id="disc-detail"></p>
+      <h3 class="disc-forks-title">Forks</h3>
+      <div id="disc-forks"></div>
+    </div>
+    <div class="dialog-actions">
+      {% if can_roll %}
+      <button type="button" class="mako-button" id="disc-use" hidden>Usar</button>
+      {% endif %}
+      <button type="button" class="mako-button mako-button--ghost" id="disc-close" data-dialog-close>Fechar</button>
+    </div>
+  </div>
+</div>
+
+{% if can_roll %}
+<script type="application/json" id="use-targets">{{ use_targets|tojson }}</script>
+<div id="use-dialog" class="mako-dialog" hidden
+  data-action="/fichas/{{ character.id }}/usar"
+  data-csrf="{{ csrf }}">
+  <div class="mako-dialog-backdrop" data-dialog-close></div>
+  <div class="mako-dialog-content mako-window" role="dialog" aria-modal="true" aria-labelledby="use-title" tabindex="-1">
+    <h2 class="mako-dialog-title" id="use-title">Usar</h2>
+    <div class="mako-dialog-body">
+      <p id="use-detail"></p>
+      <div id="use-modes" class="use-modes" hidden></div>
+      <div id="use-targets-box" hidden>
+        <p id="use-targets-label" class="hint">Quem recebe</p>
+        <div id="use-target-list" class="use-targets"></div>
+      </div>
+      <p id="use-error" class="hint" hidden></p>
+    </div>
+    <div class="dialog-actions">
+      <button type="button" class="mako-button" id="use-confirm">Usar</button>
+      <button type="button" class="mako-button mako-button--ghost" data-dialog-close>Cancelar</button>
+    </div>
+  </div>
+</div>
+{% endif %}
 
 <section class="mako-window panel">
   <h2>Equipamento</h2>

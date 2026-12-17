@@ -586,3 +586,133 @@ def test_sheet_notes_render_markdown_and_editor(tmp_path):
         assert 'data-notes-toolbar' in editor.text
         assert 'id="notes-editor"' in editor.text
         assert "<strong>Forte</strong>" in editor.text
+
+
+def test_use_elo_heals_chosen_sheet(tmp_path):
+    app = app_factory(tmp_path)
+    with TestClient(app) as client:
+        gm = make_user(app, "Mestre", "gm-elo")
+        healer = make_user(app, "Lia", "lia-elo")
+        ally = make_user(app, "Nox", "nox-elo")
+        sign_in(client, app, gm["id"])
+        table = client.post("/mesas", data={"csrf": csrf_of(client.get("/mesas/nova").text), "name": "Cura"})
+        table_path = table.url.path
+        invite = re.search(r"/convite/([A-Za-z0-9_\-]+)", table.text).group(1)
+
+        sign_in(client, app, healer["id"])
+        client.post(f"/convite/{invite}", data={"csrf": csrf_of(client.get(f"/convite/{invite}").text)})
+        elo = next(node["id"] for node in NODES.values() if node["name"] == "Elo" and node["is_root"])
+        healer_fields = [
+            ("name", "Lia") if key == "name" else (key, value)
+            for key, value in sheet_fields(
+                csrf_of(client.get(f"{table_path}/fichas/nova").text),
+                nodes=[elo],
+                attr_CAR="3",
+                attr_INT="2",
+            )
+        ]
+        made = post_form(client, f"{table_path}/fichas", healer_fields)
+        healer_path = made.url.path
+
+        sign_in(client, app, ally["id"])
+        client.post(f"/convite/{invite}", data={"csrf": csrf_of(client.get(f"/convite/{invite}").text)})
+        ally_fields = [
+            ("name", "Nox") if key == "name" else (key, value)
+            for key, value in sheet_fields(csrf_of(client.get(f"{table_path}/fichas/nova").text))
+        ]
+        ally_made = post_form(client, f"{table_path}/fichas", ally_fields)
+        ally_path = ally_made.url.path
+        ally_id = int(ally_path.rsplit("/", 1)[-1])
+
+        sign_in(client, app, gm["id"])
+        client.post(f"{healer_path}/aprovar", data={"csrf": csrf_of(client.get(healer_path).text)})
+        client.post(f"{ally_path}/aprovar", data={"csrf": csrf_of(client.get(ally_path).text)})
+        client.post(f"{ally_path}/vida", data={"csrf": csrf_of(client.get(ally_path).text), "value": "2"})
+
+        sign_in(client, app, healer["id"])
+        page = client.get(healer_path)
+        assert 'id="disc-use"' in page.text
+        assert 'id="use-dialog"' in page.text
+        assert 'data-ability="node:voz/elo"' in page.text
+        assert 'data-pick="1"' in page.text
+        assert "Nox" in page.text
+        assert "Quem curar" in page.text or "use-targets-label" in page.text
+
+        app.state.rng = Seq([4])
+        used = client.post(
+            f"{healer_path}/usar",
+            data={
+                "csrf": csrf_of(page.text),
+                "ability": "node:voz/elo",
+                "mode": "heal",
+                "target": str(ally_id),
+            },
+            headers={"Accept": "application/json"},
+        )
+        assert used.status_code == 200
+        body = used.json()
+        assert "usou Elo" in body["summary"]
+        assert "Nox" in body["summary"]
+        assert body["reload"] is True
+
+        sign_in(client, app, gm["id"])
+        nox = client.get(ally_path)
+        assert "9/10" in nox.text
+        lia = client.get(healer_path)
+        assert "5/6" in lia.text
+
+        feed = client.get(table_path)
+        assert "usou Elo" in feed.text
+
+        sign_in(client, app, gm["id"])
+        client.post(
+            f"{healer_path}/publica",
+            data={"csrf": csrf_of(client.get(healer_path).text), "public": "1"},
+        )
+        sign_in(client, app, ally["id"])
+        stolen = client.post(
+            f"{healer_path}/usar",
+            data={"csrf": csrf_of(client.get(healer_path).text), "ability": "node:voz/elo", "target": str(ally_id)},
+        )
+        assert stolen.status_code == 403
+
+
+def test_use_segundo_folego(tmp_path):
+    app = app_factory(tmp_path)
+    with TestClient(app) as client:
+        gm = make_user(app, "Mestre", "gm-folego")
+        player = make_user(app, "Lia", "lia-folego")
+        sign_in(client, app, gm["id"])
+        table = client.post("/mesas", data={"csrf": csrf_of(client.get("/mesas/nova").text), "name": "Folego"})
+        table_path = table.url.path
+        invite = re.search(r"/convite/([A-Za-z0-9_\-]+)", table.text).group(1)
+        sign_in(client, app, player["id"])
+        client.post(f"/convite/{invite}", data={"csrf": csrf_of(client.get(f"/convite/{invite}").text)})
+        made = post_form(
+            client,
+            f"{table_path}/fichas",
+            sheet_fields(
+                csrf_of(client.get(f"{table_path}/fichas/nova").text),
+                general="segundo-folego",
+                attr_CON="2",
+            ),
+        )
+        sheet_path = made.url.path
+        sign_in(client, app, gm["id"])
+        client.post(f"{sheet_path}/aprovar", data={"csrf": csrf_of(client.get(sheet_path).text)})
+        page = client.get(sheet_path)
+        # CON 2: PV = 8+2 = 10, sobrevivente would be +2 but general is folego
+        client.post(f"{sheet_path}/vida", data={"csrf": csrf_of(page.text), "value": "4"})
+        sign_in(client, app, player["id"])
+        page = client.get(sheet_path)
+        assert 'data-ability="general:segundo-folego"' in page.text
+        assert 'data-self="1"' in page.text
+        used = client.post(
+            f"{sheet_path}/usar",
+            data={"csrf": csrf_of(page.text), "ability": "general:segundo-folego"},
+            headers={"Accept": "application/json"},
+        )
+        assert used.status_code == 200
+        assert "Segundo Fôlego" in used.json()["summary"]
+        healed = client.get(sheet_path)
+        assert "7/" in healed.text
