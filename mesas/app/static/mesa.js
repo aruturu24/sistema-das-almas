@@ -484,7 +484,7 @@
 
   if (useBtn) {
     useBtn.addEventListener("click", () => {
-      if (!current) return;
+      if (!current || current.dataset.usable !== "1") return;
       window.SdaDialog.close(dialog);
       window.SdaUse?.open(current);
     });
@@ -582,6 +582,7 @@
 
   window.SdaUse = {
     open(button) {
+      if (!button || button.dataset.usable !== "1") return;
       current = button;
       title.textContent = `Usar ${button.dataset.name || ""}`.trim();
       detail.textContent = button.dataset.detail || "";

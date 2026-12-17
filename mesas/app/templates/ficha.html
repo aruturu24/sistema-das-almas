@@ -190,7 +190,7 @@
 
 <section class="mako-window panel">
   <h2>Habilidade geral</h2>
-  <p class="hint">Clique para ver{% if can_roll %} e usar{% endif %}.</p>
+  <p class="hint">Clique para ver{% if can_roll and general.usable %} e usar{% endif %}.</p>
   <ul class="node-list disc-list">
     <li>
       <button type="button" class="disc-open general-open"

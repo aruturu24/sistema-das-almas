@@ -158,6 +158,11 @@ def test_private_public_and_other_table(tmp_path):
         sign_in(client, app, player["id"])
         visible = client.get(sheet_path)
         assert 'name="roll"' in visible.text
+        assert 'data-ability="general:sobrevivente"' in visible.text
+        assert 'data-usable="0"' in visible.text
+        assert 'data-ability="node:corpo/duelista"' in visible.text
+        assert 'data-usable="1"' in visible.text
+        assert 'id="disc-use"' in visible.text
 
         other = make_user(app, "Nox", "nox")
         sign_in(client, app, other["id"])
