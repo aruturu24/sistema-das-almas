@@ -189,7 +189,7 @@ def test_armor_requirements():
 
 def test_rolls():
     corpo = make_sheet(attrs={"FOR": 3, "DES": 4})
-    skill = find_skill("Atletismo")
+    skill = find_skill("Briga")
     out = rolls.roll_check(
         corpo,
         kind="skill",
@@ -200,6 +200,16 @@ def test_rolls():
     )
     assert out["proficiency"] == 1
     assert out["total"] == 14
+    atletismo = rolls.roll_check(
+        corpo,
+        kind="skill",
+        key=find_skill("Atletismo")["id"],
+        attribute="FOR",
+        mode="normal",
+        rng=Seq([10]),
+    )
+    assert atletismo["proficiency"] == 0
+    assert atletismo["total"] == 13
     other = rolls.roll_check(
         corpo,
         kind="skill",
@@ -210,6 +220,39 @@ def test_rolls():
     )
     assert other["proficiency"] == 0
     assert other["total"] == 14
+    ferro = make_sheet(
+        nodes=[find_node("Ofício do Ferro", "corpo")["id"]],
+        attrs={"FOR": 3, "DES": 4},
+    )
+    trained = rolls.roll_check(
+        ferro,
+        kind="skill",
+        key=find_skill("Atletismo")["id"],
+        attribute="FOR",
+        mode="normal",
+        rng=Seq([10]),
+    )
+    assert trained["proficiency"] == 1
+    assert trained["total"] == 14
+    sombra = make_sheet(nodes=[find_node("Sombra", "trilha")["id"]], attrs={"DES": 4})
+    sneak = rolls.roll_check(
+        sombra,
+        kind="skill",
+        key=find_skill("Furtividade")["id"],
+        attribute="DES",
+        mode="normal",
+        rng=Seq([10]),
+    )
+    assert sneak["proficiency"] == 1
+    flip = rolls.roll_check(
+        sombra,
+        kind="skill",
+        key=find_skill("Acrobacia")["id"],
+        attribute="DES",
+        mode="normal",
+        rng=Seq([10]),
+    )
+    assert flip["proficiency"] == 0
     advantage = rolls.roll_check(
         corpo,
         kind="attr",
@@ -240,7 +283,7 @@ def test_rolls():
     )
     assert des["total"] == 13
     summary, detail = rolls.describe("Lia", out)
-    assert "Lia rolou Atletismo" in summary
+    assert "Lia rolou Briga" in summary
     assert "afinidade" not in detail
     assert "= 14" in detail
 
@@ -248,6 +291,7 @@ def test_rolls():
 def test_performance_accepts_either_domain():
     skill = find_skill("Performance")
     assert skill["domains"] == ["voz", "oficio"]
+    assert [item["name"] for item in skill["disciplines"]] == ["Palco", "Artes"]
     palco = make_sheet(nodes=[find_node("Palco", "voz")["id"]], attrs={"CAR": 2})
     result = rolls.roll_check(
         palco,

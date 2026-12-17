@@ -7,7 +7,7 @@ from fastapi.testclient import TestClient
 
 from mesas.app import db, security
 from mesas.app.main import DiscordConfig, create_app
-from mesas.app.rules import NODES
+from mesas.app.rules import NODES, SKILLS
 
 PNG = b64decode(
     "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
@@ -173,6 +173,55 @@ def test_private_public_and_other_table(tmp_path):
 
         sign_in(client, app, outsider["id"])
         assert client.get(sheet_path).status_code == 404
+
+
+def test_skill_roll_uses_covering_root(tmp_path):
+    app = app_factory(tmp_path)
+    with TestClient(app) as client:
+        gm = make_user(app, "Mestre", "gm-skill")
+        player = make_user(app, "Lia", "lia-skill")
+        sign_in(client, app, gm["id"])
+        table = client.post("/mesas", data={"csrf": csrf_of(client.get("/mesas/nova").text), "name": "Arena"})
+        table_path = table.url.path
+        invite = re.search(r"/convite/([A-Za-z0-9_\-]+)", table.text).group(1)
+        sign_in(client, app, player["id"])
+        client.post(f"/convite/{invite}", data={"csrf": csrf_of(client.get(f"/convite/{invite}").text)})
+        editor = client.get(f"{table_path}/fichas/nova")
+        assert "Cobre:" in editor.text
+        made = post_form(
+            client,
+            f"{table_path}/fichas",
+            sheet_fields(csrf_of(editor.text), attr_FOR="3"),
+        )
+        sheet_path = made.url.path
+        sign_in(client, app, gm["id"])
+        client.post(f"{sheet_path}/aprovar", data={"csrf": csrf_of(client.get(sheet_path).text)})
+        sign_in(client, app, player["id"])
+        page = client.get(sheet_path)
+        briga = next(skill for skill in SKILLS if skill["name"].startswith("Briga"))
+        atletismo = next(skill for skill in SKILLS if skill["name"].startswith("Atletismo"))
+        assert "proficiência +1" in page.text
+        assert "sem raiz" in page.text
+        app.state.rng = Seq([10])
+        trained = client.post(
+            f"{sheet_path}/rolar",
+            data={
+                "csrf": csrf_of(page.text),
+                "roll": f"skill:{briga['id']}",
+                "mode": "normal",
+                f"attr_{briga['id']}": "FOR",
+            },
+        )
+        assert "proficiência 1" in trained.text
+        assert "= 14" in trained.text
+        app.state.rng = Seq([10])
+        raw = client.post(
+            f"{sheet_path}/rolar",
+            data={"csrf": csrf_of(client.get(sheet_path).text), "roll": f"skill:{atletismo['id']}", "mode": "normal"},
+        )
+        detail = raw.text.split("Lia rolou Atletismo", 1)[-1]
+        assert "+ proficiência" not in detail.split("</p>", 1)[0]
+        assert "= 13" in raw.text
 
 
 def test_proposal_does_not_change_the_roll(tmp_path):

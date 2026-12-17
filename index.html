@@ -209,7 +209,7 @@
   <div class="glass-panel reveal">
     <h3 style="color: var(--cyan); font-size: 14px; margin-bottom: 16px">Resolução de Testes</h3>
     <p style="color: #b0b0d0; font-size: 14px; line-height: 1.8; margin-bottom: 16px">
-      <strong>Teste:</strong> <span class="glow-cyan">d20 + atributo + proficiência</span> (se o domínio cobrir a ação)
+      <strong>Teste:</strong> <span class="glow-cyan">d20 + atributo + proficiência</span> (se a disciplina cobrir a ação)
       + afinidade (+2 se tiver a Raiz, só fora de combate) vs <strong>CD</strong>.
     </p>
     <div class="table-scroll">
@@ -364,7 +364,7 @@
       </tbody>
     </table>
     </div>
-    <p style="color: #888; font-size: 13px; margin-top: 12px">Fórmula: <code style="color:var(--lime)">1 + ⌊(nível − 1) / 2⌋</code>. Aplica-se a ataques com arma/magia treinada e a testes cobertos por um domínio em que você tenha ao menos a Raiz.</p>
+    <p style="color: #888; font-size: 13px; margin-top: 12px">Fórmula: <code style="color:var(--lime)">1 + ⌊(nível − 1) / 2⌋</code>. Aplica-se a ataques com arma/magia treinada e a testes cobertos por uma disciplina em que você tenha a Raiz.</p>
   </div>
 </section>
 
@@ -373,59 +373,60 @@
 <!-- ═══ PERÍCIAS (LOOKUP) ═══ -->
 <section id="pericias" class="mako-window">
   <h2 class="section-title reveal">Perícias</h2>
-  <p class="section-subtitle reveal">Lookup rápido: o que o mestre pediu → domínio e atributo</p>
+  <p class="section-subtitle reveal">Lookup de outros sistemas: o nome pedido → disciplina que cobre</p>
 
   <div class="glass-panel reveal">
     <p style="color: #b0b0d0; font-size: 14px; line-height: 1.8; margin-bottom: 16px">
+      O sistema não tem lista própria de perícias. Esta tabela só traduz nomes de outras mesas.
+      Cada disciplina declara o que cobre. A proficiência entra quando a ficha tem a <strong>Raiz</strong> de uma disciplina que cobre o pedido.
       <strong class="glow-cyan">Fórmula:</strong>
       <code style="color: var(--lime)">d20 + atributo + proficiência</code>
-      (se tiver a <strong>Raiz</strong> do domínio) +
-      <strong class="glow-magenta">afinidade +2</strong> fora de combate.
+      + <strong class="glow-magenta">afinidade +2</strong> fora de combate.
       O mestre escolhe o atributo pela situação; a tabela sugere o típico.
     </p>
     <div class="table-scroll">
     <table class="attr-table">
       <thead>
-        <tr><th>Quando pedirem…</th><th>Domínio</th><th>Atributo</th><th>Notas</th></tr>
+        <tr><th>Quando pedirem…</th><th>Disciplina</th><th>Atributo</th><th>Domínio</th></tr>
       </thead>
       <tbody>
-        <tr><td>Atletismo, carga, empurrar, forçar porta</td><td>Corpo</td><td>FOR</td><td>Ofício do Ferro: forja/demolição</td></tr>
-        <tr><td>Briga, duelo ritualizado, presença física</td><td>Corpo</td><td>FOR / DES</td><td>Duelista / Presença</td></tr>
-        <tr><td>Acrobacia, equilíbrio, salto preciso</td><td>Trilha</td><td>DES</td><td>Ramo Acrobata</td></tr>
-        <tr><td>Furtividade, esconder-se, mover sem ruído</td><td>Trilha</td><td>DES</td><td>Ramo Sombra</td></tr>
-        <tr><td>Disfarce discreto, sumir na multidão</td><td>Trilha</td><td>DES / CAR</td><td>Sombra / Multidão</td></tr>
-        <tr><td>Viagem, orientação, marcha</td><td>Trilha</td><td>SAB / CON</td><td>Ramo Caminho</td></tr>
-        <tr><td>Tiro, mira, precisão à distância</td><td>Precisão</td><td>DES</td><td>Ramo Atirador</td></tr>
-        <tr><td>Rastrear, ler rastros, caça</td><td>Precisão</td><td>SAB</td><td>Ramo Rastreador</td></tr>
-        <tr><td>Sobrevivência no selvagem, acampar</td><td>Precisão</td><td>SAB</td><td>Rastreador</td></tr>
-        <tr><td>Truques de mão, fechaduras, dispositivos</td><td>Precisão</td><td>DES</td><td>Ramo Truqueiro</td></tr>
-        <tr><td>Sinais, comunicação à distância</td><td>Precisão</td><td>INT / DES</td><td>Ramo Sinaleiro</td></tr>
-        <tr><td>Identificar magia, ritual, conhecimento arcano</td><td>Arcana</td><td>INT</td><td>Erudição / Evocação</td></tr>
-        <tr><td>Invocar, controlar efeito mágico</td><td>Arcana</td><td>INT</td><td>Invocação</td></tr>
-        <tr><td>Ilusão, véu, ocultar magia</td><td>Arcana</td><td>INT</td><td>Véu</td></tr>
-        <tr><td>Bloquear, resistir impacto, vigília</td><td>Guarda</td><td>CON</td><td>Muralha / Vigília</td></tr>
-        <tr><td>Proteger aliado, cobrir posição</td><td>Guarda</td><td>CON / FOR</td><td>Guardião</td></tr>
-        <tr><td>Sustento, resistência a clima/veneno</td><td>Guarda</td><td>CON</td><td>Sustento</td></tr>
-        <tr><td>Santuário, abrigo, zona segura</td><td>Guarda</td><td>CON / SAB</td><td>Santuário</td></tr>
-        <tr><td>Percepção, notar detalhe, ler cena</td><td>Insight</td><td>SAB</td><td>Leitura</td></tr>
-        <tr><td>Investigar, analisar pista, deduzir</td><td>Insight</td><td>INT</td><td>Investigação</td></tr>
-        <tr><td>Armadilhas: achar, armar, desarmar</td><td>Insight</td><td>INT / DES</td><td>Armadilheiro</td></tr>
-        <tr><td>Plano de batalha, coordenar tática</td><td>Insight</td><td>INT</td><td>Estrategista</td></tr>
-        <tr><td>Leverage social, ler intenção</td><td>Insight</td><td>SAB / CAR</td><td>Leitura</td></tr>
-        <tr><td>Intimidar (medo, grito de guerra)</td><td>Voz</td><td>CAR</td><td>Presença de Guerra; físico → Corpo/FOR</td></tr>
-        <tr><td>Persuadir, negociar, oratória</td><td>Voz</td><td>CAR</td><td>Orador</td></tr>
-        <tr><td>Performance, plateia, palco</td><td>Voz ou Ofício</td><td>CAR</td><td>Palco / Artes</td></tr>
-        <tr><td>Cura espiritual, elo, conforto</td><td>Voz</td><td>CAR / SAB</td><td>Elo</td></tr>
-        <tr><td>Arte, escrita, composição</td><td>Ofício</td><td>CAR / INT</td><td>Artes</td></tr>
-        <tr><td>Artesanato fino, costura, precisão manual</td><td>Ofício</td><td>DES / INT</td><td>Artesanato</td></tr>
-        <tr><td>Herbário, remédio, cozinha</td><td>Ofício</td><td>SAB</td><td>Herbário</td></tr>
-        <tr><td>Comércio, barganha, avaliar preço</td><td>Ofício</td><td>CAR / INT</td><td>Comércio</td></tr>
-        <tr><td>Forja pesada, demolição, trabalho bruto</td><td>Corpo</td><td>FOR</td><td>Ofício do Ferro (não Ofício civil)</td></tr>
+        <tr><td>Atletismo, carga, empurrar, forçar porta</td><td>Ofício do Ferro</td><td>FOR</td><td>Corpo</td></tr>
+        <tr><td>Briga, duelo ritualizado, presença física</td><td>Duelista / Berserker / Presença</td><td>FOR / DES</td><td>Corpo</td></tr>
+        <tr><td>Acrobacia, equilíbrio, salto preciso</td><td>Acrobata</td><td>DES</td><td>Trilha</td></tr>
+        <tr><td>Furtividade, esconder-se, mover sem ruído</td><td>Sombra / Multidão</td><td>DES</td><td>Trilha</td></tr>
+        <tr><td>Disfarce discreto, sumir na multidão</td><td>Sombra / Multidão</td><td>DES / CAR</td><td>Trilha</td></tr>
+        <tr><td>Viagem, orientação, marcha</td><td>Caminho</td><td>SAB / CON</td><td>Trilha</td></tr>
+        <tr><td>Tiro, mira, precisão à distância</td><td>Atirador / Truqueiro</td><td>DES</td><td>Precisão</td></tr>
+        <tr><td>Rastrear, ler rastros, caça</td><td>Rastreador</td><td>SAB</td><td>Precisão</td></tr>
+        <tr><td>Sobrevivência no selvagem, acampar</td><td>Rastreador</td><td>SAB</td><td>Precisão</td></tr>
+        <tr><td>Truques de mão, fechaduras, dispositivos</td><td>Multidão / Caminho</td><td>DES</td><td>Trilha</td></tr>
+        <tr><td>Sinais, comunicação à distância</td><td>Sinaleiro</td><td>INT / DES</td><td>Precisão</td></tr>
+        <tr><td>Identificar magia, ritual, conhecimento arcano</td><td>Erudição</td><td>INT</td><td>Arcana</td></tr>
+        <tr><td>Invocar, controlar efeito mágico</td><td>Invocação / Evocação</td><td>INT</td><td>Arcana</td></tr>
+        <tr><td>Ilusão, véu, ocultar magia</td><td>Véu</td><td>INT</td><td>Arcana</td></tr>
+        <tr><td>Bloquear, resistir impacto, vigília</td><td>Muralha / Sustento</td><td>CON</td><td>Guarda</td></tr>
+        <tr><td>Proteger aliado, cobrir posição</td><td>Guardião</td><td>CON / FOR</td><td>Guarda</td></tr>
+        <tr><td>Sustento, resistência a clima/veneno</td><td>Sustento</td><td>CON</td><td>Guarda</td></tr>
+        <tr><td>Santuário, abrigo, zona segura</td><td>Santuário</td><td>CON / SAB</td><td>Guarda</td></tr>
+        <tr><td>Percepção, notar detalhe, ler cena</td><td>Leitura / Sinaleiro</td><td>SAB</td><td>Insight / Precisão</td></tr>
+        <tr><td>Investigar, analisar pista, deduzir</td><td>Investigação</td><td>INT</td><td>Insight</td></tr>
+        <tr><td>Armadilhas: achar, armar, desarmar</td><td>Armadilheiro / Caminho</td><td>INT / DES</td><td>Insight / Trilha</td></tr>
+        <tr><td>Plano de batalha, coordenar tática</td><td>Estrategista</td><td>INT</td><td>Insight</td></tr>
+        <tr><td>Leverage social, ler intenção</td><td>Leitura / Estrategista</td><td>SAB / CAR</td><td>Insight</td></tr>
+        <tr><td>Intimidar (medo, grito de guerra)</td><td>Presença de Guerra / Presença</td><td>CAR / FOR</td><td>Voz / Corpo</td></tr>
+        <tr><td>Persuadir, negociar, oratória</td><td>Orador</td><td>CAR</td><td>Voz</td></tr>
+        <tr><td>Performance, plateia, palco</td><td>Palco / Artes</td><td>CAR</td><td>Voz / Ofício</td></tr>
+        <tr><td>Cura espiritual, elo, conforto</td><td>Elo</td><td>CAR / SAB</td><td>Voz</td></tr>
+        <tr><td>Arte, escrita, composição</td><td>Artes</td><td>CAR / INT</td><td>Ofício</td></tr>
+        <tr><td>Artesanato fino, costura, precisão manual</td><td>Artesanato</td><td>DES / INT</td><td>Ofício</td></tr>
+        <tr><td>Herbário, remédio, cozinha</td><td>Herbário</td><td>SAB</td><td>Ofício</td></tr>
+        <tr><td>Comércio, barganha, avaliar preço</td><td>Comércio</td><td>CAR / INT</td><td>Ofício</td></tr>
+        <tr><td>Forja pesada, demolição, trabalho bruto</td><td>Ofício do Ferro</td><td>FOR</td><td>Corpo</td></tr>
       </tbody>
     </table>
     </div>
     <p style="color: #888; font-size: 13px; margin-top: 12px">
-      Sem a Raiz do domínio, role só <strong>d20 + atributo</strong>. Detalhes e nós estão em Disciplinas.
+      Sem a Raiz de uma disciplina que cubra o pedido, role só <strong>d20 + atributo</strong>.
     </p>
   </div>
 </section>
@@ -435,7 +436,7 @@
 <!-- ═══ DISCIPLINES ═══ -->
 <section id="disciplinas" class="mako-window">
   <h2 class="section-title reveal">Os 8 Domínios · Perícias Vivas</h2>
-  <p class="section-subtitle reveal">Substituem as perícias de mesa: combate, ofício, arte, estudo, viagem e palavra — não só agressão</p>
+  <p class="section-subtitle reveal">Cada disciplina diz quais nomes de outras mesas ela cobre. Combate, ofício, arte, estudo, viagem e palavra pesam igual.</p>
   <p class="section-subtitle reveal" style="margin-top:-8px; max-width:720px; margin-left:auto; margin-right:auto">
     Um domínio por tela. Clique num perk para abrir o modal com efeito e descrição.
     <strong class="glow-cyan">Pré-requisito:</strong> Raiz + nó anterior no caminho — o <strong>REQ</strong> de cada nó lista o superior (ex.: REQ Lâmina · DES 5).
@@ -461,6 +462,7 @@
       <div class="skill-tree-visual">
         <div class="tree-branch" style="--accent-color: #ff6b6b">
           <h4 class="branch-name">Duelista <span class="branch-pillar">Combate</span></h4>
+          <p class="branch-covers" data-covers="Briga, duelo ritualizado, presença física">Cobre: Briga</p>
           <div class="tree-row">
             <div class="skill-node" onclick="toggleNode(this)">
               <div class="node-icon" aria-hidden="true">⚔️</div>
@@ -604,6 +606,7 @@
         </div>
         <div class="tree-branch" style="--accent-color: #ff6b6b">
           <h4 class="branch-name">Berserker <span class="branch-pillar">Combate</span></h4>
+          <p class="branch-covers" data-covers="Briga, duelo ritualizado, presença física">Cobre: Briga</p>
           <div class="tree-row">
             <div class="skill-node" onclick="toggleNode(this)">
               <div class="node-icon" aria-hidden="true">💀</div>
@@ -691,6 +694,7 @@
         </div>
         <div class="tree-branch" style="--accent-color: #ff6b6b">
           <h4 class="branch-name">Ofício do Ferro <span class="branch-pillar">Mundo</span></h4>
+          <p class="branch-covers" data-covers="Atletismo, carga, empurrar, forçar porta|Forja pesada, demolição, trabalho bruto">Cobre: Atletismo · Forja pesada</p>
           <div class="tree-row">
             <div class="skill-node" onclick="toggleNode(this)">
               <div class="node-icon" aria-hidden="true">🔨</div>
@@ -766,6 +770,7 @@
         </div>
         <div class="tree-branch" style="--accent-color: #ff6b6b">
           <h4 class="branch-name">Presença <span class="branch-pillar">Almas</span></h4>
+          <p class="branch-covers" data-covers="Briga, duelo ritualizado, presença física|Intimidar (medo, grito de guerra)">Cobre: Briga · Intimidar</p>
           <div class="tree-row">
             <div class="skill-node" onclick="toggleNode(this)">
               <div class="node-icon" aria-hidden="true">😤</div>
@@ -859,6 +864,7 @@
       <div class="skill-tree-visual">
         <div class="tree-branch" style="--accent-color: #51cf66">
           <h4 class="branch-name">Atirador <span class="branch-pillar">Combate</span></h4>
+          <p class="branch-covers" data-covers="Tiro, mira, precisão à distância">Cobre: Tiro</p>
           <div class="tree-row">
             <div class="skill-node" onclick="toggleNode(this)">
               <div class="node-icon" aria-hidden="true">🔭</div>
@@ -946,6 +952,7 @@
         </div>
         <div class="tree-branch" style="--accent-color: #51cf66">
           <h4 class="branch-name">Truqueiro <span class="branch-pillar">Combate</span></h4>
+          <p class="branch-covers" data-covers="Tiro, mira, precisão à distância">Cobre: Tiro</p>
           <div class="tree-row">
             <div class="skill-node" onclick="toggleNode(this)">
               <div class="node-icon" aria-hidden="true">🃏</div>
@@ -1021,6 +1028,7 @@
         </div>
         <div class="tree-branch" style="--accent-color: #51cf66">
           <h4 class="branch-name">Rastreador <span class="branch-pillar">Mundo</span></h4>
+          <p class="branch-covers" data-covers="Rastrear, ler rastros, caça|Sobrevivência no selvagem, acampar">Cobre: Rastrear · Sobrevivência</p>
           <div class="tree-row">
             <div class="skill-node" onclick="toggleNode(this)">
               <div class="node-icon" aria-hidden="true">🐾</div>
@@ -1096,6 +1104,7 @@
         </div>
         <div class="tree-branch" style="--accent-color: #51cf66">
           <h4 class="branch-name">Sinaleiro <span class="branch-pillar">Almas</span></h4>
+          <p class="branch-covers" data-covers="Sinais, comunicação à distância|Percepção, notar detalhe, ler cena">Cobre: Sinais · Percepção</p>
           <div class="tree-row">
             <div class="skill-node" onclick="toggleNode(this)">
               <div class="node-icon" aria-hidden="true">📡</div>
@@ -1189,6 +1198,7 @@
       <div class="skill-tree-visual">
         <div class="tree-branch" style="--accent-color: #748ffc">
           <h4 class="branch-name">Evocação <span class="branch-pillar">Combate</span></h4>
+          <p class="branch-covers" data-covers="Invocar, controlar efeito mágico">Cobre: Invocar</p>
           <div class="tree-row">
             <div class="skill-node" onclick="toggleNode(this)">
               <div class="node-icon" aria-hidden="true">🔮</div>
@@ -1369,6 +1379,7 @@
         </div>
         <div class="tree-branch" style="--accent-color: #da77f2">
           <h4 class="branch-name">Invocação <span class="branch-pillar">Combate</span></h4>
+          <p class="branch-covers" data-covers="Invocar, controlar efeito mágico">Cobre: Invocar</p>
           <div class="tree-row">
             <div class="skill-node" onclick="toggleNode(this)">
               <div class="node-icon" aria-hidden="true">👻</div>
@@ -1444,6 +1455,7 @@
         </div>
         <div class="tree-branch" style="--accent-color: #74c0fc">
           <h4 class="branch-name">Erudição <span class="branch-pillar">Mundo</span></h4>
+          <p class="branch-covers" data-covers="Identificar magia, ritual, conhecimento arcano">Cobre: Identificar magia</p>
           <div class="tree-row">
             <div class="skill-node" onclick="toggleNode(this)">
               <div class="node-icon" aria-hidden="true">📜</div>
@@ -1519,6 +1531,7 @@
         </div>
         <div class="tree-branch" style="--accent-color: #da77f2">
           <h4 class="branch-name">Véu <span class="branch-pillar">Almas</span></h4>
+          <p class="branch-covers" data-covers="Ilusão, véu, ocultar magia">Cobre: Ilusão</p>
           <div class="tree-row">
             <div class="skill-node" onclick="toggleNode(this)">
               <div class="node-icon" aria-hidden="true">💫</div>
@@ -1613,6 +1626,7 @@
       <div class="skill-tree-visual">
         <div class="tree-branch" style="--accent-color: #ff922b">
           <h4 class="branch-name">Muralha <span class="branch-pillar">Combate</span></h4>
+          <p class="branch-covers" data-covers="Bloquear, resistir impacto, vigília">Cobre: Bloquear</p>
           <div class="tree-row">
             <div class="skill-node" onclick="toggleNode(this)">
               <div class="node-icon" aria-hidden="true">🧱</div>
@@ -1700,6 +1714,7 @@
         </div>
         <div class="tree-branch" style="--accent-color: #ff922b">
           <h4 class="branch-name">Guardião <span class="branch-pillar">Combate</span></h4>
+          <p class="branch-covers" data-covers="Proteger aliado, cobrir posição">Cobre: Proteger aliado</p>
           <div class="tree-row">
             <div class="skill-node" onclick="toggleNode(this)">
               <div class="node-icon" aria-hidden="true">⚔️</div>
@@ -1775,6 +1790,7 @@
         </div>
         <div class="tree-branch" style="--accent-color: #ff922b">
           <h4 class="branch-name">Sustento <span class="branch-pillar">Mundo</span></h4>
+          <p class="branch-covers" data-covers="Bloquear, resistir impacto, vigília|Sustento, resistência a clima/veneno">Cobre: Bloquear · Sustento</p>
           <div class="tree-row">
             <div class="skill-node" onclick="toggleNode(this)">
               <div class="node-icon" aria-hidden="true">🏕️</div>
@@ -1862,6 +1878,7 @@
         </div>
         <div class="tree-branch" style="--accent-color: #ff922b">
           <h4 class="branch-name">Santuário <span class="branch-pillar">Almas</span></h4>
+          <p class="branch-covers" data-covers="Santuário, abrigo, zona segura">Cobre: Santuário</p>
           <div class="tree-row">
             <div class="skill-node" onclick="toggleNode(this)">
               <div class="node-icon" aria-hidden="true">🕊️</div>
@@ -1955,6 +1972,7 @@
       <div class="skill-tree-visual">
         <div class="tree-branch" style="--accent-color: #f06595">
           <h4 class="branch-name">Sombra <span class="branch-pillar">Combate</span></h4>
+          <p class="branch-covers" data-covers="Furtividade, esconder-se, mover sem ruído|Disfarce discreto, sumir na multidão">Cobre: Furtividade · Disfarce</p>
           <div class="tree-row">
             <div class="skill-node" onclick="toggleNode(this)">
               <div class="node-icon" aria-hidden="true">🌑</div>
@@ -2030,6 +2048,7 @@
         </div>
         <div class="tree-branch" style="--accent-color: #f06595">
           <h4 class="branch-name">Acrobata <span class="branch-pillar">Combate</span></h4>
+          <p class="branch-covers" data-covers="Acrobacia, equilíbrio, salto preciso">Cobre: Acrobacia</p>
           <div class="tree-row">
             <div class="skill-node" onclick="toggleNode(this)">
               <div class="node-icon" aria-hidden="true">🤸</div>
@@ -2117,6 +2136,7 @@
         </div>
         <div class="tree-branch" style="--accent-color: #f06595">
           <h4 class="branch-name">Caminho <span class="branch-pillar">Mundo</span></h4>
+          <p class="branch-covers" data-covers="Viagem, orientação, marcha|Truques de mão, fechaduras, dispositivos|Armadilhas: achar, armar, desarmar">Cobre: Viagem · Truques de mão · Armadilhas</p>
           <div class="tree-row">
             <div class="skill-node" onclick="toggleNode(this)">
               <div class="node-icon" aria-hidden="true">🧭</div>
@@ -2192,6 +2212,7 @@
         </div>
         <div class="tree-branch" style="--accent-color: #f06595">
           <h4 class="branch-name">Multidão <span class="branch-pillar">Almas</span></h4>
+          <p class="branch-covers" data-covers="Furtividade, esconder-se, mover sem ruído|Disfarce discreto, sumir na multidão|Truques de mão, fechaduras, dispositivos">Cobre: Furtividade · Disfarce · Truques de mão</p>
           <div class="tree-row">
             <div class="skill-node" onclick="toggleNode(this)">
               <div class="node-icon" aria-hidden="true">👥</div>
@@ -2286,6 +2307,7 @@
       <div class="skill-tree-visual">
         <div class="tree-branch" style="--accent-color: #ffd43b">
           <h4 class="branch-name">Estrategista <span class="branch-pillar">Combate</span></h4>
+          <p class="branch-covers" data-covers="Plano de batalha, coordenar tática|Leverage social, ler intenção">Cobre: Plano de batalha · Leverage social</p>
           <div class="tree-row">
             <div class="skill-node" onclick="toggleNode(this)">
               <div class="node-icon" aria-hidden="true">♟️</div>
@@ -2385,6 +2407,7 @@
         </div>
         <div class="tree-branch" style="--accent-color: #ffd43b">
           <h4 class="branch-name">Armadilheiro <span class="branch-pillar">Combate</span></h4>
+          <p class="branch-covers" data-covers="Armadilhas: achar, armar, desarmar">Cobre: Armadilhas</p>
           <div class="tree-row">
             <div class="skill-node" onclick="toggleNode(this)">
               <div class="node-icon" aria-hidden="true">🪤</div>
@@ -2472,6 +2495,7 @@
         </div>
         <div class="tree-branch" style="--accent-color: #ffd43b">
           <h4 class="branch-name">Investigação <span class="branch-pillar">Mundo</span></h4>
+          <p class="branch-covers" data-covers="Investigar, analisar pista, deduzir">Cobre: Investigar</p>
           <div class="tree-row">
             <div class="skill-node" onclick="toggleNode(this)">
               <div class="node-icon" aria-hidden="true">🕵️</div>
@@ -2547,6 +2571,7 @@
         </div>
         <div class="tree-branch" style="--accent-color: #ffd43b">
           <h4 class="branch-name">Leitura <span class="branch-pillar">Almas</span></h4>
+          <p class="branch-covers" data-covers="Percepção, notar detalhe, ler cena|Leverage social, ler intenção">Cobre: Percepção · Leverage social</p>
           <div class="tree-row">
             <div class="skill-node" onclick="toggleNode(this)">
               <div class="node-icon" aria-hidden="true">🏛️</div>
@@ -2640,6 +2665,7 @@
       <div class="skill-tree-visual">
         <div class="tree-branch" style="--accent-color: #9b59b6">
           <h4 class="branch-name">Presença de Guerra <span class="branch-pillar">Combate</span></h4>
+          <p class="branch-covers" data-covers="Intimidar (medo, grito de guerra)">Cobre: Intimidar</p>
           <div class="tree-row">
             <div class="skill-node" onclick="toggleNode(this)">
               <div class="node-icon" aria-hidden="true">😠</div>
@@ -2727,6 +2753,7 @@
         </div>
         <div class="tree-branch" style="--accent-color: #9b59b6">
           <h4 class="branch-name">Orador <span class="branch-pillar">Almas</span></h4>
+          <p class="branch-covers" data-covers="Persuadir, negociar, oratória">Cobre: Persuadir</p>
           <div class="tree-row">
             <div class="skill-node" onclick="toggleNode(this)">
               <div class="node-icon" aria-hidden="true">🎤</div>
@@ -2802,6 +2829,7 @@
         </div>
         <div class="tree-branch" style="--accent-color: #9b59b6">
           <h4 class="branch-name">Palco <span class="branch-pillar">Mundo</span></h4>
+          <p class="branch-covers" data-covers="Performance, plateia, palco">Cobre: Performance</p>
           <div class="tree-row">
             <div class="skill-node" onclick="toggleNode(this)">
               <div class="node-icon" aria-hidden="true">🎭</div>
@@ -2877,6 +2905,7 @@
         </div>
         <div class="tree-branch" style="--accent-color: #9b59b6">
           <h4 class="branch-name">Elo <span class="branch-pillar">Almas</span></h4>
+          <p class="branch-covers" data-covers="Cura espiritual, elo, conforto">Cobre: Cura espiritual</p>
           <div class="tree-row">
             <div class="skill-node" onclick="toggleNode(this)">
               <div class="node-icon" aria-hidden="true">🕊️</div>
@@ -2975,7 +3004,7 @@
         <span class="pillar-tag pillar-almas">Almas</span>
         <span class="pillar-tag pillar-combate">Combate</span>
       </div>
-      <p class="discipline-desc">Perícias de vida civil: arte, artesanato, herbário/cozinha e comércio. Quase nada aqui é feito para matar — é para viver, criar e negociar.</p>
+      <p class="discipline-desc">Caminhos de vida civil: arte, artesanato, herbário/cozinha e comércio. Quase nada aqui é feito para matar — é para viver, criar e negociar.</p>
       <div class="discipline-attrs">
         <span class="attr-tag attr-des">DES</span>
         <span class="attr-tag attr-int">INT</span>
@@ -2985,6 +3014,7 @@
       <div class="skill-tree-visual">
         <div class="tree-branch" style="--accent-color: #f06595">
           <h4 class="branch-name">Artes <span class="branch-pillar">Almas</span></h4>
+          <p class="branch-covers" data-covers="Arte, escrita, composição|Performance, plateia, palco">Cobre: Arte · Performance</p>
           <div class="tree-row">
             <div class="skill-node" onclick="toggleNode(this)">
               <div class="node-icon" aria-hidden="true">🎨</div>
@@ -3072,6 +3102,7 @@
         </div>
         <div class="tree-branch" style="--accent-color: #c4a35a">
           <h4 class="branch-name">Artesanato <span class="branch-pillar">Mundo</span></h4>
+          <p class="branch-covers" data-covers="Artesanato fino, costura, precisão manual">Cobre: Artesanato</p>
           <div class="tree-row">
             <div class="skill-node" onclick="toggleNode(this)">
               <div class="node-icon" aria-hidden="true">🪵</div>
@@ -3147,6 +3178,7 @@
         </div>
         <div class="tree-branch" style="--accent-color: #51cf66">
           <h4 class="branch-name">Herbário <span class="branch-pillar">Mundo</span></h4>
+          <p class="branch-covers" data-covers="Herbário, remédio, cozinha">Cobre: Herbário</p>
           <div class="tree-row">
             <div class="skill-node" onclick="toggleNode(this)">
               <div class="node-icon" aria-hidden="true">🌿</div>
@@ -3234,6 +3266,7 @@
         </div>
         <div class="tree-branch" style="--accent-color: #ffd43b">
           <h4 class="branch-name">Comércio <span class="branch-pillar">Almas</span></h4>
+          <p class="branch-covers" data-covers="Comércio, barganha, avaliar preço">Cobre: Comércio</p>
           <div class="tree-row">
             <div class="skill-node" onclick="toggleNode(this)">
               <div class="node-icon" aria-hidden="true">💰</div>

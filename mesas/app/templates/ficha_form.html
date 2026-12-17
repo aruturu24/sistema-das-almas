@@ -119,6 +119,9 @@
         {% for branch in domain.branches %}
         <section class="tree-branch" style="--accent-color: {{ domain.accent or '#38c8e8' }}">
           <h3 class="branch-name">{{ branch.name }}{% if branch.pillar %} <span>{{ branch.pillar }}</span>{% endif %}</h3>
+          {% if branch.covers %}
+          <p class="hint branch-covers">Cobre: {{ branch.covers|join(' · ') }}</p>
+          {% endif %}
           <div class="skill-tree">
             {% for node in branch.trees %}
             {{ perk_tree(node, domain, selected, locked) }}

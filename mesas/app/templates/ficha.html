@@ -297,7 +297,7 @@
       <li>
         <div>
           <strong>{{ skill.name }}</strong>
-          <span class="hint">{{ skill.note }}{% if skill.has_root %} · proficiência +{{ skill.proficiency }}{% else %} · sem disciplina{% endif %}</span>
+          <span class="hint">{{ skill.note }}{% if skill.has_root %} · proficiência +{{ skill.proficiency }}{% else %} · sem raiz{% endif %}</span>
         </div>
         {% if skill.attributes|length > 1 %}
         <select class="mako-input" name="attr_{{ skill.id }}">
@@ -334,7 +334,7 @@
       <li>
         <div>
           <strong>{{ skill.name }}</strong>
-          <span class="hint">{{ skill.note }}{% if skill.has_root %} · proficiência +{{ skill.proficiency }}{% else %} · sem disciplina{% endif %}</span>
+          <span class="hint">{{ skill.note }}{% if skill.has_root %} · proficiência +{{ skill.proficiency }}{% else %} · sem raiz{% endif %}</span>
         </div>
         {% if skill.attributes|length > 1 %}
         <select class="mako-input" name="attr_{{ skill.id }}">

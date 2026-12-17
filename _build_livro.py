@@ -301,10 +301,18 @@ def parse_domains(disc: str, descs: dict[str, str]) -> list[dict]:
             bpillar = strip_tags(bpillar_m.group(1)) if bpillar_m else ""
             if bpillar and btitle.endswith(bpillar):
                 btitle = btitle[: -len(bpillar)].strip()
+            covers_m = re.search(r'class="branch-covers"[^>]*>(.*?)</p>', bm.group(1), re.S | re.I)
+            covers = strip_tags(covers_m.group(1)) if covers_m else ""
             tree = _branch_tree_from_html(bm.group(1), descs)
             nodes = _flatten_nodes(tree) if tree else []
             branches.append(
-                {"name": btitle, "pillar": bpillar, "tree": tree, "nodes": nodes}
+                {
+                    "name": btitle,
+                    "pillar": bpillar,
+                    "covers": covers,
+                    "tree": tree,
+                    "nodes": nodes,
+                }
             )
         domains.append(
             {
@@ -334,7 +342,7 @@ def build_domains_md(domains: list[dict]) -> str:
     parts.append(
         """# CAPÍTULO 3: OS 8 DOMÍNIOS · PERÍCIAS VIVAS
 
-Os domínios substituem as perícias tradicionais de mesa: combate, ofício, arte, estudo, viagem e palavra — não só agressão.
+Os domínios substituem as perícias tradicionais de mesa: combate, ofício, arte, estudo, viagem e palavra — não só agressão. Cada disciplina declara quais nomes de outras mesas ela cobre.
 
 **Pré-requisito:** Raiz + nó anterior no caminho. O **REQ** de cada nó lista o superior (ex.: `REQ Lâmina · DES 5`) e, se houver, atributos.
 **Forks** são caminhos paralelos: pegar um não impede pegar outro depois — basta seguir a ordem de cada linha (cada nó custa **1 PD**).
@@ -355,6 +363,8 @@ Cada domínio abaixo lista seus ramos (caminhos). O primeiro nó de cada ramo é
             if b["pillar"]:
                 title = f"{title} ({b['pillar']})"
             parts.append(f"\n### {title}\n")
+            if b.get("covers"):
+                parts.append(f"\n{b['covers']}\n")
             if b.get("tree"):
                 parts.append(
                     '\n<div class="skill-tree-print">\n'
@@ -694,9 +704,9 @@ Todo nível: **+1 atributo** e **+1 ponto de disciplina (PD)**.
 
 # CAPÍTULO 7: PERÍCIAS
 
-Lookup rápido: o que o mestre pediu → domínio e atributo.
+O sistema não tem lista própria de perícias. Esta tabela só traduz nomes de outras mesas para a disciplina que cobre o pedido.
 
-**Fórmula:** `d20 + atributo + proficiência` (se tiver a **Raiz** do domínio) + **afinidade +2** fora de combate. O mestre escolhe o atributo pela situação; a tabela sugere o típico.
+**Fórmula:** `d20 + atributo + proficiência` (se tiver a **Raiz** de uma disciplina que cobre o pedido) + **afinidade +2** fora de combate. O mestre escolhe o atributo pela situação; a tabela sugere o típico.
 
 """
     )
@@ -713,7 +723,7 @@ O miolo que a mesa precisa para jogar sem improvisar.
 
 ## Resolução de Testes
 
-**Teste:** d20 + atributo + proficiência (se o domínio cobrir a ação) + afinidade (+2 se tiver a Raiz, só fora de combate) vs **CD**.
+**Teste:** d20 + atributo + proficiência (se a disciplina cobrir a ação) + afinidade (+2 se tiver a Raiz, só fora de combate) vs **CD**.
 
 """
     )
@@ -1005,7 +1015,7 @@ Após a cena 2: 1 descanso curto. Anote o que atrapalhou a mesa e ajuste.
 | **Grid** | Quadrado do tabuleiro; movimento = **3 + ⌊DES/2⌋** grid por turno. |
 | **PD** | Ponto de Disciplina — 1 por nível (após o 1º) para comprar nó ou nova Raiz. |
 | **PM** | Pontos de Magia — INT × 3. |
-| **Proficiência** | Bônus por nível: `1 + ⌊(nível − 1) / 2⌋` (+1 no nv1–2 … +10 no nv19–20), em ataques e testes com Raiz. |
+| **Proficiência** | Bônus por nível: `1 + ⌊(nível − 1) / 2⌋` (+1 no nv1–2 … +10 no nv19–20), em ataques e em testes cobertos pela Raiz da disciplina. |
 | **PV** | Pontos de Vida. A 0 PV o personagem cai; tem 1 rodada para receber cura ou morre. |
 | **Raiz** | Primeiro nó de um ramo; concede afinidade e acesso à árvore. |
 | **Reservada** | Ação não gasta no fim do turno, usada só para efeitos como Muralha. |

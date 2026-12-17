@@ -803,7 +803,7 @@ Ações: +1/nível até nv7; depois +1 em 9, 12 e 16 (teto 10). PM não cresce c
 <h1 class="chapter-title"><span class="chap-label">CAPÍTULO 3</span>OS 8 DOMÍNIOS · PERÍCIAS VIVAS</h1>
 <img class="ornament" src="file:///C:/Users/arthur.gabryel/Projetos/sistema-das-almas/livro-do-jogador/images/ornamento-capitulo.png" alt=""/>
 
-<p>Os domínios substituem as perícias tradicionais de mesa: combate, ofício, arte, estudo, viagem e palavra — não só agressão.</p>
+<p>Os domínios substituem as perícias tradicionais de mesa: combate, ofício, arte, estudo, viagem e palavra — não só agressão. Cada disciplina declara quais nomes de outras mesas ela cobre.</p>
 <p><strong>Pré-requisito:</strong> Raiz + nó anterior no caminho. O <strong>REQ</strong> de cada nó lista o superior (ex.: <code>REQ Lâmina · DES 5</code>) e, se houver, atributos.<br>
 <strong>Forks</strong> são caminhos paralelos: pegar um não impede pegar outro depois — basta seguir a ordem de cada linha (cada nó custa <strong>1 PD</strong>).</p>
 <p>Cada domínio abaixo lista seus ramos (caminhos). O primeiro nó de cada ramo é a <strong>Raiz</strong>. A árvore mostra forks como ramos irmãos.</p>
@@ -811,7 +811,8 @@ Ações: +1/nível até nv7; depois +1 em 9, 12 e 16 (teto 10). PM não cresce c
 <p><strong>Pilares:</strong> Combate, Mundo, Almas</p>
 <p><strong>Atributos:</strong> FOR, DES</p>
 <p>Maestria do corpo: luta, esforço, ofício pesado e presença. O ramo Ofício do Ferro é trabalho físico (forja/demolição) — para arte, costura, cozinha e comércio use o domínio Ofício.</p>
-<h3>⚔️ Duelista (Combate)</h3>
+<h3>Duelista (Combate)</h3>
+<p>Cobre: Briga</p>
 <div class="skill-tree-print">
 <div class="stp-node stp-root"><div class="stp-name">Duelista</div><div class="stp-meta">1 ação</div><div class="stp-detail">Ataque corpo a corpo +1 acerto. Fora: +2 em duelos ritualizados.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Lâmina</div><div class="stp-meta">REQ Duelista · DES 4</div><div class="stp-detail">Fork ágil: crítico em 19–20.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Lâmina Rápida</div><div class="stp-meta">2 ações · REQ Lâmina · DES 5</div><div class="stp-detail">2 ataques por 2 ações.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Corte Perfeito</div><div class="stp-meta">2 ações · REQ Lâmina Rápida · DES 6</div><div class="stp-detail">Ignora 50% da CA.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Mestre da Lâmina</div><div class="stp-meta">REQ Corte Perfeito · DES 7</div><div class="stp-detail">Combo não quebra em crítico.</div></div></div></div></div></div></div></div></div><div class="stp-branch"><div class="stp-node"><div class="stp-name">Impacto</div><div class="stp-meta">REQ Duelista · FOR 4</div><div class="stp-detail">Fork bruto: acertos empurram 1 grid.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Golpe Quebrador</div><div class="stp-meta">2 ações · REQ Impacto · FOR 5</div><div class="stp-detail">Ataque +1d8; quebra objeto leve.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Devastação</div><div class="stp-meta">3 ações · REQ Golpe Quebrador · FOR 7</div><div class="stp-detail">Crítico: metade do dano em 1 grid ao redor.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Quebra-Tudo</div><div class="stp-meta">3 ações · REQ Devastação · FOR 8</div><div class="stp-detail">Ignora armadura; dano ×2 vs estruturas.</div></div></div></div></div></div></div></div></div><div class="stp-branch"><div class="stp-node"><div class="stp-name">Marcial</div><div class="stp-meta">REQ Duelista · FOR 3 DES 3</div><div class="stp-detail">Fork desarmado: 1d6+FOR como arma leve.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Combo Marcial</div><div class="stp-meta">2 ações · REQ Marcial · DES 5</div><div class="stp-detail">3 golpes −1 acerto cada.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Fluxo</div><div class="stp-meta">1 ação · REQ Combo Marcial · DES 6</div><div class="stp-detail">Após acerto desarmado: move 1 grid sem AO.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Punho Ascendente</div><div class="stp-meta">2 ações · REQ Fluxo · FOR 6 DES 6</div><div class="stp-detail">Desarmado: crítico em 19–20; +1d6.</div></div></div></div></div></div></div></div></div></div>
 </div>
@@ -829,7 +830,8 @@ Ações: +1/nível até nv7; depois +1 em 9, 12 e 16 (teto 10). PM não cresce c
 <p><strong>Combo Marcial.</strong> Sequência de três golpes desarmados com −1 de acerto em cada um: volume de ataques em troca de precisão — combina com crítico ampliado do ramo Marcial.</p>
 <p><strong>Fluxo.</strong> Após acertar desarmado, você desliza 1 grid sem provocar ataque de oportunidade (AO). AO é a resposta que inimigos fazem quando você sai do alcance corpo a corpo sem desengajar.</p>
 <p><strong>Punho Ascendente.</strong> Ápice do caminho desarmado: críticos mais fáceis (19–20) e +1d6 de dano — o corpo vira arma completa.</p>
-<h3>💀 Berserker (Combate)</h3>
+<h3>Berserker (Combate)</h3>
+<p>Cobre: Briga</p>
 <div class="skill-tree-print">
 <div class="stp-node stp-root"><div class="stp-name">Berserker</div><div class="stp-meta">1 ação</div><div class="stp-detail">Gaste 2 PV: +1d6 no dano de 1 ataque.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Fúria</div><div class="stp-meta">1 ação · REQ Berserker · FOR 4</div><div class="stp-detail">+2 dano, −1 CA por 3 rodadas.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Golpe Sacrificial</div><div class="stp-meta">2 ações · REQ Fúria · FOR 5</div><div class="stp-detail">Gaste 5 PV: crítico automático.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Ira Inquebrável</div><div class="stp-meta">3 ações · REQ Golpe Sacrificial · FOR 8</div><div class="stp-detail">A 0 PV em fúria: age 1 rodada antes de cair.</div></div></div></div></div></div></div><div class="stp-branch"><div class="stp-node"><div class="stp-name">Sede</div><div class="stp-meta">Passivo · REQ Berserker · FOR 4</div><div class="stp-detail">Em fúria: +2 PV ao derrotar inimigo.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Frenesi</div><div class="stp-meta">2 ações · REQ Sede · FOR 6</div><div class="stp-detail">Em fúria: sem AO; +1 ataque se <50% PV.</div></div></div></div></div><div class="stp-branch"><div class="stp-node"><div class="stp-name">Ímpeto</div><div class="stp-meta">Passivo · REQ Berserker · CON 3</div><div class="stp-detail">Em fúria: +2 movimento.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Investida Sangrenta</div><div class="stp-meta">2 ações · REQ Ímpeto · FOR 5 CON 3</div><div class="stp-detail">Em fúria: move + ataca sem AO.</div></div></div></div></div></div>
 </div>
@@ -842,7 +844,8 @@ Ações: +1/nível até nv7; depois +1 em 9, 12 e 16 (teto 10). PM não cresce c
 <p><strong>Frenesi.</strong> Em Fúria você não provoca AO ao se mover, e abaixo de 50% dos PV ganha +1 ataque. Empurra o estilo “quanto mais ferido, mais perigoso”.</p>
 <p><strong>Ímpeto.</strong> Em Fúria, seu movimento aumenta em +2 grid por turno (somado à fórmula 3 + ⌊DES/2⌋): você fecha distância e persegue alvos em fuga com bem mais facilidade.</p>
 <p><strong>Investida Sangrenta.</strong> Em Fúria, mover e atacar na mesma ativação sem sofrer AO — investida clássica de berserker atravessando a linha inimiga.</p>
-<h3>🔨 Ofício do Ferro (Mundo)</h3>
+<h3>Ofício do Ferro (Mundo)</h3>
+<p>Cobre: Atletismo · Forja pesada</p>
 <div class="skill-tree-print">
 <div class="stp-node stp-root"><div class="stp-name">Ofício do Ferro</div><div class="stp-meta">Passivo</div><div class="stp-detail">+2 FOR romper/carregar/forjar. Repara 1 arma/descanso.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Ferreiro</div><div class="stp-meta">2 ações · REQ Ofício do Ferro · FOR 4</div><div class="stp-detail">Aprimora item +1 dano ou +1 CA até descanso longo.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Kit de Campo</div><div class="stp-meta">1 ação · REQ Ferreiro · FOR 5 INT 2</div><div class="stp-detail">Cria 1 ferramenta improvisada na cena.</div></div></div></div></div><div class="stp-branch"><div class="stp-node"><div class="stp-name">Atleta</div><div class="stp-meta">1 ação · REQ Ofício do Ferro · FOR 4</div><div class="stp-detail">Vantagem escala/nado/salto; salto 2 grid em combate.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Carga</div><div class="stp-meta">Passivo · REQ Atleta · FOR 5</div><div class="stp-detail">Carga ×2; carrega aliado inconsciente sem penalidade.</div></div></div></div></div><div class="stp-branch"><div class="stp-node"><div class="stp-name">Demolidor</div><div class="stp-meta">1 ação · REQ Ofício do Ferro · FOR 5</div><div class="stp-detail">Dano ×2 vs objetos; portas CD −4.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Quebra-Montanha</div><div class="stp-meta">3 ações · REQ Demolidor · FOR 8</div><div class="stp-detail">Ignora bônus de armadura num ataque.</div></div></div></div></div></div>
 </div>
@@ -854,7 +857,8 @@ Ações: +1/nível até nv7; depois +1 em 9, 12 e 16 (teto 10). PM não cresce c
 <p><strong>Carga.</strong> Capacidade de carga dobrada e pode carregar aliado inconsciente sem penalidade de movimento — essencial para resgates sob fogo.</p>
 <p><strong>Demolidor.</strong> Especialista em objetos: dano dobrado contra coisas inanimadas e portas ficam bem mais fáceis (CD −4). Abre caminho quando a chave não existe.</p>
 <p><strong>Quebra-Montanha.</strong> Um ataque que ignora o bônus de armadura do alvo (não a CA base inteira, só o que a armadura adiciona): fura placas e cotas com força pura.</p>
-<h3>😤 Presença (Almas)</h3>
+<h3>Presença (Almas)</h3>
+<p>Cobre: Briga · Intimidar</p>
 <div class="skill-tree-print">
 <div class="stp-node stp-root"><div class="stp-name">Presença</div><div class="stp-meta">1 ação</div><div class="stp-detail">FOR ou CAR: Hesitante. Fora: intimida sem violência.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Aterrorizar</div><div class="stp-meta">2 ações · REQ Presença · FOR 4</div><div class="stp-detail">Amedrontado 1 rodada (TDD SAB).</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Terror Físico</div><div class="stp-meta">3 ações · REQ Aterrorizar · FOR 6</div><div class="stp-detail">Inimigos a 2 grid Hesitantes (TDD SAB).</div></div></div></div></div><div class="stp-branch"><div class="stp-node"><div class="stp-name">Escudo Humano</div><div class="stp-meta">1 ação · REQ Presença · FOR 5</div><div class="stp-detail">Recebe o próximo dano no lugar de aliado/NPC adjacente.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Protetor</div><div class="stp-meta">Passivo · REQ Escudo Humano · FOR 6</div><div class="stp-detail">Enquanto proteger: +1 CA.</div></div></div></div></div><div class="stp-branch"><div class="stp-node"><div class="stp-name">Respeito</div><div class="stp-meta">Passivo · REQ Presença · FOR 5</div><div class="stp-detail">Soldados/guardas começam Neutros se exibir arma.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Campeão</div><div class="stp-meta">Passivo · REQ Respeito · FOR 6 CAR 2</div><div class="stp-detail">+2 CAR vs autoridades militares.</div></div></div></div></div></div>
 </div>
@@ -870,7 +874,8 @@ Ações: +1/nível até nv7; depois +1 em 9, 12 e 16 (teto 10). PM não cresce c
 <p><strong>Pilares:</strong> Combate, Mundo, Almas</p>
 <p><strong>Atributos:</strong> DES, SAB</p>
 <p>Distância e detalhe. Atirador tem três estilos de tiro; Truqueiro, Rastreador e Sinaleiro são caminhos próprios.</p>
-<h3>🔭 Atirador (Combate)</h3>
+<h3>Atirador (Combate)</h3>
+<p>Cobre: Tiro</p>
 <div class="skill-tree-print">
 <div class="stp-node stp-root"><div class="stp-name">Atirador</div><div class="stp-meta">1 ação</div><div class="stp-detail">Mira: +2 acerto no próximo ataque à distância do turno.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Certeiro</div><div class="stp-meta">2 ações · REQ Atirador · DES 5</div><div class="stp-detail">Fork precisão: ignora 3 CA no próximo tiro.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Ponto Cego</div><div class="stp-meta">3 ações · REQ Certeiro · DES 7</div><div class="stp-detail">Vs alvo que não vê você: crítico automático.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Longo Alcance</div><div class="stp-meta">3 ações · REQ Ponto Cego · DES 8</div><div class="stp-detail">Dobra alcance; +1d8 / 6 grid além de 6.</div></div></div></div></div></div></div><div class="stp-branch"><div class="stp-node"><div class="stp-name">Rajada</div><div class="stp-meta">2 ações · REQ Atirador · DES 4</div><div class="stp-detail">Fork velocidade: 2 ataques −2 acerto cada.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Saraivada</div><div class="stp-meta">4 ações · REQ Rajada · DES 6</div><div class="stp-detail">1 ataque vs cada inimigo em cone 3 grid.</div></div></div></div></div><div class="stp-branch"><div class="stp-node"><div class="stp-name">Perfurante</div><div class="stp-meta">2 ações · REQ Atirador · DES 6</div><div class="stp-detail">Fork penetração: atravessa; atrás sofre metade.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Rompedor</div><div class="stp-meta">2 ações · REQ Perfurante · DES 7</div><div class="stp-detail">Ignora cobertura parcial; +1d6 vs armadura pesada.</div></div></div></div></div></div>
 </div>
@@ -883,7 +888,8 @@ Ações: +1/nível até nv7; depois +1 em 9, 12 e 16 (teto 10). PM não cresce c
 <p><strong>Saraivada.</strong> Varre um cone de 3 grid: um ataque contra cada inimigo na área. Ideal para grupos apertados na frente; cuidado para não incluir aliados no cone.</p>
 <p><strong>Perfurante.</strong> Fork: caminho paralelo na árvore. Pegar este nó não impede comprar os outros forks da mesma raiz depois — basta seguir a ordem de cada linha e gastar 1 PD por nó. Estilo penetração: o projétil atravessa o alvo e quem estiver alinhado atrás sofre metade do dano.</p>
 <p><strong>Rompedor.</strong> Tiro feito para furar abrigo: ignora cobertura parcial e causa +1d6 contra armadura pesada. Cobertura parcial = meio corpo atrás de muro/caixa; cobertura total ainda bloqueia sem outros truques (como Ricochete).</p>
-<h3>🃏 Truqueiro (Combate)</h3>
+<h3>Truqueiro (Combate)</h3>
+<p>Cobre: Tiro</p>
 <div class="skill-tree-print">
 <div class="stp-node stp-root"><div class="stp-name">Truqueiro</div><div class="stp-meta">1 ação</div><div class="stp-detail">Especialidades de projétil — forks abaixo; pode aprofundar mais de um.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Fumaça</div><div class="stp-meta">2 ações · REQ Truqueiro · SAB 4</div><div class="stp-detail">Nuvem 2 grid, 2 rodadas — ou cobre fuga 1 cena.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Nuvem Tóxica</div><div class="stp-meta">2 ações · REQ Fumaça · SAB 5</div><div class="stp-detail">Fumaça também Envenena (TDD CON).</div></div></div></div></div><div class="stp-branch"><div class="stp-node"><div class="stp-name">Veneno</div><div class="stp-meta">1 ação · REQ Truqueiro · SAB 4</div><div class="stp-detail">+1d4 veneno; Envenenado 3 rodadas (TDD CON).</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Neurotoxina</div><div class="stp-meta">2 ações · REQ Veneno · SAB 6</div><div class="stp-detail">Paralisado 1 rodada (TDD CON −2).</div></div></div></div></div><div class="stp-branch"><div class="stp-node"><div class="stp-name">Ricochete</div><div class="stp-meta">2 ações · REQ Truqueiro · DES 5</div><div class="stp-detail">Ignora cobertura total via superfície.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Ricochete Duplo</div><div class="stp-meta">3 ações · REQ Ricochete · DES 7</div><div class="stp-detail">1 projétil atinge 2 alvos.</div></div></div></div></div></div>
 </div>
@@ -895,7 +901,8 @@ Ações: +1/nível até nv7; depois +1 em 9, 12 e 16 (teto 10). PM não cresce c
 <p><strong>Neurotoxina.</strong> Veneno avançado: deixa Paralisado 1 rodada se falhar TDD CON com −2. Paralisado = sem ações/movimento; ataques corpo a corpo contra o alvo acertam e são críticos.</p>
 <p><strong>Ricochete.</strong> Fork: caminho paralelo na árvore. Pegar este nó não impede comprar os outros forks da mesma raiz depois — basta seguir a ordem de cada linha e gastar 1 PD por nó. O projétil rebate em superfície para ignorar cobertura total — atira no ângulo que o mestre aceitar (parede, escudo, pedra). Sem linha reta, mas com geometria.</p>
 <p><strong>Ricochete Duplo.</strong> Um único projétil atinge dois alvos via ricochete — o mestre define o segundo alvo válido na geometria da cena.</p>
-<h3>🐾 Rastreador (Mundo)</h3>
+<h3>Rastreador (Mundo)</h3>
+<p>Cobre: Rastrear · Sobrevivência</p>
 <div class="skill-tree-print">
 <div class="stp-node stp-root"><div class="stp-name">Rastreador</div><div class="stp-meta">1 ação</div><div class="stp-detail">Trilhas +2 SAB. Combate: Marca (+2 acerto, sabe posição).</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Caça</div><div class="stp-meta">Passivo · REQ Rastreador · SAB 3</div><div class="stp-detail">Grupo se alimenta no selvagem sem teste diário.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Presa Marcada</div><div class="stp-meta">1 ação · REQ Caça · SAB 5</div><div class="stp-detail">Mantém 2 Marcas simultâneas.</div></div></div></div></div><div class="stp-branch"><div class="stp-node"><div class="stp-name">Cartógrafo</div><div class="stp-meta">1 ação · REQ Rastreador · SAB 4</div><div class="stp-detail">Mapeia região; grupo não se perde na cena.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Rota Segura</div><div class="stp-meta">Passivo · REQ Cartógrafo · SAB 6</div><div class="stp-detail">Viagem: ignora 1 encontro aleatório/dia (mestre).</div></div></div></div></div><div class="stp-branch"><div class="stp-node"><div class="stp-name">Acampamento</div><div class="stp-meta">2 ações · REQ Rastreador · SAB 5</div><div class="stp-detail">Descanso sem surpresa; +1 PV recuperado.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Sentidos do Predador</div><div class="stp-meta">Passivo · REQ Acampamento · SAB 7</div><div class="stp-detail">Marcados não se escondem; +2 iniciativa.</div></div></div></div></div></div>
 </div>
@@ -907,7 +914,8 @@ Ações: +1/nível até nv7; depois +1 em 9, 12 e 16 (teto 10). PM não cresce c
 <p><strong>Rota Segura.</strong> Em viagem, ignora 1 encontro aleatório por dia (mestre escolhe qual). Narrativa de “achamos um atalho / rastros evitados”.</p>
 <p><strong>Acampamento.</strong> Descanso sem surpresa e +1 PV recuperado: você organiza guarda e sítio seguro. Menos emboscadas noturnas.</p>
 <p><strong>Sentidos do Predador.</strong> Marcados não conseguem se esconder de você e você ganha +2 de iniciativa — o predador age primeiro contra a presa.</p>
-<h3>📡 Sinaleiro (Almas)</h3>
+<h3>Sinaleiro (Almas)</h3>
+<p>Cobre: Sinais · Percepção</p>
 <div class="skill-tree-print">
 <div class="stp-node stp-root"><div class="stp-name">Sinaleiro</div><div class="stp-meta">1 ação</div><div class="stp-detail">Mensagem silenciosa a aliado em visão (12 grid).</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Leitura à Distância</div><div class="stp-meta">1 ação · REQ Sinaleiro · SAB 5</div><div class="stp-detail">Revela humor/intenção/detalhe de alvo distante.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Olho do Horizonte</div><div class="stp-meta">2 ações · REQ Leitura à Distância · SAB 7</div><div class="stp-detail">1×/cena: mestre responde 1 pergunta sobre local distante.</div></div></div></div></div><div class="stp-branch"><div class="stp-node"><div class="stp-name">Chamado</div><div class="stp-meta">2 ações · REQ Sinaleiro · SAB 6</div><div class="stp-detail">Sinal a 1 km. Combate: aliado move 1 grid fora do turno.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Alarme</div><div class="stp-meta">2 ações · REQ Chamado · SAB 5</div><div class="stp-detail">Marca zona 4 grid: você sabe se alguém entra.</div></div></div></div></div><div class="stp-branch"><div class="stp-node"><div class="stp-name">Espelho de Sinais</div><div class="stp-meta">Passivo · REQ Sinaleiro · SAB 4 CAR 2</div><div class="stp-detail">Aliados a 6 grid compartilham 1 info livre/turno.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Rede Tática</div><div class="stp-meta">3 ações · REQ Espelho de Sinais · SAB 7</div><div class="stp-detail">Ordem: 2 aliados movem 1 grid fora do turno.</div></div></div></div></div></div>
 </div>
@@ -923,28 +931,30 @@ Ações: +1/nível até nv7; depois +1 em 9, 12 e 16 (teto 10). PM não cresce c
 <p><strong>Pilares:</strong> Combate, Mundo, Almas</p>
 <p><strong>Atributos:</strong> INT, SAB</p>
 <p>Trama mágica. Evocação tem três forks elementais (Fogo, Relâmpago, Gelo) — você pode investir em mais de um. Também Invocação, Erudição e Véu.</p>
-<h3>🔮 Evocação (Combate)</h3>
+<h3>Evocação (Combate)</h3>
+<p>Cobre: Invocar</p>
 <div class="skill-tree-print">
 <div class="stp-node stp-root"><div class="stp-name">Evocação</div><div class="stp-meta">1 ação + 1 PM</div><div class="stp-detail">Magia elemental básica 1d6+INT. Fora: acende/aquece/apaga área pequena. Elementos abaixo são forks: pode aprofundar mais de um, na ordem de cada linha.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Chama</div><div class="stp-meta">REQ Evocação</div><div class="stp-detail">Fork Fogo: magias até cone 3 / raio 4–6 grid; queima.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Projétil Ígneo</div><div class="stp-meta">1 ação + 1 PM · REQ Chama · INT 3</div><div class="stp-detail">1d10+INT, alvo único.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Explosão</div><div class="stp-meta">2 ações + 2 PM · REQ Projétil Ígneo · INT 4</div><div class="stp-detail">2d8 em cone 3 grid (fogo).</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Inferno</div><div class="stp-meta">3 ações + 3 PM · REQ Explosão · INT 6</div><div class="stp-detail">3d8 raio 4 grid; ignora resistência a fogo.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Meteoro Ígneo</div><div class="stp-meta">4 ações + 4 PM · REQ Inferno · INT 8</div><div class="stp-detail">4d10 raio 6 grid (fogo).</div></div></div></div></div></div></div></div></div></div></div><div class="stp-branch"><div class="stp-node"><div class="stp-name">Raio</div><div class="stp-meta">REQ Evocação</div><div class="stp-detail">Fork Relâmpago: linhas 6–10 grid e Atordoado.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Faísca</div><div class="stp-meta">1 ação + 1 PM · REQ Raio · INT 3</div><div class="stp-detail">1d8+INT; se crítico, Atordoado 1 turno.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Tempestade</div><div class="stp-meta">2 ações + 2 PM · REQ Faísca · INT 4</div><div class="stp-detail">2d6 em linha 6 grid.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Destruição</div><div class="stp-meta">3 ações + 3 PM · REQ Tempestade · INT 6</div><div class="stp-detail">3d8 em linha 6 grid; Atordoado (TDD CON).</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Tempestade Primordial</div><div class="stp-meta">4 ações + 4 PM · REQ Destruição · INT 8</div><div class="stp-detail">4d8 linha 10 grid; Atordoado (TDD CON −2).</div></div></div></div></div></div></div></div></div></div></div><div class="stp-branch"><div class="stp-node"><div class="stp-name">Gelo</div><div class="stp-meta">REQ Evocação</div><div class="stp-detail">Fork Gelo: −1/−2 grid de movimento, raio 3–4 grid e prisão.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Lâmina de Gelo</div><div class="stp-meta">1 ação + 1 PM · REQ Gelo · INT 3</div><div class="stp-detail">1d8+INT; alvo −1 grid de movimento.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Prisão Glacial</div><div class="stp-meta">2 ações + 3 PM · REQ Lâmina de Gelo · INT 5</div><div class="stp-detail">Prende alvo (TDD CON). Fora: sela passagem 1 cena.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Nevasca</div><div class="stp-meta">3 ações + 2 PM · REQ Prisão Glacial · INT 6</div><div class="stp-detail">2d6 raio 3 grid; terreno difícil 2 rodadas.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Era Glacial</div><div class="stp-meta">4 ações + 4 PM · REQ Nevasca · INT 8</div><div class="stp-detail">Raio 4 grid: inimigos −2 grid de movimento; 3d8 gelo (TDD CON pela metade).</div></div></div></div></div></div></div></div></div></div></div></div>
 </div>
 
 <p><strong>Evocação.</strong> Magia elemental básica (1d6+INT). Fora de combate serve para acender, aquecer ou apagar uma área pequena. Os elementos abaixo (Fogo, Relâmpago, Gelo) são forks: você pode aprofundar mais de um, desde que respeite a ordem de cada linha e gaste PD.</p>
-<p><strong>Chama.</strong> Fork: caminho paralelo na árvore. Pegar este nó não impede comprar os outros forks da mesma raiz depois — basta seguir a ordem de cada linha e gastar 1 PD por nó. Especialização em fogo. A linha sobe de Projétil Ígneo (alvo único, 1d10+INT) para Explosão (cone 3 grid, 2d8), Inferno (raio 4 grid, 3d8; ignora resistência a fogo) e Meteoro Ígneo (raio 6 grid, 4d10). Área e queima — controle de espaço pelo calor.</p>
+<p><strong>Chama.</strong> Fork: caminho paralelo na árvore. Pegar este nó não impede comprar os outros forks da mesma raiz depois — basta seguir a ordem de cada linha e gastar 1 PD por nó. Especialização em fogo: área e queima — controle de espaço pelo calor.</p>
 <p><strong>Projétil Ígneo.</strong> Feitiço de fogo focado: 1d10+INT em um alvo. Mais dano que a Evocação básica, sem área — precisão flamejante.</p>
 <p><strong>Explosão.</strong> Cone de fogo 3 grid (2d8): queima um setor à frente. Bom contra formações; aliados no cone também sofrem se estiverem na área.</p>
 <p><strong>Inferno.</strong> Área ampla (raio 4 grid, 3d8) que ignora resistência a fogo. Finisher elemental caro em espaço e PM — limpa salas.</p>
-<p><strong>Meteoro Ígneo.</strong> Impacto devastador (4d10 em raio 6 grid). Magia de artilharia: prepare posição e avise o grupo antes de soltar.</p>
-<p><strong>Raio.</strong> Fork: caminho paralelo na árvore. Pegar este nó não impede comprar os outros forks da mesma raiz depois — basta seguir a ordem de cada linha e gastar 1 PD por nó. Especialização em relâmpago. A linha sobe de Faísca (alvo único, 1d8+INT; crítico Atordoa 1 turno) para Tempestade (linha 6 grid, 2d6), Destruição (linha 6 grid, 3d8 + Atordoado TDD CON) e Tempestade Primordial (linha 10 grid, 4d8 + Atordoado TDD CON −2).</p>
+<p><strong>Meteoro Ígneo.</strong> Impacto devastador (4d10 em 6 grid). Magia de artilharia: prepare posição e avise o grupo antes de soltar.</p>
+<p><strong>Raio.</strong> Fork: caminho paralelo na árvore. Pegar este nó não impede comprar os outros forks da mesma raiz depois — basta seguir a ordem de cada linha e gastar 1 PD por nó. Especialização em relâmpago: ataques em linha e atordoamento.</p>
 <p><strong>Faísca.</strong> Relâmpago pontual (1d8+INT); em crítico, Atordoado 1 turno. Atordoado = perde o próximo turno e não usa reações.</p>
 <p><strong>Tempestade.</strong> Linha de 6 grid com 2d6: corta corredores e fileiras. Posicione o ângulo para pegar vários inimigos alinhados.</p>
-<p><strong>Destruição.</strong> Linha de 6 grid reforçada (3d8) e Atordoado (TDD CON). Controle + dano no caminho do raio.</p>
+<p><strong>Destruição.</strong> Linha reforçada (3d8) e Atordoado (TDD CON). Controle + dano no caminho do raio.</p>
 <p><strong>Tempestade Primordial.</strong> Ápice do relâmpago: linha 10 grid, 4d8, Atordoado com TDD CON −2. Magia de campo de batalha inteiro.</p>
-<p><strong>Gelo.</strong> Fork: caminho paralelo na árvore. Pegar este nó não impede comprar os outros forks da mesma raiz depois — basta seguir a ordem de cada linha e gastar 1 PD por nó. Especialização em gelo. A linha sobe de Lâmina de Gelo (1d8+INT; alvo −1 grid de movimento) e Prisão Glacial (prende, TDD CON; fora sela passagem 1 cena) para Nevasca (raio 3 grid, 2d6; terreno difícil 2 rodadas) e Era Glacial (raio 4 grid; inimigos −2 grid de movimento; 3d8 gelo, TDD CON pela metade).</p>
+<p><strong>Gelo.</strong> Fork: caminho paralelo na árvore. Pegar este nó não impede comprar os outros forks da mesma raiz depois — basta seguir a ordem de cada linha e gastar 1 PD por nó. Especialização em gelo: lentidão, controle de movimento e prisão.</p>
 <p><strong>Lâmina de Gelo.</strong> Corte gelado (1d8+INT) que reduz 1 grid do movimento do alvo — dano com freio de perseguição.</p>
 <p><strong>Prisão Glacial.</strong> Prende o alvo (TDD CON). Fora de combate, sela uma passagem por 1 cena (porta, corredor, fresta) com gelo.</p>
-<p><strong>Nevasca.</strong> Raio 3 grid (2d6) vira terreno difícil por 2 rodadas: inimigos gastam mais movimento para atravessar o frio.</p>
-<p><strong>Era Glacial.</strong> Raio 4 grid: inimigos com −2 grid de movimento e 3d8 de gelo (TDD CON pela metade). Domina o tabuleiro pelo frio.</p>
-<h3>👻 Invocação (Combate)</h3>
+<p><strong>Nevasca.</strong> Área 3 grid (2d6) vira terreno difícil por 2 rodadas: inimigos gastam mais movimento para atravessar o frio.</p>
+<p><strong>Era Glacial.</strong> Campo de 4 grid: inimigos com −2 grid de movimento e 3d8 de gelo (TDD CON pela metade). Domina o tabuleiro pelo frio.</p>
+<h3>Invocação (Combate)</h3>
+<p>Cobre: Invocar</p>
 <div class="skill-tree-print">
 <div class="stp-node stp-root"><div class="stp-name">Invocação</div><div class="stp-meta">2 ações + 2 PM</div><div class="stp-detail">Familiar frágil (CA 12, PV 8, 1d4). Age no seu turno.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Espírito Guardião</div><div class="stp-meta">1 ação + 1 PM · REQ Invocação · INT 4</div><div class="stp-detail">Familiar: +2 CA a você se adjacente.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Sacrifício</div><div class="stp-meta">Quando atacado · REQ Espírito Guardião · INT 5</div><div class="stp-detail">Familiar absorve 1 ataque e some.</div></div></div></div></div><div class="stp-branch"><div class="stp-node"><div class="stp-name">Espírito Predador</div><div class="stp-meta">1 ação + 1 PM · REQ Invocação · INT 4</div><div class="stp-detail">Familiar: ataque 1d8+INT.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Duo</div><div class="stp-meta">3 ações + 3 PM · REQ Espírito Predador · INT 6</div><div class="stp-detail">2 familiares da mesma especialidade.</div></div></div></div></div><div class="stp-branch"><div class="stp-node"><div class="stp-name">Espírito Mensageiro</div><div class="stp-meta">1 ação + 1 PM · REQ Invocação · INT 3 SAB 3</div><div class="stp-detail">Leva mensagem 1 dia de viagem.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Avatar</div><div class="stp-meta">5 ações + 5 PM · REQ Espírito Mensageiro · INT 8</div><div class="stp-detail">1×/dia: invocação grande 3 rodadas (PV 30, 2d8+INT).</div></div></div></div></div></div>
 </div>
@@ -956,7 +966,8 @@ Ações: +1/nível até nv7; depois +1 em 9, 12 e 16 (teto 10). PM não cresce c
 <p><strong>Duo.</strong> Mantém 2 familiares da mesma especialidade. Dobra a presença da Invocação.</p>
 <p><strong>Espírito Mensageiro.</strong> Leva mensagem por 1 dia de viagem. Correio arcano lento, mas confiável.</p>
 <p><strong>Avatar.</strong> 1× por dia: invocação grande por 3 rodadas (PV 30, 2d8+INT). Tanque/temporário de emergência.</p>
-<h3>📜 Erudição (Mundo)</h3>
+<h3>Erudição (Mundo)</h3>
+<p>Cobre: Identificar magia</p>
 <div class="skill-tree-print">
 <div class="stp-node stp-root"><div class="stp-name">Erudição</div><div class="stp-meta">1 ação + 1 PM</div><div class="stp-detail">Identifica magia/item (INT). Combate: escudo +2 CA 1 turno.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Alquimia</div><div class="stp-meta">2 ações + 1 PM · REQ Erudição · INT 4</div><div class="stp-detail">1 poção/descanso (cura 1d6, ácido ou fumaça).</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Catalisador</div><div class="stp-meta">Passivo · REQ Alquimia · INT 6</div><div class="stp-detail">Poções curam +1d6 ou dobram duração.</div></div></div></div></div><div class="stp-branch"><div class="stp-node"><div class="stp-name">Dissipar</div><div class="stp-meta">2 ações + 2 PM · REQ Erudição · INT 5</div><div class="stp-detail">Cancela efeito mágico (INT vs potência).</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Zona Anti-Magia</div><div class="stp-meta">4 ações + 4 PM · REQ Dissipar · INT 7</div><div class="stp-detail">Raio 3 grid: sem magia 3 rodadas.</div></div></div></div></div><div class="stp-branch"><div class="stp-node"><div class="stp-name">Ritual</div><div class="stp-meta">3 ações + 2 PM · REQ Erudição · INT 6</div><div class="stp-detail">10 min: luz, selar, mensagem a aliado.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Reflexão</div><div class="stp-meta">Quando alvo de magia · 3 PM · REQ Ritual · INT 6</div><div class="stp-detail">Reflete magia com metade do efeito.</div></div></div></div></div></div>
 </div>
@@ -968,7 +979,8 @@ Ações: +1/nível até nv7; depois +1 em 9, 12 e 16 (teto 10). PM não cresce c
 <p><strong>Zona Anti-Magia.</strong> Raio 3 grid sem magia por 3 rodadas. Apaga o campo de batalha mágico — inimigo e aliado.</p>
 <p><strong>Ritual.</strong> 10 min: luz, selar ou mensagem a aliado. Magia utilitária lenta, barata em risco.</p>
 <p><strong>Reflexão.</strong> Quando você é alvo de magia, gaste 3 PM para refletir magia com metade do efeito. Não gasta ações — usa sua 1 resposta da rodada. Devolve parte do feitiço à origem.</p>
-<h3>💫 Véu (Almas)</h3>
+<h3>Véu (Almas)</h3>
+<p>Cobre: Ilusão</p>
 <div class="skill-tree-print">
 <div class="stp-node stp-root"><div class="stp-name">Véu</div><div class="stp-meta">1 ação + 1 PM</div><div class="stp-detail">Enfeitiçado (TDD SAB) — ou ilusão menor 10 min.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Sugestão</div><div class="stp-meta">2 ações + 2 PM · REQ Véu · INT 4</div><div class="stp-detail">Ordem simples (TDD SAB −2) / persuasão mágica 1 cena.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Dominar</div><div class="stp-meta">4 ações + 4 PM · REQ Sugestão · INT 8</div><div class="stp-detail">Controle 1 rodada (TDD SAB −4). Fora: 1 ordem curta.</div></div></div></div></div><div class="stp-branch"><div class="stp-node"><div class="stp-name">Ilusão Maior</div><div class="stp-meta">2 ações + 2 PM · REQ Véu · INT 5</div><div class="stp-detail">Ilusão interativa (TDD INT).</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Miragem</div><div class="stp-meta">3 ações + 3 PM · REQ Ilusão Maior · INT 7</div><div class="stp-detail">3 cópias: 2 em 3 ataques erram você.</div></div></div></div></div><div class="stp-branch"><div class="stp-node"><div class="stp-name">Inspirar</div><div class="stp-meta">1 ação + 1 PM · REQ Véu · INT 3</div><div class="stp-detail">Aliado +1d4 no próximo teste.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Aura Arcana</div><div class="stp-meta">2 ações + 2 PM · REQ Inspirar · INT 5</div><div class="stp-detail">Aliados a 2 grid: +1 em testes mágicos 1 cena.</div></div></div></div></div></div>
 </div>
@@ -984,7 +996,8 @@ Ações: +1/nível até nv7; depois +1 em 9, 12 e 16 (teto 10). PM não cresce c
 <p><strong>Pilares:</strong> Combate, Mundo, Almas</p>
 <p><strong>Atributos:</strong> CON, SAB, FOR</p>
 <p>Proteger e sustentar. Muralha, Guardião, Sustento e Santuário — cada ramo aprofunda um estilo; forks dentro deles podem ser combinados se você seguir a ordem.</p>
-<h3>🧱 Muralha (Combate)</h3>
+<h3>Muralha (Combate)</h3>
+<p>Cobre: Bloquear</p>
 <div class="skill-tree-print">
 <div class="stp-node stp-root"><div class="stp-name">Muralha</div><div class="stp-meta">Passivo</div><div class="stp-detail">Ação reservada × 1,5 = bônus de CA (arred. baixo).</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Bloqueio</div><div class="stp-meta">Quando atacado · REQ Muralha · CON 4</div><div class="stp-detail">−1d8+CON dano de 1 ataque.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Bloqueio Perfeito</div><div class="stp-meta">Quando atacado · 2 PM · REQ Bloqueio · CON 6</div><div class="stp-detail">Anula 1 ataque (1×/rodada).</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Fortaleza</div><div class="stp-meta">Passivo · REQ Bloqueio Perfeito · CON 8</div><div class="stp-detail">Ação reservada × 2; imune empurrão/queda.</div></div></div></div></div></div></div><div class="stp-branch"><div class="stp-node"><div class="stp-name">Interceptar</div><div class="stp-meta">Quando aliado é atacado · REQ Muralha · CON 3</div><div class="stp-detail">Recebe ataque de aliado adjacente.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Último Bastião</div><div class="stp-meta">2 ações · REQ Interceptar · CON 7</div><div class="stp-detail">Intercepta a até 2 grid.</div></div></div></div></div><div class="stp-branch"><div class="stp-node"><div class="stp-name">Postura</div><div class="stp-meta">1 ação · REQ Muralha · CON 4</div><div class="stp-detail">+2 CA; inimigos adjacentes −2 vs outros.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Inabalável</div><div class="stp-meta">Passivo · REQ Postura · CON 6</div><div class="stp-detail">Enquanto em Postura: imune a Empurrão.</div></div></div></div></div></div>
 </div>
@@ -997,7 +1010,8 @@ Ações: +1/nível até nv7; depois +1 em 9, 12 e 16 (teto 10). PM não cresce c
 <p><strong>Último Bastião.</strong> Intercepta ataques destinados a aliados a até 2 grid (não só adjacentes). Amplia o alcance do sacrifício protetor.</p>
 <p><strong>Postura.</strong> Postura defensiva: +2 CA, e inimigos adjacentes têm −2 para acertar outros alvos. Você vira o “ímã” da linha de frente.</p>
 <p><strong>Inabalável.</strong> Enquanto estiver em Postura, empurrões não funcionam em você. Âncora no grid.</p>
-<h3>⚔️ Guardião (Combate)</h3>
+<h3>Guardião (Combate)</h3>
+<p>Cobre: Proteger aliado</p>
 <div class="skill-tree-print">
 <div class="stp-node stp-root"><div class="stp-name">Guardião</div><div class="stp-meta">1 ação</div><div class="stp-detail">Aura 1 grid: aliados +1 CA.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Provocar</div><div class="stp-meta">1 ação · REQ Guardião · CON 3 CAR 2</div><div class="stp-detail">Alvo deve atacá-lo ou fica Hesitante (TDD SAB).</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Desafio</div><div class="stp-meta">2 ações · REQ Provocar · CON 5 CAR 3</div><div class="stp-detail">Até 3 alvos; falha = Amedrontado 1 rodada.</div></div></div></div></div><div class="stp-branch"><div class="stp-node"><div class="stp-name">Aura Expandida</div><div class="stp-meta">2 ações · REQ Guardião · SAB 4</div><div class="stp-detail">Aura 2 grid: +1 CA e +1 resistências.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Égide</div><div class="stp-meta">4 ações · REQ Aura Expandida · SAB 8</div><div class="stp-detail">Aura: imune Amedrontado/Enfeitiçado.</div></div></div></div></div><div class="stp-branch"><div class="stp-node"><div class="stp-name">Linha</div><div class="stp-meta">2 ações · REQ Guardião · CON 6</div><div class="stp-detail">Inimigos não atravessam você nem aliados adjacentes.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Muralha Viva</div><div class="stp-meta">Passivo · REQ Linha · CON 7</div><div class="stp-detail">Linha + aliados adjacentes +1 CA.</div></div></div></div></div></div>
 </div>
@@ -1009,7 +1023,8 @@ Ações: +1/nível até nv7; depois +1 em 9, 12 e 16 (teto 10). PM não cresce c
 <p><strong>Égide.</strong> Sua aura torna aliados imunes a Amedrontado e Enfeitiçado. Moral inquebrável no bolsão defensivo.</p>
 <p><strong>Linha.</strong> Inimigos não atravessam você nem aliados adjacentes — bloqueio de passagem no grid, como uma muralha viva.</p>
 <p><strong>Muralha Viva.</strong> Combina Linha com +1 CA para aliados adjacentes. Formação de escudos personificada.</p>
-<h3>🏕️ Sustento (Mundo)</h3>
+<h3>Sustento (Mundo)</h3>
+<p>Cobre: Bloquear · Sustento</p>
 <div class="skill-tree-print">
 <div class="stp-node stp-root"><div class="stp-name">Sustento</div><div class="stp-meta">1 ação</div><div class="stp-detail">Cura 1d4+CON. Combate: só em si 1×/rodada.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Vigília</div><div class="stp-meta">Passivo · REQ Sustento · CON 4</div><div class="stp-detail">Vigia e recupera ações; +2 percepção em guarda.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Sentinela</div><div class="stp-meta">Passivo · REQ Vigília · CON 5 SAB 3</div><div class="stp-detail">Grupo não é surpreendido se você vigiar.</div></div></div></div></div><div class="stp-branch"><div class="stp-node"><div class="stp-name">Toque</div><div class="stp-meta">2 ações · REQ Sustento · SAB 3</div><div class="stp-detail">Cura aliado 1d6+SAB; estabiliza feridos.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Cura em Massa</div><div class="stp-meta">3 ações · REQ Toque · SAB 5</div><div class="stp-detail">1d6+SAB em aliados a 2 grid.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Renascimento</div><div class="stp-meta">5 ações · REQ Cura em Massa · SAB 8</div><div class="stp-detail">Aliado a 0 PV → 50% PV (1×/dia).</div></div></div></div></div></div></div><div class="stp-branch"><div class="stp-node"><div class="stp-name">Metabolismo</div><div class="stp-meta">Passivo · REQ Sustento · CON 6</div><div class="stp-detail">PV = CON no início do turno; imune veneno mundano.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Pele de Pedra</div><div class="stp-meta">2 ações · REQ Metabolismo · CON 5</div><div class="stp-detail">−3 dano físico 3 rodadas — ou resistência a clima 1 cena.</div></div></div></div></div></div>
 </div>
@@ -1022,7 +1037,8 @@ Ações: +1/nível até nv7; depois +1 em 9, 12 e 16 (teto 10). PM não cresce c
 <p><strong>Renascimento.</strong> 1× por dia: aliado a 0 PV volta com 50% dos PV. O “segundo fôlego” dramático do ramo Sustento.</p>
 <p><strong>Metabolismo.</strong> No início do turno recupera PV iguais à CON e fica imune a veneno mundano. Motor biológico de sobrevivência.</p>
 <p><strong>Pele de Pedra.</strong> −3 de dano físico por 3 rodadas, ou resistência a clima por 1 cena fora de combate. Endurecimento do corpo.</p>
-<h3>🕊️ Santuário (Almas)</h3>
+<h3>Santuário (Almas)</h3>
+<p>Cobre: Santuário</p>
 <div class="skill-tree-print">
 <div class="stp-node stp-root"><div class="stp-name">Santuário</div><div class="stp-meta">1 ação</div><div class="stp-detail">Aura 1 grid +1 CA. Civis sob guarda não são prioridade hostil.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Escudo Civil</div><div class="stp-meta">1 ação · REQ Santuário · CON 4</div><div class="stp-detail">Protege não-combatente a 2 grid nesta cena.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Escolta</div><div class="stp-meta">Passivo · REQ Escudo Civil · CON 5</div><div class="stp-detail">Enquanto escolta: +2 CA ao civil.</div></div></div></div></div><div class="stp-branch"><div class="stp-node"><div class="stp-name">Refúgio</div><div class="stp-meta">2 ações · REQ Santuário · SAB 4</div><div class="stp-detail">Marca local seguro: +2 em descanso curto ali.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Lar Temporário</div><div class="stp-meta">3 ações · REQ Refúgio · SAB 6</div><div class="stp-detail">Descanso longo possível em local hostil 1×/arco.</div></div></div></div></div><div class="stp-branch"><div class="stp-node"><div class="stp-name">Juramento</div><div class="stp-meta">Passivo · REQ Santuário · SAB 5 CAR 3</div><div class="stp-detail">1 protegido: +1 CA enquanto a 3 grid.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Voto Sagrado</div><div class="stp-meta">Passivo · REQ Juramento · SAB 7</div><div class="stp-detail">Se o protegido cair a 0: você age imediatamente (resposta grátis).</div></div></div></div></div></div>
 </div>
@@ -1038,7 +1054,8 @@ Ações: +1/nível até nv7; depois +1 em 9, 12 e 16 (teto 10). PM não cresce c
 <p><strong>Pilares:</strong> Combate, Mundo, Almas</p>
 <p><strong>Atributos:</strong> DES, SAB</p>
 <p>Movimento e discrição. Sombra, Acrobata, Caminho e Multidão — ramos distintos; dentro de cada um, forks podem ser comprados em paralelo se a ordem for respeitada.</p>
-<h3>🌑 Sombra (Combate)</h3>
+<h3>Sombra (Combate)</h3>
+<p>Cobre: Furtividade · Disfarce</p>
 <div class="skill-tree-print">
 <div class="stp-node stp-root"><div class="stp-name">Sombra</div><div class="stp-meta">1 ação</div><div class="stp-detail">1 grid grátis após ataque. Fora: +2 furtividade na cena.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Assassino</div><div class="stp-meta">2 ações · REQ Sombra · DES 4</div><div class="stp-detail">Furtivo vs desprevenido: +2d6.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Assassinar</div><div class="stp-meta">3 ações · REQ Assassino · DES 7</div><div class="stp-detail">Vs surpreso = crítico; se matar, posição oculta.</div></div></div></div></div><div class="stp-branch"><div class="stp-node"><div class="stp-name">Umbral</div><div class="stp-meta">2 ações · REQ Sombra · SAB 5</div><div class="stp-detail">Teleporte 3 grid entre sombras (pode fora do turno).</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Forma Sombria</div><div class="stp-meta">3 ações · REQ Umbral · SAB 8</div><div class="stp-detail">Intangível 1 rodada / atravessa fresta 1 cena.</div></div></div></div></div><div class="stp-branch"><div class="stp-node"><div class="stp-name">Silêncio</div><div class="stp-meta">2 ações · REQ Sombra · DES 5</div><div class="stp-detail">Golpe não alerta a 6 grid.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Apagar Rastros</div><div class="stp-meta">1 ação · REQ Silêncio · SAB 6</div><div class="stp-detail">Furtividade: vantagem nesta cena.</div></div></div></div></div></div>
 </div>
@@ -1050,7 +1067,8 @@ Ações: +1/nível até nv7; depois +1 em 9, 12 e 16 (teto 10). PM não cresce c
 <p><strong>Forma Sombria.</strong> 1 rodada intangível, ou atravessa frestas por 1 cena fora de combate. Contorna portas e grades.</p>
 <p><strong>Silêncio.</strong> O golpe não alerta criaturas a 6 grid. Eliminação limpa sem chamar reforços.</p>
 <p><strong>Apagar Rastros.</strong> Vantagem em furtividade nesta cena — limpa evidências e passos.</p>
-<h3>🤸 Acrobata (Combate)</h3>
+<h3>Acrobata (Combate)</h3>
+<p>Cobre: Acrobacia</p>
 <div class="skill-tree-print">
 <div class="stp-node stp-root"><div class="stp-name">Acrobata</div><div class="stp-meta">1 ação</div><div class="stp-detail">Desengajar como parte do movimento (sem AO).</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Esquiva</div><div class="stp-meta">Quando atacado · REQ Acrobata · DES 4</div><div class="stp-detail">+3 CA vs 1 ataque.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Esquiva Perfeita</div><div class="stp-meta">2 ações · REQ Esquiva · DES 6</div><div class="stp-detail">Se errar: move 2 grid sem AO.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Reflexos</div><div class="stp-meta">Passivo · REQ Esquiva Perfeita · DES 8</div><div class="stp-detail">Nunca surpreso; +2 esquiva.</div></div></div></div></div></div></div><div class="stp-branch"><div class="stp-node"><div class="stp-name">Parkour</div><div class="stp-meta">1 ação · REQ Acrobata · DES 5</div><div class="stp-detail">Paredes 4 grid; ignora terreno difícil.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Golpe Aéreo</div><div class="stp-meta">3 ações · REQ Parkour · DES 7</div><div class="stp-detail">Salta 3 grid + ataca +3d6; sem AO ao sair.</div></div></div></div></div><div class="stp-branch"><div class="stp-node"><div class="stp-name">Momentum</div><div class="stp-meta">1 ação · REQ Acrobata · DES 6</div><div class="stp-detail">+2 dano / 2 grid movidos (máx +6).</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Rajada Cinética</div><div class="stp-meta">2 ações · REQ Momentum · DES 7</div><div class="stp-detail">Após mover 4+ grid: ataque em área 1 grid.</div></div></div></div></div></div>
 </div>
@@ -1063,7 +1081,8 @@ Ações: +1/nível até nv7; depois +1 em 9, 12 e 16 (teto 10). PM não cresce c
 <p><strong>Golpe Aéreo.</strong> Salta 3 grid, ataca com +3d6 e sai sem AO. Dive-kick tático.</p>
 <p><strong>Momentum.</strong> Quanto mais você corre antes de bater, mais dói: +2 dano por 2 grid movidos (máx +6).</p>
 <p><strong>Rajada Cinética.</strong> Após mover 4+ grid, ataca em área de 1 grid. Corrida que explode no impacto.</p>
-<h3>🧭 Caminho (Mundo)</h3>
+<h3>Caminho (Mundo)</h3>
+<p>Cobre: Viagem · Truques de mão · Armadilhas</p>
 <div class="skill-tree-print">
 <div class="stp-node stp-root"><div class="stp-name">Caminho</div><div class="stp-meta">1 ação</div><div class="stp-detail">Detecta armadilhas a 3 grid. Viagem: ignora 1 terreno difícil.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Desarme</div><div class="stp-meta">1 ação · REQ Caminho · DES 4</div><div class="stp-detail">Armadilha/fechadura (DES). Combate: desarma arma.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Mestre de Mecanismos</div><div class="stp-meta">Passivo · REQ Desarme · DES 6</div><div class="stp-detail">+2 desarme; 1 falha/cena vira sucesso parcial.</div></div></div></div></div><div class="stp-branch"><div class="stp-node"><div class="stp-name">Escapismo</div><div class="stp-meta">2 ações · REQ Caminho · DES 6</div><div class="stp-detail">Livre de grilhões/Agarrado 1×/cena.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Fuga Perfeita</div><div class="stp-meta">1 ação · REQ Escapismo · DES 7</div><div class="stp-detail">Desengajar + 2 grid grátis.</div></div></div></div></div><div class="stp-branch"><div class="stp-node"><div class="stp-name">Guia</div><div class="stp-meta">Passivo · REQ Caminho · SAB 5</div><div class="stp-detail">Grupo +25% velocidade de viagem.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Instinto</div><div class="stp-meta">2 ações · REQ Guia · SAB 7</div><div class="stp-detail">Evita armadilha/emboscada 1×/combate.</div></div></div></div></div></div>
 </div>
@@ -1075,7 +1094,8 @@ Ações: +1/nível até nv7; depois +1 em 9, 12 e 16 (teto 10). PM não cresce c
 <p><strong>Fuga Perfeita.</strong> Desengaja e ainda ganha 2 grid grátis. Saída limpa do corpo a corpo.</p>
 <p><strong>Guia.</strong> Grupo +25% velocidade de viagem. Chega antes — ou foge mais longe.</p>
 <p><strong>Instinto.</strong> 1× por combate evita armadilha ou emboscada. Sexto sentido de sobrevivente.</p>
-<h3>👥 Multidão (Almas)</h3>
+<h3>Multidão (Almas)</h3>
+<p>Cobre: Furtividade · Disfarce · Truques de mão</p>
 <div class="skill-tree-print">
 <div class="stp-node stp-root"><div class="stp-name">Multidão</div><div class="stp-meta">1 ação</div><div class="stp-detail">+2 engano/furtividade social em multidão.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Mimetismo</div><div class="stp-meta">1 ação · REQ Multidão · SAB 4</div><div class="stp-detail">Imita sotaque/postura observada na cena.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Persona</div><div class="stp-meta">2 ações · REQ Mimetismo · SAB 6 CAR 3</div><div class="stp-detail">Mantém disfarce social 1 dia (CD SAB).</div></div></div></div></div><div class="stp-branch"><div class="stp-node"><div class="stp-name">Mãos Rápidas</div><div class="stp-meta">Passivo · REQ Multidão · DES 6</div><div class="stp-detail">Item como parte de ação; +2 furto.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Truque de Mão</div><div class="stp-meta">1 ação · REQ Mãos Rápidas · DES 7</div><div class="stp-detail">Rouba/planta item miúdo sem teste se ninguém observar.</div></div></div></div></div><div class="stp-branch"><div class="stp-node"><div class="stp-name">Sem Rastros</div><div class="stp-meta">2 ações · REQ Multidão · SAB 6</div><div class="stp-detail">Ação sem testemunhas óbvias (CD SAB).</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Sumir</div><div class="stp-meta">3 ações · REQ Sem Rastros · SAB 8</div><div class="stp-detail">Em multidão: fica Indetectável 1 cena ou até atacar.</div></div></div></div></div></div>
 </div>
@@ -1091,7 +1111,8 @@ Ações: +1/nível até nv7; depois +1 em 9, 12 e 16 (teto 10). PM não cresce c
 <p><strong>Pilares:</strong> Combate, Mundo, Almas</p>
 <p><strong>Atributos:</strong> SAB, INT, DES</p>
 <p>Leitura e planos. Estrategista, Armadilheiro, Investigação e Leitura — cada caminho tem forks próprios que você pode combinar gastando PD.</p>
-<h3>♟️ Estrategista (Combate)</h3>
+<h3>Estrategista (Combate)</h3>
+<p>Cobre: Plano de batalha · Leverage social</p>
 <div class="skill-tree-print">
 <div class="stp-node stp-root"><div class="stp-name">Estrategista</div><div class="stp-meta">1 ação</div><div class="stp-detail">Revela 1 fraqueza/turno — ou 1 leverage fora de combate.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Análise</div><div class="stp-meta">1 ação · REQ Estrategista · INT 4</div><div class="stp-detail">CA/PV/resistências — ou 1 fato oculto.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Explorar</div><div class="stp-meta">2 ações · REQ Análise · INT 5</div><div class="stp-detail">+2 acerto e ignora resistências vs analisado.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Leitura Perfeita</div><div class="stp-meta">3 ações · REQ Explorar · INT 7</div><div class="stp-detail">Mestre declara 2 próximas ações do inimigo/NPC.</div></div></div></div></div></div></div><div class="stp-branch"><div class="stp-node"><div class="stp-name">Ordem</div><div class="stp-meta">1 ação · REQ Estrategista · SAB 4</div><div class="stp-detail">Aliado move 1 grid fora do turno sem AO.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Coordenação</div><div class="stp-meta">2 ações · REQ Ordem · SAB 6</div><div class="stp-detail">2 aliados +2 acerto — ou +2 teste social conjunto.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Investida</div><div class="stp-meta">4 ações · REQ Coordenação · SAB 8</div><div class="stp-detail">Aliados movem 2 grid +2 acerto 1 rodada.</div></div></div></div></div></div></div><div class="stp-branch"><div class="stp-node"><div class="stp-name">Comando</div><div class="stp-meta">2 ações · REQ Estrategista · SAB 4</div><div class="stp-detail">Aliado faz 1 ataque fora do turno.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Comando Duplo</div><div class="stp-meta">3 ações · REQ Comando · SAB 6</div><div class="stp-detail">2 aliados atacam fora do turno.</div></div></div></div></div></div>
 </div>
@@ -1105,7 +1126,8 @@ Ações: +1/nível até nv7; depois +1 em 9, 12 e 16 (teto 10). PM não cresce c
 <p><strong>Investida.</strong> Aliados avançam 2 grid com +2 acerto por 1 rodada. Ordem de carga.</p>
 <p><strong>Comando.</strong> Aliado faz 1 ataque fora do turno. Você gasta a voz; ele gasta o golpe.</p>
 <p><strong>Comando Duplo.</strong> 2 aliados atacam fora do turno. Maestro de campo de batalha.</p>
-<h3>🪤 Armadilheiro (Combate)</h3>
+<h3>Armadilheiro (Combate)</h3>
+<p>Cobre: Armadilhas</p>
 <div class="skill-tree-print">
 <div class="stp-node stp-root"><div class="stp-name">Armadilheiro</div><div class="stp-meta">2 ações</div><div class="stp-detail">Armadilha 1d8 + prende.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Aprimorada</div><div class="stp-meta">2 ações · REQ Armadilheiro · INT 4</div><div class="stp-detail">2d6 + lento ou agarrado.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Zona</div><div class="stp-meta">4 ações · REQ Aprimorada · INT 6</div><div class="stp-detail">3 armadilhas em 4 grid (prep).</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Campo Minado</div><div class="stp-meta">5 ações · REQ Zona · INT 8</div><div class="stp-detail">6 grid: 3d8/quadrado (prep longa).</div></div></div></div></div></div></div><div class="stp-branch"><div class="stp-node"><div class="stp-name">Elemental</div><div class="stp-meta">2 ações + 1 PM · REQ Armadilheiro · INT 5</div><div class="stp-detail">2d6 fogo/gelo/raio.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Explosiva</div><div class="stp-meta">3 ações + 2 PM · REQ Elemental · INT 7</div><div class="stp-detail">3d6 área 2 grid ao disparar.</div></div></div></div></div><div class="stp-branch"><div class="stp-node"><div class="stp-name">Arcana</div><div class="stp-meta">3 ações + 2 PM · REQ Armadilheiro · INT 6</div><div class="stp-detail">Enfeitiça ou Paralisa (TDD SAB).</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Runa de Contenção</div><div class="stp-meta">3 ações + 3 PM · REQ Arcana · INT 7</div><div class="stp-detail">Prende 1h fora de combate (TDD).</div></div></div></div></div></div>
 </div>
@@ -1118,7 +1140,8 @@ Ações: +1/nível até nv7; depois +1 em 9, 12 e 16 (teto 10). PM não cresce c
 <p><strong>Explosiva.</strong> Ao disparar, explode 3d6 em área 2 grid. Sacrifica sutileza por área.</p>
 <p><strong>Arcana.</strong> Armadilha mágica: Enfeitiça ou Paralisa (TDD SAB). Controle mental no gatilho.</p>
 <p><strong>Runa de Contenção.</strong> Fora de combate, prende alvo por 1h (TDD). Prisão ritual temporária.</p>
-<h3>🕵️ Investigação (Mundo)</h3>
+<h3>Investigação (Mundo)</h3>
+<p>Cobre: Investigar</p>
 <div class="skill-tree-print">
 <div class="stp-node stp-root"><div class="stp-name">Investigação</div><div class="stp-meta">1 ação</div><div class="stp-detail">1 pista relevante sem teste na cena.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Deduzir</div><div class="stp-meta">1 ação · REQ Investigação · INT 4</div><div class="stp-detail">Conecta 2 pistas; mestre confirma/corrige.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Eureka</div><div class="stp-meta">2 ações · REQ Deduzir · INT 6</div><div class="stp-detail">1×/cena: mestre revela se uma hipótese está certa.</div></div></div></div></div><div class="stp-branch"><div class="stp-node"><div class="stp-name">Plano</div><div class="stp-meta">2 ações · REQ Investigação · INT 6</div><div class="stp-detail">Antes de missão: grupo +1 em 3 testes.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Plano Perfeito</div><div class="stp-meta">3 ações · REQ Plano · INT 8</div><div class="stp-detail">Grupo: vantagem no 1º teste da missão.</div></div></div></div></div><div class="stp-branch"><div class="stp-node"><div class="stp-name">Arquivo</div><div class="stp-meta">Passivo · REQ Investigação · INT 4 SAB 3</div><div class="stp-detail">Em cidade: documento/boato em 1 hora.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Rede de Arquivos</div><div class="stp-meta">Passivo · REQ Arquivo · INT 6</div><div class="stp-detail">1 informante acadêmico/cidade.</div></div></div></div></div></div>
 </div>
@@ -1130,7 +1153,8 @@ Ações: +1/nível até nv7; depois +1 em 9, 12 e 16 (teto 10). PM não cresce c
 <p><strong>Plano Perfeito.</strong> Grupo com vantagem no 1º teste da missão. Começo com o pé direito.</p>
 <p><strong>Arquivo.</strong> Em cidade, acha documento ou boato em 1 hora. Pesquisa urbana.</p>
 <p><strong>Rede de Arquivos.</strong> 1 informante acadêmico por cidade. Contato fixo de biblioteca/arquivo.</p>
-<h3>🏛️ Leitura (Almas)</h3>
+<h3>Leitura (Almas)</h3>
+<p>Cobre: Percepção · Leverage social</p>
 <div class="skill-tree-print">
 <div class="stp-node stp-root"><div class="stp-name">Leitura</div><div class="stp-meta">1 ação</div><div class="stp-detail">Lê emoção/intenção (SAB vs CAR).</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Pressão</div><div class="stp-meta">2 ações · REQ Leitura · SAB 4</div><div class="stp-detail">−2 no próximo teste social do alvo.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Máscara</div><div class="stp-meta">1 ação · REQ Pressão · CAR 4 SAB 3</div><div class="stp-detail">+2 engano; parece alinhado a facção 1 cena.</div></div></div></div></div><div class="stp-branch"><div class="stp-node"><div class="stp-name">Contatos</div><div class="stp-meta">Passivo · REQ Leitura · CAR 3 INT 4</div><div class="stp-detail">1 informante por cidade visitada.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Teia Política</div><div class="stp-meta">3 ações · REQ Contatos · SAB 7 CAR 5</div><div class="stp-detail">1×/arco: reescreve 1 rumore (CD 18).</div></div></div></div></div><div class="stp-branch"><div class="stp-node"><div class="stp-name">Farol</div><div class="stp-meta">1 ação · REQ Leitura · SAB 5</div><div class="stp-detail">Sabe se alguém mente nesta cena (SAB vs CAR).</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Veredito</div><div class="stp-meta">2 ações · REQ Farol · SAB 7</div><div class="stp-detail">Mestre confirma se um NPC é aliado/hostil secreto.</div></div></div></div></div></div>
 </div>
@@ -1146,7 +1170,8 @@ Ações: +1/nível até nv7; depois +1 em 9, 12 e 16 (teto 10). PM não cresce c
 <p><strong>Pilares:</strong> Combate, Mundo, Almas</p>
 <p><strong>Atributos:</strong> CAR, SAB</p>
 <p>Presença e espírito. Guerra, Orador, Palco e Elo — estilos de medo, coragem, performance e cura; forks não se excluem entre si.</p>
-<h3>😠 Presença de Guerra (Combate)</h3>
+<h3>Presença de Guerra (Combate)</h3>
+<p>Cobre: Intimidar</p>
 <div class="skill-tree-print">
 <div class="stp-node stp-root"><div class="stp-name">Presença de Guerra</div><div class="stp-meta">1 ação</div><div class="stp-detail">CAR vs SAB: Hesitante. Fora: abre/fecha porta social.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Amedrontar</div><div class="stp-meta">2 ações · REQ Presença de Guerra · CAR 4</div><div class="stp-detail">Amedrontado 2 rodadas (TDD SAB).</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Terror</div><div class="stp-meta">3 ações · REQ Amedrontar · CAR 6</div><div class="stp-detail">Inimigos a 3 grid Amedrontados (TDD SAB −2).</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Presença Aterrorizante</div><div class="stp-meta">Passivo · REQ Terror · CAR 8</div><div class="stp-detail">Adjacentes: TDD SAB ou Hesitante.</div></div></div></div></div></div></div><div class="stp-branch"><div class="stp-node"><div class="stp-name">Coragem</div><div class="stp-meta">2 ações · REQ Presença de Guerra · CAR 4</div><div class="stp-detail">Aliados 3 grid: imunes Amedrontado; +1 acerto 3 rodadas.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Inspiração Heroica</div><div class="stp-meta">3 ações · REQ Coragem · CAR 7</div><div class="stp-detail">Aliado ganha turno extra (1×/combate/aliado).</div></div></div></div></div><div class="stp-branch"><div class="stp-node"><div class="stp-name">Quebrar Moral</div><div class="stp-meta">2 ações · REQ Presença de Guerra · CAR 5</div><div class="stp-detail">Remove buffs; −1 em testes 3 rodadas.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Desespero</div><div class="stp-meta">3 ações · REQ Quebrar Moral · CAR 7</div><div class="stp-detail">Alvo não recebe buffs/cura 3 rodadas (TDD SAB −2).</div></div></div></div></div></div>
 </div>
@@ -1159,7 +1184,8 @@ Ações: +1/nível até nv7; depois +1 em 9, 12 e 16 (teto 10). PM não cresce c
 <p><strong>Inspiração Heroica.</strong> 1× por combate por aliado: concede um turno extra. O buff mais generoso de ação do sistema — use no clutch.</p>
 <p><strong>Quebrar Moral.</strong> Remove buffs do alvo e aplica −1 em testes por 3 rodadas. Demolição psicológica.</p>
 <p><strong>Desespero.</strong> Alvo não recebe buffs/cura por 3 rodadas (TDD SAB −2). Isola o inimigo dos supports.</p>
-<h3>🎤 Orador (Almas)</h3>
+<h3>Orador (Almas)</h3>
+<p>Cobre: Persuadir</p>
 <div class="skill-tree-print">
 <div class="stp-node stp-root"><div class="stp-name">Orador</div><div class="stp-meta">1 ação</div><div class="stp-detail">+2 CAR em discursos/julgamentos nesta cena.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Argumento</div><div class="stp-meta">1 ação · REQ Orador · CAR 4 INT 2</div><div class="stp-detail">Revela falha lógica do oponente (mestre).</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Decreto</div><div class="stp-meta">3 ações · REQ Argumento · CAR 7</div><div class="stp-detail">NPC inferior obedece ordem não-suicida (TDD CAR, 1×/cena).</div></div></div></div></div><div class="stp-branch"><div class="stp-node"><div class="stp-name">Acalmar</div><div class="stp-meta">2 ações · REQ Orador · CAR 5</div><div class="stp-detail">Remove Hesitante/Amedrontado de aliados a 3 grid.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Mediação</div><div class="stp-meta">3 ações · REQ Acalmar · CAR 6</div><div class="stp-detail">Encerra conflito social não-violento (CD 16 CAR).</div></div></div></div></div><div class="stp-branch"><div class="stp-node"><div class="stp-name">Voz da Lei</div><div class="stp-meta">Passivo · REQ Orador · CAR 8</div><div class="stp-detail">1 julgamento a favor/arco em assentamento (CD 16).</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Edito</div><div class="stp-meta">4 ações · REQ Voz da Lei · CAR 8</div><div class="stp-detail">Plateia grande muda de humor (CD 18).</div></div></div></div></div></div>
 </div>
@@ -1171,7 +1197,8 @@ Ações: +1/nível até nv7; depois +1 em 9, 12 e 16 (teto 10). PM não cresce c
 <p><strong>Mediação.</strong> Encerra conflito social não-violento (CD 16 CAR). Termina a discussão antes dos punhos.</p>
 <p><strong>Voz da Lei.</strong> 1 julgamento a favor por arco em assentamento (CD 16). Advocacia com peso mecânico.</p>
 <p><strong>Edito.</strong> Muda o humor de uma plateia grande (CD 18). Discurso de massa.</p>
-<h3>🎭 Palco (Mundo)</h3>
+<h3>Palco (Mundo)</h3>
+<p>Cobre: Performance</p>
 <div class="skill-tree-print">
 <div class="stp-node stp-root"><div class="stp-name">Palco</div><div class="stp-meta">1 ação</div><div class="stp-detail">Performance +2 CAR. Combate: aliado +1d4 em 1 teste.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Rede</div><div class="stp-meta">Passivo · REQ Palco · CAR 4</div><div class="stp-detail">Boatos em 1h; 1 favor menor/cidade/arco.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Fama</div><div class="stp-meta">Passivo · REQ Rede · CAR 7</div><div class="stp-detail">Reconhecido onde atuou.</div></div></div></div></div><div class="stp-branch"><div class="stp-node"><div class="stp-name">Voz do Comando</div><div class="stp-meta">1 ação · REQ Palco · CAR 5</div><div class="stp-detail">Aliado repete resistência — ou NPC reavalia recusa.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Discurso</div><div class="stp-meta">3 ações · REQ Voz do Comando · CAR 6</div><div class="stp-detail">Aliados a 6 grid: +1 ação temp — ou muda humor de plateia.</div></div></div></div></div><div class="stp-branch"><div class="stp-node"><div class="stp-name">Espetáculo</div><div class="stp-meta">2 ações · REQ Palco · CAR 5</div><div class="stp-detail">Distrai multidão: aliados +2 furtividade 1 cena.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Bis</div><div class="stp-meta">Passivo · REQ Espetáculo · CAR 7</div><div class="stp-detail">Repete efeito de Palco sem custo 1×/cena.</div></div></div></div></div></div>
 </div>
@@ -1183,7 +1210,8 @@ Ações: +1/nível até nv7; depois +1 em 9, 12 e 16 (teto 10). PM não cresce c
 <p><strong>Discurso.</strong> Aliados a 6 grid ganham +1 ação temporária, ou muda humor de plateia. Pico oratório.</p>
 <p><strong>Espetáculo.</strong> Distrai a multidão: aliados +2 furtividade por 1 cena. Palco como cobertura.</p>
 <p><strong>Bis.</strong> 1× por cena repete o efeito de Palco sem custo. Encore.</p>
-<h3>🕊️ Elo (Almas)</h3>
+<h3>Elo (Almas)</h3>
+<p>Cobre: Cura espiritual</p>
 <div class="skill-tree-print">
 <div class="stp-node stp-root"><div class="stp-name">Elo</div><div class="stp-meta">1 ação + 1 PM</div><div class="stp-detail">Cura 1d6+CAR — ou 1 pergunta a espírito residual.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Cura Espiritual</div><div class="stp-meta">2 ações + 2 PM · REQ Elo · CAR 4</div><div class="stp-detail">2d6+CAR a 3 grid.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Cura Maior</div><div class="stp-meta">3 ações + 3 PM · REQ Cura Espiritual · CAR 6</div><div class="stp-detail">3d8+CAR e remove 1 condição.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Restauração Completa</div><div class="stp-meta">5 ações + 5 PM · REQ Cura Maior · CAR 8</div><div class="stp-detail">Cura total + remove condições (1×/dia).</div></div></div></div></div></div></div><div class="stp-branch"><div class="stp-node"><div class="stp-name">Negociação</div><div class="stp-meta">1 ação · REQ Elo · CAR 4</div><div class="stp-detail">+2 CAR e revela preço mínimo.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Acordo</div><div class="stp-meta">2 ações · REQ Negociação · CAR 6</div><div class="stp-detail">Fecha trato justo: ambos ganham 1 benefício narrativo.</div></div></div></div></div><div class="stp-branch"><div class="stp-node"><div class="stp-name">Exorcismo</div><div class="stp-meta">3 ações + 3 PM · REQ Elo · SAB 6</div><div class="stp-detail">Remove possessão/Enfeitiçado; 2d8 vs mortos-vivos.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Purificação</div><div class="stp-meta">1 ação + 1 PM · REQ Exorcismo · SAB 4</div><div class="stp-detail">Remove Envenenado, doença, maldição leve.</div></div></div></div></div></div>
 </div>
@@ -1199,8 +1227,9 @@ Ações: +1/nível até nv7; depois +1 em 9, 12 e 16 (teto 10). PM não cresce c
 <h2>Ofício</h2>
 <p><strong>Pilares:</strong> Mundo, Almas, Combate</p>
 <p><strong>Atributos:</strong> DES, INT, CAR, SAB</p>
-<p>Perícias de vida civil: arte, artesanato, herbário/cozinha e comércio. Quase nada aqui é feito para matar — é para viver, criar e negociar.</p>
-<h3>🎨 Artes (Almas)</h3>
+<p>Caminhos de vida civil: arte, artesanato, herbário/cozinha e comércio. Quase nada aqui é feito para matar — é para viver, criar e negociar.</p>
+<h3>Artes (Almas)</h3>
+<p>Cobre: Arte · Performance</p>
 <div class="skill-tree-print">
 <div class="stp-node stp-root"><div class="stp-name">Artes</div><div class="stp-meta">Passivo</div><div class="stp-detail">+2 em criação artística (música, pintura, escultura, dança, escrita). 1 obra menor por descanso longo.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Música</div><div class="stp-meta">1 ação · REQ Artes · CAR 3</div><div class="stp-detail">Performance: +2 CAR na cena; acalma ou anima plateia (CD 12).</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Balada</div><div class="stp-meta">2 ações · REQ Música · CAR 5</div><div class="stp-detail">Aliados a 6 grid: +1 em 1 teste nesta cena — ou remove Hesitante.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Obra-Prima</div><div class="stp-meta">3 ações · REQ Balada · CAR 7</div><div class="stp-detail">1×/arco: peça que concede favor de um NPC influente.</div></div></div></div></div></div></div><div class="stp-branch"><div class="stp-node"><div class="stp-name">Pintura</div><div class="stp-meta">1 ação · REQ Artes · DES 3</div><div class="stp-detail">Retrato/mapa: +2 negociação com o presenteado.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Ilustração</div><div class="stp-meta">1 ação · REQ Pintura · DES 4 INT 2</div><div class="stp-detail">Desenha cena/rosto visto: +2 Investigação do grupo.</div></div></div></div></div><div class="stp-branch"><div class="stp-node"><div class="stp-name">Letras</div><div class="stp-meta">1 ação · REQ Artes · INT 3 CAR 2</div><div class="stp-detail">Contrato, poema ou panfleto: +2 em teste social escrito.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Manuscrito</div><div class="stp-meta">3 ações · REQ Letras · INT 5 CAR 5</div><div class="stp-detail">1×/arco: texto muda humor de um bairro (CD 16).</div></div></div></div></div></div>
 </div>
@@ -1213,7 +1242,8 @@ Ações: +1/nível até nv7; depois +1 em 9, 12 e 16 (teto 10). PM não cresce c
 <p><strong>Ilustração.</strong> Desenha cena/rosto visto: +2 Investigação do grupo. Memória visual compartilhada.</p>
 <p><strong>Letras.</strong> Contrato, poema ou panfleto: +2 em teste social escrito. A palavra no papel pesa.</p>
 <p><strong>Manuscrito.</strong> 1× por arco: texto muda humor de um bairro (CD 16). Propaganda literária.</p>
-<h3>🪵 Artesanato (Mundo)</h3>
+<h3>Artesanato (Mundo)</h3>
+<p>Cobre: Artesanato</p>
 <div class="skill-tree-print">
 <div class="stp-node stp-root"><div class="stp-name">Artesanato</div><div class="stp-meta">Passivo</div><div class="stp-detail">+2 fabricar/reparar itens mundanos (roupa, móvel, ferramenta, joia). 1 reparo/descanso.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Alfaiate</div><div class="stp-meta">1 ação · REQ Artesanato · DES 3</div><div class="stp-detail">Adapta roupa: disfarce +2 por 1 dia.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Traje Nobre</div><div class="stp-meta">2 ações · REQ Alfaiate · DES 5 CAR 3</div><div class="stp-detail">Traje: +2 CAR em cortes 1 cena.</div></div></div></div></div><div class="stp-branch"><div class="stp-node"><div class="stp-name">Marceneiro</div><div class="stp-meta">2 ações · REQ Artesanato · DES 3 FOR 2</div><div class="stp-detail">Ferramenta/arma improvisada 1d6 ou barricada 2 grid.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Obra Estrutural</div><div class="stp-meta">2 ações · REQ Marceneiro · DES 5</div><div class="stp-detail">Reforça porta/ponte: +10 PV de objeto.</div></div></div></div></div><div class="stp-branch"><div class="stp-node"><div class="stp-name">Joalheiro</div><div class="stp-meta">1 ação · REQ Artesanato · DES 4 INT 2</div><div class="stp-detail">Avalia gemas; cria joia +2 CAR social 1 cena.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Sinete</div><div class="stp-meta">2 ações · REQ Joalheiro · DES 6 INT 3</div><div class="stp-detail">Selo difícil de forjar (CD 18 para copiar).</div></div></div></div></div></div>
 </div>
@@ -1225,7 +1255,8 @@ Ações: +1/nível até nv7; depois +1 em 9, 12 e 16 (teto 10). PM não cresce c
 <p><strong>Obra Estrutural.</strong> Reforça porta/ponte: +10 PV do objeto. Engenharia de emergência.</p>
 <p><strong>Joalheiro.</strong> Avalia gemas; cria joia que dá +2 CAR social por 1 cena. Brilho que abre bocas.</p>
 <p><strong>Sinete.</strong> Selo difícil de forjar (CD 18 para copiar). Autenticidade documental.</p>
-<h3>🌿 Herbário (Mundo)</h3>
+<h3>Herbário (Mundo)</h3>
+<p>Cobre: Herbário</p>
 <div class="skill-tree-print">
 <div class="stp-node stp-root"><div class="stp-name">Herbário</div><div class="stp-meta">Passivo</div><div class="stp-detail">+2 plantas, remédio mundano e cozinha. Grupo se alimenta bem no acampamento.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Cozinha</div><div class="stp-meta">1 ação · REQ Herbário · SAB 2</div><div class="stp-detail">Refeição: grupo +2 PV no proximo descanso curto.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Banquete</div><div class="stp-meta">2 ações · REQ Cozinha · SAB 4</div><div class="stp-detail">1×/dia: remove 1 Exausto de até 4 aliados (1h).</div></div></div></div></div><div class="stp-branch"><div class="stp-node"><div class="stp-name">Remédio</div><div class="stp-meta">1 ação · REQ Herbário · SAB 3 INT 2</div><div class="stp-detail">Cura 1d4+SAB ou estabiliza fora de combate.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Antídoto</div><div class="stp-meta">2 ações · REQ Remédio · SAB 5</div><div class="stp-detail">Remove Envenenado ou doença leve.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Pomada</div><div class="stp-meta">2 ações · REQ Antídoto · SAB 6</div><div class="stp-detail">Cura 2d6 fora de combate (1×/descanso).</div></div></div></div></div></div></div><div class="stp-branch"><div class="stp-node"><div class="stp-name">Colheita</div><div class="stp-meta">1 ação · REQ Herbário · SAB 4</div><div class="stp-detail">Ingredientes em 1h de busca (CD 14).</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Preparados</div><div class="stp-meta">2 ações · REQ Colheita · INT 4 SAB 4</div><div class="stp-detail">1 dose: sono, vigor (+1 teste) ou veneno fraco 1d4.</div></div></div></div></div></div>
 </div>
@@ -1238,7 +1269,8 @@ Ações: +1/nível até nv7; depois +1 em 9, 12 e 16 (teto 10). PM não cresce c
 <p><strong>Pomada.</strong> 2d6 de cura fora de combate (1× por descanso). Tratamento entre lutas.</p>
 <p><strong>Colheita.</strong> Em 1h de busca (CD 14) acha ingredientes. Combustível para Cozinha/Remédio/Preparados.</p>
 <p><strong>Preparados.</strong> 1 dose: sono, vigor (+1 teste) ou veneno fraco 1d4. Farmácia de campo com três perfis.</p>
-<h3>💰 Comércio (Almas)</h3>
+<h3>Comércio (Almas)</h3>
+<p>Cobre: Comércio</p>
 <div class="skill-tree-print">
 <div class="stp-node stp-root"><div class="stp-name">Comércio</div><div class="stp-meta">Passivo</div><div class="stp-detail">+2 barganha, avaliar mercadoria e achar comprador. Conhece o preço justo da região.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Barganha</div><div class="stp-meta">1 ação · REQ Comércio · CAR 3</div><div class="stp-detail">Melhora preço em ~20% (CD CAR 12).</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Fechamento</div><div class="stp-meta">2 ações · REQ Barganha · CAR 5</div><div class="stp-detail">1×/cena: negócio improvável (CD 16) ou revela preço mínimo.</div></div></div></div></div><div class="stp-branch"><div class="stp-node"><div class="stp-name">Avaliação</div><div class="stp-meta">1 ação · REQ Comércio · INT 3</div><div class="stp-detail">Valor, falsificação ou origem de 1 item.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Olho de Mercador</div><div class="stp-meta">1 ação · REQ Avaliação · INT 5 SAB 3</div><div class="stp-detail">Detecta golpe/contrabando no mercado (CD 14).</div></div></div></div></div><div class="stp-branch"><div class="stp-node"><div class="stp-name">Contatos Comerciais</div><div class="stp-meta">Passivo · REQ Comércio · CAR 4</div><div class="stp-detail">1 fornecedor/comprador útil por cidade.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Caravana</div><div class="stp-meta">2 ações · REQ Contatos Comerciais · CAR 5</div><div class="stp-detail">Viaja com mercadores: +2 segurança na estrada.</div></div><div class="stp-children"><div class="stp-branch"><div class="stp-node"><div class="stp-name">Patrono</div><div class="stp-meta">Passivo · REQ Caravana · CAR 7</div><div class="stp-detail">1×/arco: mercador rico financia empreitada (com dívida).</div></div></div></div></div></div></div></div>
 </div>
@@ -1349,35 +1381,35 @@ Ações: +1/nível até nv7; depois +1 em 9, 12 e 16 (teto 10). PM não cresce c
 </table>
 <h2>Builds Híbridas</h2>
 <p>Misture domínios nos três pilares — não só no combate.</p>
-<h3>🗣️ Diplomata de Campo</h3>
+<h3>Diplomata de Campo</h3>
 <p><em>Política + Espírito — Leitura + Elo + Rede</em></p>
 <p>Nv1: Leitura → Nv3: Elo → Nv5: Pressão Política → Nv7: Negociação → Nv9: Rede</p>
 <p>Resolve arcos sem empunhar arma. Lê salas, barganha o preço real e cura quando a conversa vira sangue. SAB/CAR altos.</p>
-<h3>🏕️ Peregrino</h3>
+<h3>Peregrino</h3>
 <p><em>Viagem + Sustento — Caminho + Sustento + Guia</em></p>
 <p>Nv1: Caminho → Nv3: Sustento → Nv5: Vigília → Nv7: Guia → Nv9: Escudo Civil</p>
 <p>Mantém o grupo vivo na estrada: rota, vigília, primeiros socorros e proteção de civis. Combate é secundário; sobrevivência é o foco.</p>
-<h3>🧵 Artífice da Praça</h3>
+<h3>Artífice da Praça</h3>
 <p><em>Ofício + Voz — Artesanato + Comércio + Rede</em></p>
 <p>Nv1: Artesanato → Nv3: Comércio → Nv5: Contatos → Nv7: Rede → Nv9: Patrono</p>
 <p>Faz, vende e conhece gente. Resolve arcos sem puxar arma: encomendas, favores e dinheiro abrem portas que a lâmina não abre.</p>
-<h3>🎨 Trovador de Estrada</h3>
+<h3>Trovador de Estrada</h3>
 <p><em>Ofício + Trilha — Artes + Caminho + Herbário</em></p>
 <p>Nv1: Artes → Nv3: Caminho → Nv5: Música → Nv7: Herbário → Nv9: Balada</p>
 <p>Performance, viagem e remédio de acampamento. O grupo chega vivo e bem-visto — combate é o plano B.</p>
-<h3>📚 Erudito de Guerra</h3>
+<h3>Erudito de Guerra</h3>
 <p><em>Magia + Plano — Erudição + Investigação + Evocação</em></p>
 <p>Nv1: Erudição → Nv3: Investigação → Nv5: Ritual Menor → Nv7: Plano → Nv9: Explosão</p>
 <p>Identifica, prepara e só então explode. Forte em dungeons e mistérios; no combate chega pronto, não improvisado.</p>
-<h3>⚔️ Battle Mage</h3>
+<h3>Battle Mage</h3>
 <p><em>Corpo + Arcana — Duelista + Evocação</em></p>
 <p>Nv1: Duelista → Nv3: Evocação → Nv5: Precisão Fatal → Nv7: Explosão → Nv9: Força Bruta</p>
 <p>Lâmina + elemento. Não é o melhor duelista nem o melhor mago — é quem abre portas com o ombro e com fogo.</p>
-<h3>💨 Sombra da Rua</h3>
+<h3>Sombra da Rua</h3>
 <p><em>Trilha + Corpo — Sombra + Multidão + Duelista</em></p>
 <p>Nv1: Sombra → Nv3: Multidão → Nv5: Ataque Furtivo → Nv7: Duelista → Nv9: Sem Rastros</p>
 <p>Infiltra, some na multidão e corta o que precisa. DES compartilhado; funciona em heist e em emboscada.</p>
-<h3>🛡️ Paladino</h3>
+<h3>Paladino</h3>
 <p><em>Guarda + Voz — Muralha + Elo + Presença de Guerra</em></p>
 <p>Nv1: Muralha → Nv3: Elo → Nv5: Bloqueio → Nv7: Presença de Guerra → Nv9: Cura Espiritual</p>
 <p>Protege, cura e intimida. CON e CAR. No combate é muralha; fora dele é santuário e palavra pesada.</p>
@@ -1665,209 +1697,209 @@ Total: 19 PD (nv2–20) + Raiz e Geral no nv1. Atributo máximo +10. PV: 8+CON, 
 <h1 class="chapter-title"><span class="chap-label">CAPÍTULO 7</span>PERÍCIAS</h1>
 <img class="ornament" src="file:///C:/Users/arthur.gabryel/Projetos/sistema-das-almas/livro-do-jogador/images/ornamento-capitulo.png" alt=""/>
 
-<p>Lookup rápido: o que o mestre pediu → domínio e atributo.</p>
-<p><strong>Fórmula:</strong> <code>d20 + atributo + proficiência</code> (se tiver a <strong>Raiz</strong> do domínio) + <strong>afinidade +2</strong> fora de combate. O mestre escolhe o atributo pela situação; a tabela sugere o típico.</p>
+<p>O sistema não tem lista própria de perícias. Esta tabela só traduz nomes de outras mesas para a disciplina que cobre o pedido.</p>
+<p><strong>Fórmula:</strong> <code>d20 + atributo + proficiência</code> (se tiver a <strong>Raiz</strong> de uma disciplina que cobre o pedido) + <strong>afinidade +2</strong> fora de combate. O mestre escolhe o atributo pela situação; a tabela sugere o típico.</p>
 <table>
 <thead>
 <tr>
 <th>Quando pedirem…</th>
-<th>Domínio</th>
+<th>Disciplina</th>
 <th>Atributo</th>
-<th>Notas</th>
+<th>Domínio</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Atletismo, carga, empurrar, forçar porta</td>
-<td>Corpo</td>
+<td>Ofício do Ferro</td>
 <td>FOR</td>
-<td>Ofício do Ferro: forja/demolição</td>
+<td>Corpo</td>
 </tr>
 <tr>
 <td>Briga, duelo ritualizado, presença física</td>
-<td>Corpo</td>
+<td>Duelista / Berserker / Presença</td>
 <td>FOR / DES</td>
-<td>Duelista / Presença</td>
+<td>Corpo</td>
 </tr>
 <tr>
 <td>Acrobacia, equilíbrio, salto preciso</td>
-<td>Trilha</td>
+<td>Acrobata</td>
 <td>DES</td>
-<td>Ramo Acrobata</td>
+<td>Trilha</td>
 </tr>
 <tr>
 <td>Furtividade, esconder-se, mover sem ruído</td>
-<td>Trilha</td>
+<td>Sombra / Multidão</td>
 <td>DES</td>
-<td>Ramo Sombra</td>
+<td>Trilha</td>
 </tr>
 <tr>
 <td>Disfarce discreto, sumir na multidão</td>
-<td>Trilha</td>
-<td>DES / CAR</td>
 <td>Sombra / Multidão</td>
+<td>DES / CAR</td>
+<td>Trilha</td>
 </tr>
 <tr>
 <td>Viagem, orientação, marcha</td>
-<td>Trilha</td>
+<td>Caminho</td>
 <td>SAB / CON</td>
-<td>Ramo Caminho</td>
+<td>Trilha</td>
 </tr>
 <tr>
 <td>Tiro, mira, precisão à distância</td>
-<td>Precisão</td>
+<td>Atirador / Truqueiro</td>
 <td>DES</td>
-<td>Ramo Atirador</td>
+<td>Precisão</td>
 </tr>
 <tr>
 <td>Rastrear, ler rastros, caça</td>
-<td>Precisão</td>
+<td>Rastreador</td>
 <td>SAB</td>
-<td>Ramo Rastreador</td>
+<td>Precisão</td>
 </tr>
 <tr>
 <td>Sobrevivência no selvagem, acampar</td>
-<td>Precisão</td>
-<td>SAB</td>
 <td>Rastreador</td>
+<td>SAB</td>
+<td>Precisão</td>
 </tr>
 <tr>
 <td>Truques de mão, fechaduras, dispositivos</td>
-<td>Precisão</td>
+<td>Multidão / Caminho</td>
 <td>DES</td>
-<td>Ramo Truqueiro</td>
+<td>Trilha</td>
 </tr>
 <tr>
 <td>Sinais, comunicação à distância</td>
-<td>Precisão</td>
+<td>Sinaleiro</td>
 <td>INT / DES</td>
-<td>Ramo Sinaleiro</td>
+<td>Precisão</td>
 </tr>
 <tr>
 <td>Identificar magia, ritual, conhecimento arcano</td>
-<td>Arcana</td>
+<td>Erudição</td>
 <td>INT</td>
-<td>Erudição / Evocação</td>
+<td>Arcana</td>
 </tr>
 <tr>
 <td>Invocar, controlar efeito mágico</td>
-<td>Arcana</td>
+<td>Invocação / Evocação</td>
 <td>INT</td>
-<td>Invocação</td>
+<td>Arcana</td>
 </tr>
 <tr>
 <td>Ilusão, véu, ocultar magia</td>
-<td>Arcana</td>
-<td>INT</td>
 <td>Véu</td>
+<td>INT</td>
+<td>Arcana</td>
 </tr>
 <tr>
 <td>Bloquear, resistir impacto, vigília</td>
-<td>Guarda</td>
+<td>Muralha / Sustento</td>
 <td>CON</td>
-<td>Muralha / Vigília</td>
+<td>Guarda</td>
 </tr>
 <tr>
 <td>Proteger aliado, cobrir posição</td>
-<td>Guarda</td>
-<td>CON / FOR</td>
 <td>Guardião</td>
+<td>CON / FOR</td>
+<td>Guarda</td>
 </tr>
 <tr>
 <td>Sustento, resistência a clima/veneno</td>
-<td>Guarda</td>
-<td>CON</td>
 <td>Sustento</td>
+<td>CON</td>
+<td>Guarda</td>
 </tr>
 <tr>
 <td>Santuário, abrigo, zona segura</td>
-<td>Guarda</td>
-<td>CON / SAB</td>
 <td>Santuário</td>
+<td>CON / SAB</td>
+<td>Guarda</td>
 </tr>
 <tr>
 <td>Percepção, notar detalhe, ler cena</td>
-<td>Insight</td>
+<td>Leitura / Sinaleiro</td>
 <td>SAB</td>
-<td>Leitura</td>
+<td>Insight / Precisão</td>
 </tr>
 <tr>
 <td>Investigar, analisar pista, deduzir</td>
-<td>Insight</td>
-<td>INT</td>
 <td>Investigação</td>
+<td>INT</td>
+<td>Insight</td>
 </tr>
 <tr>
 <td>Armadilhas: achar, armar, desarmar</td>
-<td>Insight</td>
+<td>Armadilheiro / Caminho</td>
 <td>INT / DES</td>
-<td>Armadilheiro</td>
+<td>Insight / Trilha</td>
 </tr>
 <tr>
 <td>Plano de batalha, coordenar tática</td>
-<td>Insight</td>
-<td>INT</td>
 <td>Estrategista</td>
+<td>INT</td>
+<td>Insight</td>
 </tr>
 <tr>
 <td>Leverage social, ler intenção</td>
-<td>Insight</td>
+<td>Leitura / Estrategista</td>
 <td>SAB / CAR</td>
-<td>Leitura</td>
+<td>Insight</td>
 </tr>
 <tr>
 <td>Intimidar (medo, grito de guerra)</td>
-<td>Voz</td>
-<td>CAR</td>
-<td>Presença de Guerra; físico → Corpo/FOR</td>
+<td>Presença de Guerra / Presença</td>
+<td>CAR / FOR</td>
+<td>Voz / Corpo</td>
 </tr>
 <tr>
 <td>Persuadir, negociar, oratória</td>
-<td>Voz</td>
-<td>CAR</td>
 <td>Orador</td>
+<td>CAR</td>
+<td>Voz</td>
 </tr>
 <tr>
 <td>Performance, plateia, palco</td>
-<td>Voz ou Ofício</td>
-<td>CAR</td>
 <td>Palco / Artes</td>
+<td>CAR</td>
+<td>Voz / Ofício</td>
 </tr>
 <tr>
 <td>Cura espiritual, elo, conforto</td>
-<td>Voz</td>
-<td>CAR / SAB</td>
 <td>Elo</td>
+<td>CAR / SAB</td>
+<td>Voz</td>
 </tr>
 <tr>
 <td>Arte, escrita, composição</td>
-<td>Ofício</td>
-<td>CAR / INT</td>
 <td>Artes</td>
+<td>CAR / INT</td>
+<td>Ofício</td>
 </tr>
 <tr>
 <td>Artesanato fino, costura, precisão manual</td>
-<td>Ofício</td>
-<td>DES / INT</td>
 <td>Artesanato</td>
+<td>DES / INT</td>
+<td>Ofício</td>
 </tr>
 <tr>
 <td>Herbário, remédio, cozinha</td>
-<td>Ofício</td>
-<td>SAB</td>
 <td>Herbário</td>
+<td>SAB</td>
+<td>Ofício</td>
 </tr>
 <tr>
 <td>Comércio, barganha, avaliar preço</td>
-<td>Ofício</td>
-<td>CAR / INT</td>
 <td>Comércio</td>
+<td>CAR / INT</td>
+<td>Ofício</td>
 </tr>
 <tr>
 <td>Forja pesada, demolição, trabalho bruto</td>
-<td>Corpo</td>
+<td>Ofício do Ferro</td>
 <td>FOR</td>
-<td>Ofício do Ferro (não Ofício civil)</td>
+<td>Corpo</td>
 </tr>
 </tbody>
 </table>
@@ -1876,7 +1908,7 @@ Total: 19 PD (nv2–20) + Raiz e Geral no nv1. Atributo máximo +10. PV: 8+CON, 
 
 <p>O miolo que a mesa precisa para jogar sem improvisar.</p>
 <h2>Resolução de Testes</h2>
-<p><strong>Teste:</strong> d20 + atributo + proficiência (se o domínio cobrir a ação) + afinidade (+2 se tiver a Raiz, só fora de combate) vs <strong>CD</strong>.</p>
+<p><strong>Teste:</strong> d20 + atributo + proficiência (se a disciplina cobrir a ação) + afinidade (+2 se tiver a Raiz, só fora de combate) vs <strong>CD</strong>.</p>
 <table>
 <thead>
 <tr>
@@ -2489,7 +2521,7 @@ Inimigos morrem a 0 PV (sem a regra de 1 rodada dos jogadores).
 </tbody>
 </table>
 <h2>Guardião (Nv 7)</h2>
-<p><strong>🗿 Guardião · Nv 7 · XP 1 800</strong></p>
+<p><strong>Guardião · Nv 7 · XP 1 800</strong></p>
 <p>Monstro-território: existe só para defender a boca de uma caverna. Não negocia, não persegue fora do limiar, não usa Raiz/PD/Geral.<br>
  Cada turno gasta o pool em ações próprias abaixo — não tem “atacar / mover / desengajar” de ficha de jogador.</p>
 <p>PV 88 · CA 18 · 4 ações · Mov. 2* · Acerto +9 · CD 15</p>
@@ -2664,7 +2696,7 @@ Cada um também pegou 1 upgrade de domínio no nv3 (ex.: Ryn → Ataque Furtivo;
 </tr>
 <tr>
 <td><strong>Proficiência</strong></td>
-<td>Bônus por nível: <code>1 + ⌊(nível − 1) / 2⌋</code> (+1 no nv1–2 … +10 no nv19–20), em ataques e testes com Raiz.</td>
+<td>Bônus por nível: <code>1 + ⌊(nível − 1) / 2⌋</code> (+1 no nv1–2 … +10 no nv19–20), em ataques e em testes cobertos pela Raiz da disciplina.</td>
 </tr>
 <tr>
 <td><strong>PV</strong></td>

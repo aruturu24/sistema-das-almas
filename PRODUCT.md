@@ -21,7 +21,7 @@ Não há raça nem classe. O personagem escolhe raízes em oito domínios e gast
 ## Operating Context
 
 - Uma pessoa é o mestre. As outras são jogadores.
-- Ação incerta: d20 + atributo. A proficiência entra quando a ficha tem raiz no domínio da perícia. O mestre define a CD.
+- Ação incerta: d20 + atributo. A proficiência entra quando a ficha tem a raiz de uma disciplina que cobre o pedido. A tabela de perícias só traduz nomes de outros sistemas. O mestre define a CD.
 - Criação de personagem cabe em cerca de meia hora: conceito, atributos, uma habilidade geral, disciplinas e equipamento.
 - No servidor, o grupo entra pelo Discord. O mestre abre a mesa e manda o link de convite. A ficha do jogador é proposta até o mestre aceitar. Cada um vê a própria ficha; as outras só se o mestre marcar como públicas.
 - O mestre vincula a ficha a um Discord user ID. Quem entra com essa conta vira dono no site e pode usar `/ficha` e `/rolar` no servidor Discord.
@@ -39,7 +39,7 @@ Não há raça nem classe. O personagem escolhe raízes em oito domínios e gast
 - Exatamente uma habilidade geral. Disciplinas exigem o nó pai e os atributos do requisito. A primeira raiz é grátis; raízes extras e os outros nós custam PD.
 - Login da mesa só pelo Discord. A ficha do jogador só vale na mesa depois que o mestre aceita. O mestre grava direto e pode transferir a ficha a um Discord user ID.
 - Slash commands `/ficha` (ephemeral), `/rolar` (atributo/perícia), `/pedir` (mestre pede dado), `/pedido` (jogador rola o pedido), `/disciplina` (ver catálogo ou minhas por domínio) e `/mesa` (ligar o canal a uma mesa) no Discord; a Interactions Endpoint fica no mesmo servidor FastAPI.
-- Na mesa, o dado não usa afinidade. A fórmula é d20 + atributo + proficiência, se houver raiz no domínio. O livro ainda descreve afinidade de domínio (+2 fora de combate); essa diferença fica até o texto do livro ser alinhado de propósito.
+- Na mesa, o dado não usa afinidade. A fórmula é d20 + atributo + proficiência, se a ficha tiver a raiz de uma disciplina que cobre o pedido. O livro ainda descreve afinidade de domínio (+2 fora de combate); essa diferença fica até o texto do livro ser alinhado de propósito.
 - Sem preço, licença, depoimento ou data de lançamento público. Não inventar nenhum desses.
 
 ## Brand Commitments

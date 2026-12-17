@@ -426,6 +426,12 @@ code, .mono {
   margin: 0 0 10px;
   color: var(--mako-ink-label);
 }
+.branch-covers {
+  margin: -4px 0 10px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--mako-ink-muted, #9aa3b5);
+}
 
 .skill-tree,
 .skill-tree-visual {

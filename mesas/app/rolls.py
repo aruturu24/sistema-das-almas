@@ -11,7 +11,7 @@ from mesas.app.rules import (
     derive,
     des_penalty,
     monster_special,
-    roots_owned,
+    skill_covered,
 )
 
 MODES = ("normal", "vantagem", "desvantagem")
@@ -41,7 +41,7 @@ def check_spec(
         if skill is None or attribute not in skill["attributes"]:
             raise ValueError("Perícia inválida.")
         label = skill["name"]
-        if any(domain in roots_owned(payload["nodes"]) for domain in skill["domains"]):
+        if skill_covered(payload, skill):
             proficiency = derive(payload)["proficiency"]
     else:
         raise ValueError("Rolagem inválida.")

@@ -50,7 +50,7 @@ No canal da sessão, quem está na mesa usa `/mesa vincular`. A partir daí `/fi
 
 Comandos:
 - `/ficha` — resumo privado da ficha vinculada
-- `/rolar` — atributo ou perícia (público no canal)
+- `/rolar` — atributo ou nome de lookup (público no canal); a proficiência entra se a ficha tiver a raiz da disciplina que cobre o pedido
 - `/pedir` — mestre pede um dado para a ficha de um jogador
 - `/pedido` — o jogador da ficha rola o dado pedido
 - `/disciplina ver nome:…` — consulta qualquer disciplina do catálogo (requisitos + descrição)

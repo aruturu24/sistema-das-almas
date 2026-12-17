@@ -40,6 +40,9 @@
           "id": "duelista",
           "name": "Duelista",
           "pillar": "Combate",
+          "covers": [
+            "Briga, duelo ritualizado, presença física"
+          ],
           "nodes": [
             {
               "id": "corpo/duelista",
@@ -242,6 +245,9 @@
           "id": "berserker",
           "name": "Berserker",
           "pillar": "Combate",
+          "covers": [
+            "Briga, duelo ritualizado, presença física"
+          ],
           "nodes": [
             {
               "id": "corpo/berserker",
@@ -368,6 +374,10 @@
           "id": "oficio-do-ferro",
           "name": "Ofício do Ferro",
           "pillar": "Mundo",
+          "covers": [
+            "Atletismo, carga, empurrar, forçar porta",
+            "Forja pesada, demolição, trabalho bruto"
+          ],
           "nodes": [
             {
               "id": "corpo/oficio-do-ferro",
@@ -479,6 +489,10 @@
           "id": "presenca",
           "name": "Presença",
           "pillar": "Almas",
+          "covers": [
+            "Briga, duelo ritualizado, presença física",
+            "Intimidar (medo, grito de guerra)"
+          ],
           "nodes": [
             {
               "id": "corpo/presenca",
@@ -598,6 +612,9 @@
           "id": "atirador",
           "name": "Atirador",
           "pillar": "Combate",
+          "covers": [
+            "Tiro, mira, precisão à distância"
+          ],
           "nodes": [
             {
               "id": "precisao/atirador",
@@ -723,6 +740,9 @@
           "id": "truqueiro",
           "name": "Truqueiro",
           "pillar": "Combate",
+          "covers": [
+            "Tiro, mira, precisão à distância"
+          ],
           "nodes": [
             {
               "id": "precisao/truqueiro",
@@ -833,6 +853,10 @@
           "id": "rastreador",
           "name": "Rastreador",
           "pillar": "Mundo",
+          "covers": [
+            "Rastrear, ler rastros, caça",
+            "Sobrevivência no selvagem, acampar"
+          ],
           "nodes": [
             {
               "id": "precisao/rastreador",
@@ -943,6 +967,10 @@
           "id": "sinaleiro",
           "name": "Sinaleiro",
           "pillar": "Almas",
+          "covers": [
+            "Sinais, comunicação à distância",
+            "Percepção, notar detalhe, ler cena"
+          ],
           "nodes": [
             {
               "id": "precisao/sinaleiro",
@@ -1062,6 +1090,9 @@
           "id": "evocacao",
           "name": "Evocação",
           "pillar": "Combate",
+          "covers": [
+            "Invocar, controlar efeito mágico"
+          ],
           "nodes": [
             {
               "id": "arcana/evocacao",
@@ -1301,6 +1332,9 @@
           "id": "invocacao",
           "name": "Invocação",
           "pillar": "Combate",
+          "covers": [
+            "Invocar, controlar efeito mágico"
+          ],
           "nodes": [
             {
               "id": "arcana/invocacao",
@@ -1412,6 +1446,9 @@
           "id": "erudicao",
           "name": "Erudição",
           "pillar": "Mundo",
+          "covers": [
+            "Identificar magia, ritual, conhecimento arcano"
+          ],
           "nodes": [
             {
               "id": "arcana/erudicao",
@@ -1522,6 +1559,9 @@
           "id": "veu",
           "name": "Véu",
           "pillar": "Almas",
+          "covers": [
+            "Ilusão, véu, ocultar magia"
+          ],
           "nodes": [
             {
               "id": "arcana/veu",
@@ -1640,6 +1680,9 @@
           "id": "muralha",
           "name": "Muralha",
           "pillar": "Combate",
+          "covers": [
+            "Bloquear, resistir impacto, vigília"
+          ],
           "nodes": [
             {
               "id": "guarda/muralha",
@@ -1765,6 +1808,9 @@
           "id": "guardiao",
           "name": "Guardião",
           "pillar": "Combate",
+          "covers": [
+            "Proteger aliado, cobrir posição"
+          ],
           "nodes": [
             {
               "id": "guarda/guardiao",
@@ -1877,6 +1923,10 @@
           "id": "sustento",
           "name": "Sustento",
           "pillar": "Mundo",
+          "covers": [
+            "Bloquear, resistir impacto, vigília",
+            "Sustento, resistência a clima/veneno"
+          ],
           "nodes": [
             {
               "id": "guarda/sustento",
@@ -2003,6 +2053,9 @@
           "id": "santuario",
           "name": "Santuário",
           "pillar": "Almas",
+          "covers": [
+            "Santuário, abrigo, zona segura"
+          ],
           "nodes": [
             {
               "id": "guarda/santuario",
@@ -2122,6 +2175,10 @@
           "id": "sombra",
           "name": "Sombra",
           "pillar": "Combate",
+          "covers": [
+            "Furtividade, esconder-se, mover sem ruído",
+            "Disfarce discreto, sumir na multidão"
+          ],
           "nodes": [
             {
               "id": "trilha/sombra",
@@ -2232,6 +2289,9 @@
           "id": "acrobata",
           "name": "Acrobata",
           "pillar": "Combate",
+          "covers": [
+            "Acrobacia, equilíbrio, salto preciso"
+          ],
           "nodes": [
             {
               "id": "trilha/acrobata",
@@ -2357,6 +2417,11 @@
           "id": "caminho",
           "name": "Caminho",
           "pillar": "Mundo",
+          "covers": [
+            "Viagem, orientação, marcha",
+            "Truques de mão, fechaduras, dispositivos",
+            "Armadilhas: achar, armar, desarmar"
+          ],
           "nodes": [
             {
               "id": "trilha/caminho",
@@ -2467,6 +2532,11 @@
           "id": "multidao",
           "name": "Multidão",
           "pillar": "Almas",
+          "covers": [
+            "Furtividade, esconder-se, mover sem ruído",
+            "Disfarce discreto, sumir na multidão",
+            "Truques de mão, fechaduras, dispositivos"
+          ],
           "nodes": [
             {
               "id": "trilha/multidao",
@@ -2586,6 +2656,10 @@
           "id": "estrategista",
           "name": "Estrategista",
           "pillar": "Combate",
+          "covers": [
+            "Plano de batalha, coordenar tática",
+            "Leverage social, ler intenção"
+          ],
           "nodes": [
             {
               "id": "insight/estrategista",
@@ -2726,6 +2800,9 @@
           "id": "armadilheiro",
           "name": "Armadilheiro",
           "pillar": "Combate",
+          "covers": [
+            "Armadilhas: achar, armar, desarmar"
+          ],
           "nodes": [
             {
               "id": "insight/armadilheiro",
@@ -2851,6 +2928,9 @@
           "id": "investigacao",
           "name": "Investigação",
           "pillar": "Mundo",
+          "covers": [
+            "Investigar, analisar pista, deduzir"
+          ],
           "nodes": [
             {
               "id": "insight/investigacao",
@@ -2962,6 +3042,10 @@
           "id": "leitura",
           "name": "Leitura",
           "pillar": "Almas",
+          "covers": [
+            "Percepção, notar detalhe, ler cena",
+            "Leverage social, ler intenção"
+          ],
           "nodes": [
             {
               "id": "insight/leitura",
@@ -3083,6 +3167,9 @@
           "id": "presenca-de-guerra",
           "name": "Presença de Guerra",
           "pillar": "Combate",
+          "covers": [
+            "Intimidar (medo, grito de guerra)"
+          ],
           "nodes": [
             {
               "id": "voz/presenca-de-guerra",
@@ -3208,6 +3295,9 @@
           "id": "orador",
           "name": "Orador",
           "pillar": "Almas",
+          "covers": [
+            "Persuadir, negociar, oratória"
+          ],
           "nodes": [
             {
               "id": "voz/orador",
@@ -3319,6 +3409,9 @@
           "id": "palco",
           "name": "Palco",
           "pillar": "Mundo",
+          "covers": [
+            "Performance, plateia, palco"
+          ],
           "nodes": [
             {
               "id": "voz/palco",
@@ -3429,6 +3522,9 @@
           "id": "elo",
           "name": "Elo",
           "pillar": "Almas",
+          "covers": [
+            "Cura espiritual, elo, conforto"
+          ],
           "nodes": [
             {
               "id": "voz/elo",
@@ -3562,6 +3658,10 @@
           "id": "artes",
           "name": "Artes",
           "pillar": "Almas",
+          "covers": [
+            "Arte, escrita, composição",
+            "Performance, plateia, palco"
+          ],
           "nodes": [
             {
               "id": "oficio/artes",
@@ -3690,6 +3790,9 @@
           "id": "artesanato",
           "name": "Artesanato",
           "pillar": "Mundo",
+          "covers": [
+            "Artesanato fino, costura, precisão manual"
+          ],
           "nodes": [
             {
               "id": "oficio/artesanato",
@@ -3804,6 +3907,9 @@
           "id": "herbario",
           "name": "Herbário",
           "pillar": "Mundo",
+          "covers": [
+            "Herbário, remédio, cozinha"
+          ],
           "nodes": [
             {
               "id": "oficio/herbario",
@@ -3931,6 +4037,9 @@
           "id": "comercio",
           "name": "Comércio",
           "pillar": "Almas",
+          "covers": [
+            "Comércio, barganha, avaliar preço"
+          ],
           "nodes": [
             {
               "id": "oficio/comercio",
@@ -4161,10 +4270,18 @@
       "domains": [
         "corpo"
       ],
+      "disciplines": [
+        {
+          "domain_id": "corpo",
+          "branch_id": "oficio-do-ferro",
+          "name": "Ofício do Ferro",
+          "root_id": "corpo/oficio-do-ferro"
+        }
+      ],
       "attributes": [
         "FOR"
       ],
-      "note": "Ofício do Ferro: forja/demolição"
+      "note": "Ofício do Ferro"
     },
     {
       "id": "briga-duelo-ritualizado-presenca-fisica",
@@ -4172,11 +4289,31 @@
       "domains": [
         "corpo"
       ],
+      "disciplines": [
+        {
+          "domain_id": "corpo",
+          "branch_id": "duelista",
+          "name": "Duelista",
+          "root_id": "corpo/duelista"
+        },
+        {
+          "domain_id": "corpo",
+          "branch_id": "berserker",
+          "name": "Berserker",
+          "root_id": "corpo/berserker"
+        },
+        {
+          "domain_id": "corpo",
+          "branch_id": "presenca",
+          "name": "Presença",
+          "root_id": "corpo/presenca"
+        }
+      ],
       "attributes": [
         "FOR",
         "DES"
       ],
-      "note": "Duelista / Presença"
+      "note": "Duelista / Berserker / Presença"
     },
     {
       "id": "acrobacia-equilibrio-salto-preciso",
@@ -4184,10 +4321,18 @@
       "domains": [
         "trilha"
       ],
+      "disciplines": [
+        {
+          "domain_id": "trilha",
+          "branch_id": "acrobata",
+          "name": "Acrobata",
+          "root_id": "trilha/acrobata"
+        }
+      ],
       "attributes": [
         "DES"
       ],
-      "note": "Ramo Acrobata"
+      "note": "Acrobata"
     },
     {
       "id": "furtividade-esconder-se-mover-sem-ruido",
@@ -4195,16 +4340,44 @@
       "domains": [
         "trilha"
       ],
+      "disciplines": [
+        {
+          "domain_id": "trilha",
+          "branch_id": "sombra",
+          "name": "Sombra",
+          "root_id": "trilha/sombra"
+        },
+        {
+          "domain_id": "trilha",
+          "branch_id": "multidao",
+          "name": "Multidão",
+          "root_id": "trilha/multidao"
+        }
+      ],
       "attributes": [
         "DES"
       ],
-      "note": "Ramo Sombra"
+      "note": "Sombra / Multidão"
     },
     {
       "id": "disfarce-discreto-sumir-na-multidao",
       "name": "Disfarce discreto, sumir na multidão",
       "domains": [
         "trilha"
+      ],
+      "disciplines": [
+        {
+          "domain_id": "trilha",
+          "branch_id": "sombra",
+          "name": "Sombra",
+          "root_id": "trilha/sombra"
+        },
+        {
+          "domain_id": "trilha",
+          "branch_id": "multidao",
+          "name": "Multidão",
+          "root_id": "trilha/multidao"
+        }
       ],
       "attributes": [
         "DES",
@@ -4218,11 +4391,19 @@
       "domains": [
         "trilha"
       ],
+      "disciplines": [
+        {
+          "domain_id": "trilha",
+          "branch_id": "caminho",
+          "name": "Caminho",
+          "root_id": "trilha/caminho"
+        }
+      ],
       "attributes": [
         "SAB",
         "CON"
       ],
-      "note": "Ramo Caminho"
+      "note": "Caminho"
     },
     {
       "id": "tiro-mira-precisao-a-distancia",
@@ -4230,10 +4411,24 @@
       "domains": [
         "precisao"
       ],
+      "disciplines": [
+        {
+          "domain_id": "precisao",
+          "branch_id": "atirador",
+          "name": "Atirador",
+          "root_id": "precisao/atirador"
+        },
+        {
+          "domain_id": "precisao",
+          "branch_id": "truqueiro",
+          "name": "Truqueiro",
+          "root_id": "precisao/truqueiro"
+        }
+      ],
       "attributes": [
         "DES"
       ],
-      "note": "Ramo Atirador"
+      "note": "Atirador / Truqueiro"
     },
     {
       "id": "rastrear-ler-rastros-caca",
@@ -4241,16 +4436,32 @@
       "domains": [
         "precisao"
       ],
+      "disciplines": [
+        {
+          "domain_id": "precisao",
+          "branch_id": "rastreador",
+          "name": "Rastreador",
+          "root_id": "precisao/rastreador"
+        }
+      ],
       "attributes": [
         "SAB"
       ],
-      "note": "Ramo Rastreador"
+      "note": "Rastreador"
     },
     {
       "id": "sobrevivencia-no-selvagem-acampar",
       "name": "Sobrevivência no selvagem, acampar",
       "domains": [
         "precisao"
+      ],
+      "disciplines": [
+        {
+          "domain_id": "precisao",
+          "branch_id": "rastreador",
+          "name": "Rastreador",
+          "root_id": "precisao/rastreador"
+        }
       ],
       "attributes": [
         "SAB"
@@ -4261,12 +4472,26 @@
       "id": "truques-de-mao-fechaduras-dispositivos",
       "name": "Truques de mão, fechaduras, dispositivos",
       "domains": [
-        "precisao"
+        "trilha"
+      ],
+      "disciplines": [
+        {
+          "domain_id": "trilha",
+          "branch_id": "caminho",
+          "name": "Caminho",
+          "root_id": "trilha/caminho"
+        },
+        {
+          "domain_id": "trilha",
+          "branch_id": "multidao",
+          "name": "Multidão",
+          "root_id": "trilha/multidao"
+        }
       ],
       "attributes": [
         "DES"
       ],
-      "note": "Ramo Truqueiro"
+      "note": "Caminho / Multidão"
     },
     {
       "id": "sinais-comunicacao-a-distancia",
@@ -4274,11 +4499,19 @@
       "domains": [
         "precisao"
       ],
+      "disciplines": [
+        {
+          "domain_id": "precisao",
+          "branch_id": "sinaleiro",
+          "name": "Sinaleiro",
+          "root_id": "precisao/sinaleiro"
+        }
+      ],
       "attributes": [
         "INT",
         "DES"
       ],
-      "note": "Ramo Sinaleiro"
+      "note": "Sinaleiro"
     },
     {
       "id": "identificar-magia-ritual-conhecimento-arcano",
@@ -4286,10 +4519,18 @@
       "domains": [
         "arcana"
       ],
+      "disciplines": [
+        {
+          "domain_id": "arcana",
+          "branch_id": "erudicao",
+          "name": "Erudição",
+          "root_id": "arcana/erudicao"
+        }
+      ],
       "attributes": [
         "INT"
       ],
-      "note": "Erudição / Evocação"
+      "note": "Erudição"
     },
     {
       "id": "invocar-controlar-efeito-magico",
@@ -4297,16 +4538,38 @@
       "domains": [
         "arcana"
       ],
+      "disciplines": [
+        {
+          "domain_id": "arcana",
+          "branch_id": "evocacao",
+          "name": "Evocação",
+          "root_id": "arcana/evocacao"
+        },
+        {
+          "domain_id": "arcana",
+          "branch_id": "invocacao",
+          "name": "Invocação",
+          "root_id": "arcana/invocacao"
+        }
+      ],
       "attributes": [
         "INT"
       ],
-      "note": "Invocação"
+      "note": "Evocação / Invocação"
     },
     {
       "id": "ilusao-veu-ocultar-magia",
       "name": "Ilusão, véu, ocultar magia",
       "domains": [
         "arcana"
+      ],
+      "disciplines": [
+        {
+          "domain_id": "arcana",
+          "branch_id": "veu",
+          "name": "Véu",
+          "root_id": "arcana/veu"
+        }
       ],
       "attributes": [
         "INT"
@@ -4319,16 +4582,38 @@
       "domains": [
         "guarda"
       ],
+      "disciplines": [
+        {
+          "domain_id": "guarda",
+          "branch_id": "muralha",
+          "name": "Muralha",
+          "root_id": "guarda/muralha"
+        },
+        {
+          "domain_id": "guarda",
+          "branch_id": "sustento",
+          "name": "Sustento",
+          "root_id": "guarda/sustento"
+        }
+      ],
       "attributes": [
         "CON"
       ],
-      "note": "Muralha / Vigília"
+      "note": "Muralha / Sustento"
     },
     {
       "id": "proteger-aliado-cobrir-posicao",
       "name": "Proteger aliado, cobrir posição",
       "domains": [
         "guarda"
+      ],
+      "disciplines": [
+        {
+          "domain_id": "guarda",
+          "branch_id": "guardiao",
+          "name": "Guardião",
+          "root_id": "guarda/guardiao"
+        }
       ],
       "attributes": [
         "CON",
@@ -4342,6 +4627,14 @@
       "domains": [
         "guarda"
       ],
+      "disciplines": [
+        {
+          "domain_id": "guarda",
+          "branch_id": "sustento",
+          "name": "Sustento",
+          "root_id": "guarda/sustento"
+        }
+      ],
       "attributes": [
         "CON"
       ],
@@ -4353,6 +4646,14 @@
       "domains": [
         "guarda"
       ],
+      "disciplines": [
+        {
+          "domain_id": "guarda",
+          "branch_id": "santuario",
+          "name": "Santuário",
+          "root_id": "guarda/santuario"
+        }
+      ],
       "attributes": [
         "CON",
         "SAB"
@@ -4363,18 +4664,41 @@
       "id": "percepcao-notar-detalhe-ler-cena",
       "name": "Percepção, notar detalhe, ler cena",
       "domains": [
+        "precisao",
         "insight"
+      ],
+      "disciplines": [
+        {
+          "domain_id": "precisao",
+          "branch_id": "sinaleiro",
+          "name": "Sinaleiro",
+          "root_id": "precisao/sinaleiro"
+        },
+        {
+          "domain_id": "insight",
+          "branch_id": "leitura",
+          "name": "Leitura",
+          "root_id": "insight/leitura"
+        }
       ],
       "attributes": [
         "SAB"
       ],
-      "note": "Leitura"
+      "note": "Sinaleiro / Leitura"
     },
     {
       "id": "investigar-analisar-pista-deduzir",
       "name": "Investigar, analisar pista, deduzir",
       "domains": [
         "insight"
+      ],
+      "disciplines": [
+        {
+          "domain_id": "insight",
+          "branch_id": "investigacao",
+          "name": "Investigação",
+          "root_id": "insight/investigacao"
+        }
       ],
       "attributes": [
         "INT"
@@ -4385,19 +4709,42 @@
       "id": "armadilhas-achar-armar-desarmar",
       "name": "Armadilhas: achar, armar, desarmar",
       "domains": [
+        "trilha",
         "insight"
+      ],
+      "disciplines": [
+        {
+          "domain_id": "trilha",
+          "branch_id": "caminho",
+          "name": "Caminho",
+          "root_id": "trilha/caminho"
+        },
+        {
+          "domain_id": "insight",
+          "branch_id": "armadilheiro",
+          "name": "Armadilheiro",
+          "root_id": "insight/armadilheiro"
+        }
       ],
       "attributes": [
         "INT",
         "DES"
       ],
-      "note": "Armadilheiro"
+      "note": "Caminho / Armadilheiro"
     },
     {
       "id": "plano-de-batalha-coordenar-tatica",
       "name": "Plano de batalha, coordenar tática",
       "domains": [
         "insight"
+      ],
+      "disciplines": [
+        {
+          "domain_id": "insight",
+          "branch_id": "estrategista",
+          "name": "Estrategista",
+          "root_id": "insight/estrategista"
+        }
       ],
       "attributes": [
         "INT"
@@ -4410,28 +4757,66 @@
       "domains": [
         "insight"
       ],
+      "disciplines": [
+        {
+          "domain_id": "insight",
+          "branch_id": "estrategista",
+          "name": "Estrategista",
+          "root_id": "insight/estrategista"
+        },
+        {
+          "domain_id": "insight",
+          "branch_id": "leitura",
+          "name": "Leitura",
+          "root_id": "insight/leitura"
+        }
+      ],
       "attributes": [
         "SAB",
         "CAR"
       ],
-      "note": "Leitura"
+      "note": "Estrategista / Leitura"
     },
     {
       "id": "intimidar-medo-grito-de-guerra",
       "name": "Intimidar (medo, grito de guerra)",
       "domains": [
+        "corpo",
         "voz"
       ],
-      "attributes": [
-        "CAR"
+      "disciplines": [
+        {
+          "domain_id": "corpo",
+          "branch_id": "presenca",
+          "name": "Presença",
+          "root_id": "corpo/presenca"
+        },
+        {
+          "domain_id": "voz",
+          "branch_id": "presenca-de-guerra",
+          "name": "Presença de Guerra",
+          "root_id": "voz/presenca-de-guerra"
+        }
       ],
-      "note": "Presença de Guerra; físico → Corpo/FOR"
+      "attributes": [
+        "CAR",
+        "FOR"
+      ],
+      "note": "Presença / Presença de Guerra"
     },
     {
       "id": "persuadir-negociar-oratoria",
       "name": "Persuadir, negociar, oratória",
       "domains": [
         "voz"
+      ],
+      "disciplines": [
+        {
+          "domain_id": "voz",
+          "branch_id": "orador",
+          "name": "Orador",
+          "root_id": "voz/orador"
+        }
       ],
       "attributes": [
         "CAR"
@@ -4445,6 +4830,20 @@
         "voz",
         "oficio"
       ],
+      "disciplines": [
+        {
+          "domain_id": "voz",
+          "branch_id": "palco",
+          "name": "Palco",
+          "root_id": "voz/palco"
+        },
+        {
+          "domain_id": "oficio",
+          "branch_id": "artes",
+          "name": "Artes",
+          "root_id": "oficio/artes"
+        }
+      ],
       "attributes": [
         "CAR"
       ],
@@ -4455,6 +4854,14 @@
       "name": "Cura espiritual, elo, conforto",
       "domains": [
         "voz"
+      ],
+      "disciplines": [
+        {
+          "domain_id": "voz",
+          "branch_id": "elo",
+          "name": "Elo",
+          "root_id": "voz/elo"
+        }
       ],
       "attributes": [
         "CAR",
@@ -4468,6 +4875,14 @@
       "domains": [
         "oficio"
       ],
+      "disciplines": [
+        {
+          "domain_id": "oficio",
+          "branch_id": "artes",
+          "name": "Artes",
+          "root_id": "oficio/artes"
+        }
+      ],
       "attributes": [
         "CAR",
         "INT"
@@ -4479,6 +4894,14 @@
       "name": "Artesanato fino, costura, precisão manual",
       "domains": [
         "oficio"
+      ],
+      "disciplines": [
+        {
+          "domain_id": "oficio",
+          "branch_id": "artesanato",
+          "name": "Artesanato",
+          "root_id": "oficio/artesanato"
+        }
       ],
       "attributes": [
         "DES",
@@ -4492,6 +4915,14 @@
       "domains": [
         "oficio"
       ],
+      "disciplines": [
+        {
+          "domain_id": "oficio",
+          "branch_id": "herbario",
+          "name": "Herbário",
+          "root_id": "oficio/herbario"
+        }
+      ],
       "attributes": [
         "SAB"
       ],
@@ -4502,6 +4933,14 @@
       "name": "Comércio, barganha, avaliar preço",
       "domains": [
         "oficio"
+      ],
+      "disciplines": [
+        {
+          "domain_id": "oficio",
+          "branch_id": "comercio",
+          "name": "Comércio",
+          "root_id": "oficio/comercio"
+        }
       ],
       "attributes": [
         "CAR",
@@ -4515,10 +4954,18 @@
       "domains": [
         "corpo"
       ],
+      "disciplines": [
+        {
+          "domain_id": "corpo",
+          "branch_id": "oficio-do-ferro",
+          "name": "Ofício do Ferro",
+          "root_id": "corpo/oficio-do-ferro"
+        }
+      ],
       "attributes": [
         "FOR"
       ],
-      "note": "Ofício do Ferro (não Ofício civil)"
+      "note": "Ofício do Ferro"
     }
   ],
   "weapons": [

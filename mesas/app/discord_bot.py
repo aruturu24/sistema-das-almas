@@ -605,14 +605,28 @@ def _message(*, content: str | None = None, embeds: list | None = None, ephemera
     return {"type": CHANNEL_MESSAGE, "data": data}
 
 
+def _skill_alias(name: str) -> str:
+    for sep in (",", ":", "("):
+        if sep in name:
+            return name.split(sep, 1)[0].strip()
+    return name.strip()
+
+
 def _find_skill(alvo: str) -> dict | None:
     text = alvo.strip().casefold()
     by_id = rules.SKILL_BY_ID.get(alvo.strip())
     if by_id:
         return by_id
+    hits = []
     for skill in rules.SKILLS:
-        if skill["name"].casefold() == text or skill["id"].casefold() == text:
+        name = skill["name"].casefold()
+        alias = _skill_alias(skill["name"]).casefold()
+        if name == text or skill["id"].casefold() == text or alias == text:
             return skill
+        if name.startswith(text) or alias.startswith(text):
+            hits.append(skill)
+    if len(hits) == 1:
+        return hits[0]
     return None
 
 

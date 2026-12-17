@@ -704,6 +704,7 @@ button.disc-open:focus-visible:before { opacity: 1; }
 
 .tree-branch { margin: 8px 0 24px; }
 .branch-name { margin: 10px 0 6px; }
+.branch-covers { margin: -2px 0 8px; }
 .branch-name span {
   margin-left: 8px;
   color: var(--mako-ink-muted);

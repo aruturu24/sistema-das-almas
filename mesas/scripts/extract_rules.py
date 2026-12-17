@@ -86,11 +86,14 @@ class CatalogParser(HTMLParser):
         if self.section == "disciplinas" and "discipline-name" in classes:
             self.capture.append(("domain", tag, []))
         if self.section == "disciplinas" and "branch-name" in classes and self.domain is not None:
-            self.branch = {"name": "", "pillar": "", "nodes": []}
+            self.branch = {"name": "", "pillar": "", "covers": [], "nodes": []}
             self.domain["branches"].append(self.branch)
             self.in_branch_name = True
             self.branch_buf = []
             self.node = None
+        if self.section == "disciplinas" and "branch-covers" in classes and self.branch is not None:
+            raw = amap.get("data-covers", "")
+            self.branch["covers"] = [part.strip() for part in raw.split("|") if part.strip()]
         if "branch-pillar" in classes and self.in_branch_name:
             self.in_pillar = True
             self.pillar_buf = []
@@ -261,11 +264,15 @@ def build(parsed: CatalogParser) -> dict:
                 }
                 nodes_out.append(item)
                 bag.append(item)
+            covers = list(branch.get("covers") or [])
+            if not covers:
+                errors.append(f"ramo sem cobertura em {domain['name']} / {branch['name']}")
             branches_out.append(
                 {
                     "id": slug(branch["name"]),
                     "name": branch["name"],
                     "pillar": branch["pillar"],
+                    "covers": covers,
                     "nodes": nodes_out,
                 }
             )
@@ -318,38 +325,91 @@ def build(parsed: CatalogParser) -> dict:
         )
 
     known_domains = {d["name"]: d["id"] for d in domains_out}
+    branches_by_name: dict[str, list[dict]] = {}
+    cover_index: dict[str, list[dict]] = {}
+    for domain in domains_out:
+        for branch in domain["branches"]:
+            root = next((node for node in branch["nodes"] if node["is_root"]), None)
+            if root is None:
+                errors.append(f"ramo sem raiz: {domain['name']} / {branch['name']}")
+                continue
+            item = {
+                "domain_id": domain["id"],
+                "domain_name": domain["name"],
+                "branch_id": branch["id"],
+                "name": branch["name"],
+                "root_id": root["id"],
+            }
+            branches_by_name.setdefault(branch["name"], []).append(item)
+            for skill_name in branch["covers"]:
+                cover_index.setdefault(skill_name, []).append(item)
+    for name, hits in branches_by_name.items():
+        if len(hits) > 1:
+            errors.append(f"ramo duplicado: {name}")
+
     skills = []
     used_skill_ids: dict[str, int] = {}
+    seen_skill_names: set[str] = set()
     for row in parsed.pericias:
         if len(row) < 4 or row[0] in {"Quando pedirem…", "Quando pedirem..."}:
             continue
-        if " ou " in row[1]:
-            domain_names = [part.strip() for part in row[1].split(" ou ")]
-        else:
-            domain_names = [row[1].strip()]
-        domain_ids = []
-        for name in domain_names:
-            if name not in known_domains:
-                errors.append(f"perícia '{row[0]}' com domínio desconhecido '{name}'")
-                continue
-            domain_ids.append(known_domains[name])
+        skill_name = row[0]
+        listed = [part.strip() for part in row[1].split(" / ") if part.strip()]
+        covering = cover_index.get(skill_name, [])
+        covering_names = [item["name"] for item in covering]
+        if not covering:
+            errors.append(f"perícia '{skill_name}' sem disciplina")
+        if set(listed) != set(covering_names):
+            errors.append(
+                f"perícia '{skill_name}' lista {listed} e as disciplinas cobrem {covering_names}"
+            )
         attributes = [part.strip() for part in row[2].split("/")]
         for attr in attributes:
             if attr not in ATTRS:
-                errors.append(f"perícia '{row[0]}' com atributo '{attr}'")
-        skill_id = slug(row[0])[:80]
+                errors.append(f"perícia '{skill_name}' com atributo '{attr}'")
+        domain_names = []
+        for domain_name in (part.strip() for part in row[3].replace(" ou ", " / ").split(" / ")):
+            if not domain_name:
+                continue
+            if domain_name not in known_domains:
+                errors.append(f"perícia '{skill_name}' com domínio desconhecido '{domain_name}'")
+                continue
+            domain_names.append(domain_name)
+        domain_ids = []
+        for item in covering:
+            if item["domain_id"] not in domain_ids:
+                domain_ids.append(item["domain_id"])
+        expected_domains = [known_domains[name] for name in domain_names]
+        if set(domain_ids) != set(expected_domains):
+            errors.append(
+                f"perícia '{skill_name}' domínio {domain_names} não bate com as disciplinas"
+            )
+        skill_id = slug(skill_name)[:80]
         used_skill_ids[skill_id] = used_skill_ids.get(skill_id, 0) + 1
         if used_skill_ids[skill_id] > 1:
             skill_id = f"{skill_id}-{used_skill_ids[skill_id]}"
+        seen_skill_names.add(skill_name)
         skills.append(
             {
                 "id": skill_id,
-                "name": row[0],
+                "name": skill_name,
                 "domains": domain_ids,
+                "disciplines": [
+                    {
+                        "domain_id": item["domain_id"],
+                        "branch_id": item["branch_id"],
+                        "name": item["name"],
+                        "root_id": item["root_id"],
+                    }
+                    for item in covering
+                ],
                 "attributes": attributes,
-                "note": row[3],
+                "note": " / ".join(covering_names),
             }
         )
+    for skill_name in cover_index:
+        if skill_name not in seen_skill_names:
+            errors.append(f"cobertura sem linha de lookup: {skill_name}")
 
     weapons = []
     shield_bonus = 2

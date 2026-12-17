@@ -185,7 +185,7 @@ Ações: +1/nível até nv7; depois +1 em 9, 12 e 16 (teto 10). PM não cresce c
 
 # CAPÍTULO 3: OS 8 DOMÍNIOS · PERÍCIAS VIVAS
 
-Os domínios substituem as perícias tradicionais de mesa: combate, ofício, arte, estudo, viagem e palavra — não só agressão.
+Os domínios substituem as perícias tradicionais de mesa: combate, ofício, arte, estudo, viagem e palavra — não só agressão. Cada disciplina declara quais nomes de outras mesas ela cobre.
 
 **Pré-requisito:** Raiz + nó anterior no caminho. O **REQ** de cada nó lista o superior (ex.: `REQ Lâmina · DES 5`) e, se houver, atributos.
 **Forks** são caminhos paralelos: pegar um não impede pegar outro depois — basta seguir a ordem de cada linha (cada nó custa **1 PD**).
@@ -203,7 +203,10 @@ Cada domínio abaixo lista seus ramos (caminhos). O primeiro nó de cada ramo é
 Maestria do corpo: luta, esforço, ofício pesado e presença. O ramo Ofício do Ferro é trabalho físico (forja/demolição) — para arte, costura, cozinha e comércio use o domínio Ofício.
 
 
-### ⚔️ Duelista (Combate)
+### Duelista (Combate)
+
+
+Cobre: Briga
 
 
 <div class="skill-tree-print">
@@ -250,7 +253,10 @@ Maestria do corpo: luta, esforço, ofício pesado e presença. O ramo Ofício do
 **Punho Ascendente.** Ápice do caminho desarmado: críticos mais fáceis (19–20) e +1d6 de dano — o corpo vira arma completa.
 
 
-### 💀 Berserker (Combate)
+### Berserker (Combate)
+
+
+Cobre: Briga
 
 
 <div class="skill-tree-print">
@@ -282,7 +288,10 @@ Maestria do corpo: luta, esforço, ofício pesado e presença. O ramo Ofício do
 **Investida Sangrenta.** Em Fúria, mover e atacar na mesma ativação sem sofrer AO — investida clássica de berserker atravessando a linha inimiga.
 
 
-### 🔨 Ofício do Ferro (Mundo)
+### Ofício do Ferro (Mundo)
+
+
+Cobre: Atletismo · Forja pesada
 
 
 <div class="skill-tree-print">
@@ -311,7 +320,10 @@ Maestria do corpo: luta, esforço, ofício pesado e presença. O ramo Ofício do
 **Quebra-Montanha.** Um ataque que ignora o bônus de armadura do alvo (não a CA base inteira, só o que a armadura adiciona): fura placas e cotas com força pura.
 
 
-### 😤 Presença (Almas)
+### Presença (Almas)
+
+
+Cobre: Briga · Intimidar
 
 
 <div class="skill-tree-print">
@@ -350,7 +362,10 @@ Maestria do corpo: luta, esforço, ofício pesado e presença. O ramo Ofício do
 Distância e detalhe. Atirador tem três estilos de tiro; Truqueiro, Rastreador e Sinaleiro são caminhos próprios.
 
 
-### 🔭 Atirador (Combate)
+### Atirador (Combate)
+
+
+Cobre: Tiro
 
 
 <div class="skill-tree-print">
@@ -382,7 +397,10 @@ Distância e detalhe. Atirador tem três estilos de tiro; Truqueiro, Rastreador 
 **Rompedor.** Tiro feito para furar abrigo: ignora cobertura parcial e causa +1d6 contra armadura pesada. Cobertura parcial = meio corpo atrás de muro/caixa; cobertura total ainda bloqueia sem outros truques (como Ricochete).
 
 
-### 🃏 Truqueiro (Combate)
+### Truqueiro (Combate)
+
+
+Cobre: Tiro
 
 
 <div class="skill-tree-print">
@@ -411,7 +429,10 @@ Distância e detalhe. Atirador tem três estilos de tiro; Truqueiro, Rastreador 
 **Ricochete Duplo.** Um único projétil atinge dois alvos via ricochete — o mestre define o segundo alvo válido na geometria da cena.
 
 
-### 🐾 Rastreador (Mundo)
+### Rastreador (Mundo)
+
+
+Cobre: Rastrear · Sobrevivência
 
 
 <div class="skill-tree-print">
@@ -440,7 +461,10 @@ Distância e detalhe. Atirador tem três estilos de tiro; Truqueiro, Rastreador 
 **Sentidos do Predador.** Marcados não conseguem se esconder de você e você ganha +2 de iniciativa — o predador age primeiro contra a presa.
 
 
-### 📡 Sinaleiro (Almas)
+### Sinaleiro (Almas)
+
+
+Cobre: Sinais · Percepção
 
 
 <div class="skill-tree-print">
@@ -479,7 +503,10 @@ Distância e detalhe. Atirador tem três estilos de tiro; Truqueiro, Rastreador 
 Trama mágica. Evocação tem três forks elementais (Fogo, Relâmpago, Gelo) — você pode investir em mais de um. Também Invocação, Erudição e Véu.
 
 
-### 🔮 Evocação (Combate)
+### Evocação (Combate)
+
+
+Cobre: Invocar
 
 
 <div class="skill-tree-print">
@@ -490,7 +517,7 @@ Trama mágica. Evocação tem três forks elementais (Fogo, Relâmpago, Gelo) �
 **Evocação.** Magia elemental básica (1d6+INT). Fora de combate serve para acender, aquecer ou apagar uma área pequena. Os elementos abaixo (Fogo, Relâmpago, Gelo) são forks: você pode aprofundar mais de um, desde que respeite a ordem de cada linha e gaste PD.
 
 
-**Chama.** Fork: caminho paralelo na árvore. Pegar este nó não impede comprar os outros forks da mesma raiz depois — basta seguir a ordem de cada linha e gastar 1 PD por nó. Especialização em fogo. A linha sobe de Projétil Ígneo (alvo único, 1d10+INT) para Explosão (cone 3 grid, 2d8), Inferno (raio 4 grid, 3d8; ignora resistência a fogo) e Meteoro Ígneo (raio 6 grid, 4d10). Área e queima — controle de espaço pelo calor.
+**Chama.** Fork: caminho paralelo na árvore. Pegar este nó não impede comprar os outros forks da mesma raiz depois — basta seguir a ordem de cada linha e gastar 1 PD por nó. Especialização em fogo: área e queima — controle de espaço pelo calor.
 
 
 **Projétil Ígneo.** Feitiço de fogo focado: 1d10+INT em um alvo. Mais dano que a Evocação básica, sem área — precisão flamejante.
@@ -502,10 +529,10 @@ Trama mágica. Evocação tem três forks elementais (Fogo, Relâmpago, Gelo) �
 **Inferno.** Área ampla (raio 4 grid, 3d8) que ignora resistência a fogo. Finisher elemental caro em espaço e PM — limpa salas.
 
 
-**Meteoro Ígneo.** Impacto devastador (4d10 em raio 6 grid). Magia de artilharia: prepare posição e avise o grupo antes de soltar.
+**Meteoro Ígneo.** Impacto devastador (4d10 em 6 grid). Magia de artilharia: prepare posição e avise o grupo antes de soltar.
 
 
-**Raio.** Fork: caminho paralelo na árvore. Pegar este nó não impede comprar os outros forks da mesma raiz depois — basta seguir a ordem de cada linha e gastar 1 PD por nó. Especialização em relâmpago. A linha sobe de Faísca (alvo único, 1d8+INT; crítico Atordoa 1 turno) para Tempestade (linha 6 grid, 2d6), Destruição (linha 6 grid, 3d8 + Atordoado TDD CON) e Tempestade Primordial (linha 10 grid, 4d8 + Atordoado TDD CON −2).
+**Raio.** Fork: caminho paralelo na árvore. Pegar este nó não impede comprar os outros forks da mesma raiz depois — basta seguir a ordem de cada linha e gastar 1 PD por nó. Especialização em relâmpago: ataques em linha e atordoamento.
 
 
 **Faísca.** Relâmpago pontual (1d8+INT); em crítico, Atordoado 1 turno. Atordoado = perde o próximo turno e não usa reações.
@@ -514,13 +541,13 @@ Trama mágica. Evocação tem três forks elementais (Fogo, Relâmpago, Gelo) �
 **Tempestade.** Linha de 6 grid com 2d6: corta corredores e fileiras. Posicione o ângulo para pegar vários inimigos alinhados.
 
 
-**Destruição.** Linha de 6 grid reforçada (3d8) e Atordoado (TDD CON). Controle + dano no caminho do raio.
+**Destruição.** Linha reforçada (3d8) e Atordoado (TDD CON). Controle + dano no caminho do raio.
 
 
 **Tempestade Primordial.** Ápice do relâmpago: linha 10 grid, 4d8, Atordoado com TDD CON −2. Magia de campo de batalha inteiro.
 
 
-**Gelo.** Fork: caminho paralelo na árvore. Pegar este nó não impede comprar os outros forks da mesma raiz depois — basta seguir a ordem de cada linha e gastar 1 PD por nó. Especialização em gelo. A linha sobe de Lâmina de Gelo (1d8+INT; alvo −1 grid de movimento) e Prisão Glacial (prende, TDD CON; fora sela passagem 1 cena) para Nevasca (raio 3 grid, 2d6; terreno difícil 2 rodadas) e Era Glacial (raio 4 grid; inimigos −2 grid de movimento; 3d8 gelo, TDD CON pela metade).
+**Gelo.** Fork: caminho paralelo na árvore. Pegar este nó não impede comprar os outros forks da mesma raiz depois — basta seguir a ordem de cada linha e gastar 1 PD por nó. Especialização em gelo: lentidão, controle de movimento e prisão.
 
 
 **Lâmina de Gelo.** Corte gelado (1d8+INT) que reduz 1 grid do movimento do alvo — dano com freio de perseguição.
@@ -529,13 +556,16 @@ Trama mágica. Evocação tem três forks elementais (Fogo, Relâmpago, Gelo) �
 **Prisão Glacial.** Prende o alvo (TDD CON). Fora de combate, sela uma passagem por 1 cena (porta, corredor, fresta) com gelo.
 
 
-**Nevasca.** Raio 3 grid (2d6) vira terreno difícil por 2 rodadas: inimigos gastam mais movimento para atravessar o frio.
+**Nevasca.** Área 3 grid (2d6) vira terreno difícil por 2 rodadas: inimigos gastam mais movimento para atravessar o frio.
 
 
-**Era Glacial.** Raio 4 grid: inimigos com −2 grid de movimento e 3d8 de gelo (TDD CON pela metade). Domina o tabuleiro pelo frio.
+**Era Glacial.** Campo de 4 grid: inimigos com −2 grid de movimento e 3d8 de gelo (TDD CON pela metade). Domina o tabuleiro pelo frio.
 
 
-### 👻 Invocação (Combate)
+### Invocação (Combate)
+
+
+Cobre: Invocar
 
 
 <div class="skill-tree-print">
@@ -564,7 +594,10 @@ Trama mágica. Evocação tem três forks elementais (Fogo, Relâmpago, Gelo) �
 **Avatar.** 1× por dia: invocação grande por 3 rodadas (PV 30, 2d8+INT). Tanque/temporário de emergência.
 
 
-### 📜 Erudição (Mundo)
+### Erudição (Mundo)
+
+
+Cobre: Identificar magia
 
 
 <div class="skill-tree-print">
@@ -593,7 +626,10 @@ Trama mágica. Evocação tem três forks elementais (Fogo, Relâmpago, Gelo) �
 **Reflexão.** Quando você é alvo de magia, gaste 3 PM para refletir magia com metade do efeito. Não gasta ações — usa sua 1 resposta da rodada. Devolve parte do feitiço à origem.
 
 
-### 💫 Véu (Almas)
+### Véu (Almas)
+
+
+Cobre: Ilusão
 
 
 <div class="skill-tree-print">
@@ -632,7 +668,10 @@ Trama mágica. Evocação tem três forks elementais (Fogo, Relâmpago, Gelo) �
 Proteger e sustentar. Muralha, Guardião, Sustento e Santuário — cada ramo aprofunda um estilo; forks dentro deles podem ser combinados se você seguir a ordem.
 
 
-### 🧱 Muralha (Combate)
+### Muralha (Combate)
+
+
+Cobre: Bloquear
 
 
 <div class="skill-tree-print">
@@ -664,7 +703,10 @@ Proteger e sustentar. Muralha, Guardião, Sustento e Santuário — cada ramo ap
 **Inabalável.** Enquanto estiver em Postura, empurrões não funcionam em você. Âncora no grid.
 
 
-### ⚔️ Guardião (Combate)
+### Guardião (Combate)
+
+
+Cobre: Proteger aliado
 
 
 <div class="skill-tree-print">
@@ -693,7 +735,10 @@ Proteger e sustentar. Muralha, Guardião, Sustento e Santuário — cada ramo ap
 **Muralha Viva.** Combina Linha com +1 CA para aliados adjacentes. Formação de escudos personificada.
 
 
-### 🏕️ Sustento (Mundo)
+### Sustento (Mundo)
+
+
+Cobre: Bloquear · Sustento
 
 
 <div class="skill-tree-print">
@@ -725,7 +770,10 @@ Proteger e sustentar. Muralha, Guardião, Sustento e Santuário — cada ramo ap
 **Pele de Pedra.** −3 de dano físico por 3 rodadas, ou resistência a clima por 1 cena fora de combate. Endurecimento do corpo.
 
 
-### 🕊️ Santuário (Almas)
+### Santuário (Almas)
+
+
+Cobre: Santuário
 
 
 <div class="skill-tree-print">
@@ -764,7 +812,10 @@ Proteger e sustentar. Muralha, Guardião, Sustento e Santuário — cada ramo ap
 Movimento e discrição. Sombra, Acrobata, Caminho e Multidão — ramos distintos; dentro de cada um, forks podem ser comprados em paralelo se a ordem for respeitada.
 
 
-### 🌑 Sombra (Combate)
+### Sombra (Combate)
+
+
+Cobre: Furtividade · Disfarce
 
 
 <div class="skill-tree-print">
@@ -793,7 +844,10 @@ Movimento e discrição. Sombra, Acrobata, Caminho e Multidão — ramos distint
 **Apagar Rastros.** Vantagem em furtividade nesta cena — limpa evidências e passos.
 
 
-### 🤸 Acrobata (Combate)
+### Acrobata (Combate)
+
+
+Cobre: Acrobacia
 
 
 <div class="skill-tree-print">
@@ -825,7 +879,10 @@ Movimento e discrição. Sombra, Acrobata, Caminho e Multidão — ramos distint
 **Rajada Cinética.** Após mover 4+ grid, ataca em área de 1 grid. Corrida que explode no impacto.
 
 
-### 🧭 Caminho (Mundo)
+### Caminho (Mundo)
+
+
+Cobre: Viagem · Truques de mão · Armadilhas
 
 
 <div class="skill-tree-print">
@@ -854,7 +911,10 @@ Movimento e discrição. Sombra, Acrobata, Caminho e Multidão — ramos distint
 **Instinto.** 1× por combate evita armadilha ou emboscada. Sexto sentido de sobrevivente.
 
 
-### 👥 Multidão (Almas)
+### Multidão (Almas)
+
+
+Cobre: Furtividade · Disfarce · Truques de mão
 
 
 <div class="skill-tree-print">
@@ -893,7 +953,10 @@ Movimento e discrição. Sombra, Acrobata, Caminho e Multidão — ramos distint
 Leitura e planos. Estrategista, Armadilheiro, Investigação e Leitura — cada caminho tem forks próprios que você pode combinar gastando PD.
 
 
-### ♟️ Estrategista (Combate)
+### Estrategista (Combate)
+
+
+Cobre: Plano de batalha · Leverage social
 
 
 <div class="skill-tree-print">
@@ -928,7 +991,10 @@ Leitura e planos. Estrategista, Armadilheiro, Investigação e Leitura — cada 
 **Comando Duplo.** 2 aliados atacam fora do turno. Maestro de campo de batalha.
 
 
-### 🪤 Armadilheiro (Combate)
+### Armadilheiro (Combate)
+
+
+Cobre: Armadilhas
 
 
 <div class="skill-tree-print">
@@ -960,7 +1026,10 @@ Leitura e planos. Estrategista, Armadilheiro, Investigação e Leitura — cada 
 **Runa de Contenção.** Fora de combate, prende alvo por 1h (TDD). Prisão ritual temporária.
 
 
-### 🕵️ Investigação (Mundo)
+### Investigação (Mundo)
+
+
+Cobre: Investigar
 
 
 <div class="skill-tree-print">
@@ -989,7 +1058,10 @@ Leitura e planos. Estrategista, Armadilheiro, Investigação e Leitura — cada 
 **Rede de Arquivos.** 1 informante acadêmico por cidade. Contato fixo de biblioteca/arquivo.
 
 
-### 🏛️ Leitura (Almas)
+### Leitura (Almas)
+
+
+Cobre: Percepção · Leverage social
 
 
 <div class="skill-tree-print">
@@ -1028,7 +1100,10 @@ Leitura e planos. Estrategista, Armadilheiro, Investigação e Leitura — cada 
 Presença e espírito. Guerra, Orador, Palco e Elo — estilos de medo, coragem, performance e cura; forks não se excluem entre si.
 
 
-### 😠 Presença de Guerra (Combate)
+### Presença de Guerra (Combate)
+
+
+Cobre: Intimidar
 
 
 <div class="skill-tree-print">
@@ -1060,7 +1135,10 @@ Presença e espírito. Guerra, Orador, Palco e Elo — estilos de medo, coragem,
 **Desespero.** Alvo não recebe buffs/cura por 3 rodadas (TDD SAB −2). Isola o inimigo dos supports.
 
 
-### 🎤 Orador (Almas)
+### Orador (Almas)
+
+
+Cobre: Persuadir
 
 
 <div class="skill-tree-print">
@@ -1089,7 +1167,10 @@ Presença e espírito. Guerra, Orador, Palco e Elo — estilos de medo, coragem,
 **Edito.** Muda o humor de uma plateia grande (CD 18). Discurso de massa.
 
 
-### 🎭 Palco (Mundo)
+### Palco (Mundo)
+
+
+Cobre: Performance
 
 
 <div class="skill-tree-print">
@@ -1118,7 +1199,10 @@ Presença e espírito. Guerra, Orador, Palco e Elo — estilos de medo, coragem,
 **Bis.** 1× por cena repete o efeito de Palco sem custo. Encore.
 
 
-### 🕊️ Elo (Almas)
+### Elo (Almas)
+
+
+Cobre: Cura espiritual
 
 
 <div class="skill-tree-print">
@@ -1157,10 +1241,13 @@ Presença e espírito. Guerra, Orador, Palco e Elo — estilos de medo, coragem,
 **Atributos:** DES, INT, CAR, SAB
 
 
-Perícias de vida civil: arte, artesanato, herbário/cozinha e comércio. Quase nada aqui é feito para matar — é para viver, criar e negociar.
+Caminhos de vida civil: arte, artesanato, herbário/cozinha e comércio. Quase nada aqui é feito para matar — é para viver, criar e negociar.
 
 
-### 🎨 Artes (Almas)
+### Artes (Almas)
+
+
+Cobre: Arte · Performance
 
 
 <div class="skill-tree-print">
@@ -1192,7 +1279,10 @@ Perícias de vida civil: arte, artesanato, herbário/cozinha e comércio. Quase 
 **Manuscrito.** 1× por arco: texto muda humor de um bairro (CD 16). Propaganda literária.
 
 
-### 🪵 Artesanato (Mundo)
+### Artesanato (Mundo)
+
+
+Cobre: Artesanato
 
 
 <div class="skill-tree-print">
@@ -1221,7 +1311,10 @@ Perícias de vida civil: arte, artesanato, herbário/cozinha e comércio. Quase 
 **Sinete.** Selo difícil de forjar (CD 18 para copiar). Autenticidade documental.
 
 
-### 🌿 Herbário (Mundo)
+### Herbário (Mundo)
+
+
+Cobre: Herbário
 
 
 <div class="skill-tree-print">
@@ -1253,7 +1346,10 @@ Perícias de vida civil: arte, artesanato, herbário/cozinha e comércio. Quase 
 **Preparados.** 1 dose: sono, vigor (+1 teste) ou veneno fraco 1d4. Farmácia de campo com três perfis.
 
 
-### 💰 Comércio (Almas)
+### Comércio (Almas)
+
+
+Cobre: Comércio
 
 
 <div class="skill-tree-print">
@@ -1315,7 +1411,7 @@ Escolha **1** no nível 1 — não pertencem a nenhum domínio. Gerais **não** 
 
 Misture domínios nos três pilares — não só no combate.
 
-### 🗣️ Diplomata de Campo
+### Diplomata de Campo
 
 *Política + Espírito — Leitura + Elo + Rede*
 
@@ -1323,7 +1419,7 @@ Nv1: Leitura → Nv3: Elo → Nv5: Pressão Política → Nv7: Negociação → 
 
 Resolve arcos sem empunhar arma. Lê salas, barganha o preço real e cura quando a conversa vira sangue. SAB/CAR altos.
 
-### 🏕️ Peregrino
+### Peregrino
 
 *Viagem + Sustento — Caminho + Sustento + Guia*
 
@@ -1331,7 +1427,7 @@ Nv1: Caminho → Nv3: Sustento → Nv5: Vigília → Nv7: Guia → Nv9: Escudo C
 
 Mantém o grupo vivo na estrada: rota, vigília, primeiros socorros e proteção de civis. Combate é secundário; sobrevivência é o foco.
 
-### 🧵 Artífice da Praça
+### Artífice da Praça
 
 *Ofício + Voz — Artesanato + Comércio + Rede*
 
@@ -1339,7 +1435,7 @@ Nv1: Artesanato → Nv3: Comércio → Nv5: Contatos → Nv7: Rede → Nv9: Patr
 
 Faz, vende e conhece gente. Resolve arcos sem puxar arma: encomendas, favores e dinheiro abrem portas que a lâmina não abre.
 
-### 🎨 Trovador de Estrada
+### Trovador de Estrada
 
 *Ofício + Trilha — Artes + Caminho + Herbário*
 
@@ -1347,7 +1443,7 @@ Nv1: Artes → Nv3: Caminho → Nv5: Música → Nv7: Herbário → Nv9: Balada
 
 Performance, viagem e remédio de acampamento. O grupo chega vivo e bem-visto — combate é o plano B.
 
-### 📚 Erudito de Guerra
+### Erudito de Guerra
 
 *Magia + Plano — Erudição + Investigação + Evocação*
 
@@ -1355,7 +1451,7 @@ Nv1: Erudição → Nv3: Investigação → Nv5: Ritual Menor → Nv7: Plano →
 
 Identifica, prepara e só então explode. Forte em dungeons e mistérios; no combate chega pronto, não improvisado.
 
-### ⚔️ Battle Mage
+### Battle Mage
 
 *Corpo + Arcana — Duelista + Evocação*
 
@@ -1363,7 +1459,7 @@ Nv1: Duelista → Nv3: Evocação → Nv5: Precisão Fatal → Nv7: Explosão �
 
 Lâmina + elemento. Não é o melhor duelista nem o melhor mago — é quem abre portas com o ombro e com fogo.
 
-### 💨 Sombra da Rua
+### Sombra da Rua
 
 *Trilha + Corpo — Sombra + Multidão + Duelista*
 
@@ -1371,7 +1467,7 @@ Nv1: Sombra → Nv3: Multidão → Nv5: Ataque Furtivo → Nv7: Duelista → Nv9
 
 Infiltra, some na multidão e corta o que precisa. DES compartilhado; funciona em heist e em emboscada.
 
-### 🛡️ Paladino
+### Paladino
 
 *Guarda + Voz — Muralha + Elo + Presença de Guerra*
 
@@ -1461,44 +1557,44 @@ Total: 19 PD (nv2–20) + Raiz e Geral no nv1. Atributo máximo +10. PV: 8+CON, 
 
 # CAPÍTULO 7: PERÍCIAS
 
-Lookup rápido: o que o mestre pediu → domínio e atributo.
+O sistema não tem lista própria de perícias. Esta tabela só traduz nomes de outras mesas para a disciplina que cobre o pedido.
 
-**Fórmula:** `d20 + atributo + proficiência` (se tiver a **Raiz** do domínio) + **afinidade +2** fora de combate. O mestre escolhe o atributo pela situação; a tabela sugere o típico.
+**Fórmula:** `d20 + atributo + proficiência` (se tiver a **Raiz** de uma disciplina que cobre o pedido) + **afinidade +2** fora de combate. O mestre escolhe o atributo pela situação; a tabela sugere o típico.
 
-| Quando pedirem… | Domínio | Atributo | Notas |
+| Quando pedirem… | Disciplina | Atributo | Domínio |
 | --- | --- | --- | --- |
-| Atletismo, carga, empurrar, forçar porta | Corpo | FOR | Ofício do Ferro: forja/demolição |
-| Briga, duelo ritualizado, presença física | Corpo | FOR / DES | Duelista / Presença |
-| Acrobacia, equilíbrio, salto preciso | Trilha | DES | Ramo Acrobata |
-| Furtividade, esconder-se, mover sem ruído | Trilha | DES | Ramo Sombra |
-| Disfarce discreto, sumir na multidão | Trilha | DES / CAR | Sombra / Multidão |
-| Viagem, orientação, marcha | Trilha | SAB / CON | Ramo Caminho |
-| Tiro, mira, precisão à distância | Precisão | DES | Ramo Atirador |
-| Rastrear, ler rastros, caça | Precisão | SAB | Ramo Rastreador |
-| Sobrevivência no selvagem, acampar | Precisão | SAB | Rastreador |
-| Truques de mão, fechaduras, dispositivos | Precisão | DES | Ramo Truqueiro |
-| Sinais, comunicação à distância | Precisão | INT / DES | Ramo Sinaleiro |
-| Identificar magia, ritual, conhecimento arcano | Arcana | INT | Erudição / Evocação |
-| Invocar, controlar efeito mágico | Arcana | INT | Invocação |
-| Ilusão, véu, ocultar magia | Arcana | INT | Véu |
-| Bloquear, resistir impacto, vigília | Guarda | CON | Muralha / Vigília |
-| Proteger aliado, cobrir posição | Guarda | CON / FOR | Guardião |
-| Sustento, resistência a clima/veneno | Guarda | CON | Sustento |
-| Santuário, abrigo, zona segura | Guarda | CON / SAB | Santuário |
-| Percepção, notar detalhe, ler cena | Insight | SAB | Leitura |
-| Investigar, analisar pista, deduzir | Insight | INT | Investigação |
-| Armadilhas: achar, armar, desarmar | Insight | INT / DES | Armadilheiro |
-| Plano de batalha, coordenar tática | Insight | INT | Estrategista |
-| Leverage social, ler intenção | Insight | SAB / CAR | Leitura |
-| Intimidar (medo, grito de guerra) | Voz | CAR | Presença de Guerra; físico → Corpo/FOR |
-| Persuadir, negociar, oratória | Voz | CAR | Orador |
-| Performance, plateia, palco | Voz ou Ofício | CAR | Palco / Artes |
-| Cura espiritual, elo, conforto | Voz | CAR / SAB | Elo |
-| Arte, escrita, composição | Ofício | CAR / INT | Artes |
-| Artesanato fino, costura, precisão manual | Ofício | DES / INT | Artesanato |
-| Herbário, remédio, cozinha | Ofício | SAB | Herbário |
-| Comércio, barganha, avaliar preço | Ofício | CAR / INT | Comércio |
-| Forja pesada, demolição, trabalho bruto | Corpo | FOR | Ofício do Ferro (não Ofício civil) |
+| Atletismo, carga, empurrar, forçar porta | Ofício do Ferro | FOR | Corpo |
+| Briga, duelo ritualizado, presença física | Duelista / Berserker / Presença | FOR / DES | Corpo |
+| Acrobacia, equilíbrio, salto preciso | Acrobata | DES | Trilha |
+| Furtividade, esconder-se, mover sem ruído | Sombra / Multidão | DES | Trilha |
+| Disfarce discreto, sumir na multidão | Sombra / Multidão | DES / CAR | Trilha |
+| Viagem, orientação, marcha | Caminho | SAB / CON | Trilha |
+| Tiro, mira, precisão à distância | Atirador / Truqueiro | DES | Precisão |
+| Rastrear, ler rastros, caça | Rastreador | SAB | Precisão |
+| Sobrevivência no selvagem, acampar | Rastreador | SAB | Precisão |
+| Truques de mão, fechaduras, dispositivos | Multidão / Caminho | DES | Trilha |
+| Sinais, comunicação à distância | Sinaleiro | INT / DES | Precisão |
+| Identificar magia, ritual, conhecimento arcano | Erudição | INT | Arcana |
+| Invocar, controlar efeito mágico | Invocação / Evocação | INT | Arcana |
+| Ilusão, véu, ocultar magia | Véu | INT | Arcana |
+| Bloquear, resistir impacto, vigília | Muralha / Sustento | CON | Guarda |
+| Proteger aliado, cobrir posição | Guardião | CON / FOR | Guarda |
+| Sustento, resistência a clima/veneno | Sustento | CON | Guarda |
+| Santuário, abrigo, zona segura | Santuário | CON / SAB | Guarda |
+| Percepção, notar detalhe, ler cena | Leitura / Sinaleiro | SAB | Insight / Precisão |
+| Investigar, analisar pista, deduzir | Investigação | INT | Insight |
+| Armadilhas: achar, armar, desarmar | Armadilheiro / Caminho | INT / DES | Insight / Trilha |
+| Plano de batalha, coordenar tática | Estrategista | INT | Insight |
+| Leverage social, ler intenção | Leitura / Estrategista | SAB / CAR | Insight |
+| Intimidar (medo, grito de guerra) | Presença de Guerra / Presença | CAR / FOR | Voz / Corpo |
+| Persuadir, negociar, oratória | Orador | CAR | Voz |
+| Performance, plateia, palco | Palco / Artes | CAR | Voz / Ofício |
+| Cura espiritual, elo, conforto | Elo | CAR / SAB | Voz |
+| Arte, escrita, composição | Artes | CAR / INT | Ofício |
+| Artesanato fino, costura, precisão manual | Artesanato | DES / INT | Ofício |
+| Herbário, remédio, cozinha | Herbário | SAB | Ofício |
+| Comércio, barganha, avaliar preço | Comércio | CAR / INT | Ofício |
+| Forja pesada, demolição, trabalho bruto | Ofício do Ferro | FOR | Corpo |
 
 
 <div class="pagebreak"></div>
@@ -1509,7 +1605,7 @@ O miolo que a mesa precisa para jogar sem improvisar.
 
 ## Resolução de Testes
 
-**Teste:** d20 + atributo + proficiência (se o domínio cobrir a ação) + afinidade (+2 se tiver a Raiz, só fora de combate) vs **CD**.
+**Teste:** d20 + atributo + proficiência (se a disciplina cobrir a ação) + afinidade (+2 se tiver a Raiz, só fora de combate) vs **CD**.
 
 | CD | Dificuldade | Quando usar |
 | --- | --- | --- |
@@ -1786,7 +1882,7 @@ Inimigos morrem a 0 PV (sem a regra de 1 rodada dos jogadores).
 
 ## Guardião (Nv 7)
 
-**🗿 Guardião · Nv 7 · XP 1 800**
+**Guardião · Nv 7 · XP 1 800**
 
 Monstro-território: existe só para defender a boca de uma caverna. Não negocia, não persegue fora do limiar, não usa Raiz/PD/Geral.
  Cada turno gasta o pool em ações próprias abaixo — não tem “atacar / mover / desengajar” de ficha de jogador.
@@ -1876,7 +1972,7 @@ Após a cena 2: 1 descanso curto. Anote o que atrapalhou a mesa e ajuste.
 | **Grid** | Quadrado do tabuleiro; movimento = **3 + ⌊DES/2⌋** grid por turno. |
 | **PD** | Ponto de Disciplina — 1 por nível (após o 1º) para comprar nó ou nova Raiz. |
 | **PM** | Pontos de Magia — INT × 3. |
-| **Proficiência** | Bônus por nível: `1 + ⌊(nível − 1) / 2⌋` (+1 no nv1–2 … +10 no nv19–20), em ataques e testes com Raiz. |
+| **Proficiência** | Bônus por nível: `1 + ⌊(nível − 1) / 2⌋` (+1 no nv1–2 … +10 no nv19–20), em ataques e em testes cobertos pela Raiz da disciplina. |
 | **PV** | Pontos de Vida. A 0 PV o personagem cai; tem 1 rodada para receber cura ou morre. |
 | **Raiz** | Primeiro nó de um ramo; concede afinidade e acesso à árvore. |
 | **Reservada** | Ação não gasta no fim do turno, usada só para efeitos como Muralha. |

@@ -401,11 +401,15 @@ def present_domains() -> list[dict]:
     return presented
 
 
+def skill_covered(payload: dict, skill: dict) -> bool:
+    owned = set(payload["nodes"])
+    return any(item["root_id"] in owned for item in skill.get("disciplines") or [])
+
+
 def skill_rows(payload: dict) -> list[dict]:
-    owned = roots_owned(payload["nodes"])
     prof = derive(payload)["proficiency"]
     rows = []
     for skill in SKILLS:
-        has_root = any(domain in owned for domain in skill["domains"])
+        has_root = skill_covered(payload, skill)
         rows.append({**skill, "has_root": has_root, "proficiency": prof if has_root else 0})
     return rows
